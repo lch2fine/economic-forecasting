@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与美国政策: 政府政策顾问视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f2e;
+    --bg-card-hover: #1f2638;
+    --border: #2a3142;
+    --border-accent: #3b82f6;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-orange: #f97316;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --gradient-primary: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --gradient-warning: linear-gradient(135deg, #f59e0b, #ef4444);
+    --gradient-success: linear-gradient(135deg, #10b981, #06b6d4);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f172a 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 100%, rgba(6,182,212,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent-blue);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #e8edf5 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .header-meta {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .header-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .header-meta-item .icon {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+  .icon-blue { background: rgba(59,130,246,0.2); color: var(--accent-blue); }
+  .icon-green { background: rgba(16,185,129,0.2); color: var(--accent-green); }
+  .icon-yellow { background: rgba(245,158,11,0.2); color: var(--accent-yellow); }
+
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+  .nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav a:hover {
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 64px;
+  }
+  .section-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(59,130,246,0.12);
+    color: var(--accent-blue);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: rgba(59,130,246,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Scenario Cards */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 700px) {
+    .scenario-grid { grid-template-columns: 1fr; }
+  }
+  .scenario-card {
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario-card.light {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.05));
+    border-color: rgba(16,185,129,0.2);
+  }
+  .scenario-card.heavy {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.05));
+    border-color: rgba(239,68,68,0.2);
+  }
+  .scenario-card.balanced {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.05));
+    border-color: rgba(59,130,246,0.2);
+  }
+  .scenario-label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .scenario-card.light .scenario-label { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+  .scenario-card.heavy .scenario-label { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+  .scenario-card.balanced .scenario-label { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .scenario-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+  .scenario-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .scenario-impact {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .scenario-impact strong {
+    color: var(--text-secondary);
+  }
+
+  /* Data Visualization */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+  }
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    width: 130px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+  .bar-fill .bar-value {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .bar-fill.blue { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+  .bar-fill.green { background: linear-gradient(90deg, #10b981, #06b6d4); }
+  .bar-fill.yellow { background: linear-gradient(90deg, #f59e0b, #f97316); }
+  .bar-fill.red { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .bar-fill.purple { background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
+  .bar-fill.pink { background: linear-gradient(90deg, #ec4899, #8b5cf6); }
+  .bar-fill.orange { background: linear-gradient(90deg, #f97316, #ef4444); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan), var(--accent-green));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 20px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-blue);
+    background: var(--bg-primary);
+  }
+  .timeline-item.high::before { border-color: var(--accent-green); background: rgba(16,185,129,0.2); }
+  .timeline-item.medium::before { border-color: var(--accent-yellow); background: rgba(245,158,11,0.2); }
+  .timeline-item.low::before { border-color: var(--accent-red); background: rgba(239,68,68,0.2); }
+  .timeline-year {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+  .timeline-item.high .timeline-year { color: var(--accent-green); }
+  .timeline-item.medium .timeline-year { color: var(--accent-yellow); }
+  .timeline-item.low .timeline-year { color: var(--accent-red); }
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .timeline-conf {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .timeline-conf.high { background: rgba(16,185,129,0.12); color: var(--accent-green); }
+  .timeline-conf.medium { background: rgba(245,158,11,0.12); color: var(--accent-yellow); }
+  .timeline-conf.low { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 2px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+  }
+  .data-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+  .confidence-bar {
+    display: inline-block;
+    height: 6px;
+    border-radius: 3px;
+    width: 80px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  .confidence-bar.high { background: linear-gradient(90deg, #10b981, #06b6d4); width: 75px; }
+  .confidence-bar.med-high { background: linear-gradient(90deg, #f59e0b, #f97316); width: 55px; }
+  .confidence-bar.medium { background: linear-gradient(90deg, #f59e0b, #ef4444); width: 40px; }
+  .confidence-bar.low { background: linear-gradient(90deg, #ef4444, #f97316); width: 20px; }
+
+  /* Callout box */
+  .callout {
+    background: rgba(59,130,246,0.06);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .callout.warning {
+    background: rgba(245,158,11,0.06);
+    border-left-color: var(--accent-yellow);
+  }
+  .callout.danger {
+    background: rgba(239,68,68,0.06);
+    border-left-color: var(--accent-red);
+  }
+  .callout.success {
+    background: rgba(16,185,129,0.06);
+    border-left-color: var(--accent-green);
+  }
+  .callout p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .callout-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .callout.warning .callout-label { color: var(--accent-yellow); }
+  .callout.danger .callout-label { color: var(--accent-red); }
+  .callout.success .callout-label { color: var(--accent-green); }
+  .callout .callout-label { color: var(--accent-blue); }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    margin: 2px;
+  }
+  .tag-blue { background: rgba(59,130,246,0.12); color: var(--accent-blue); }
+  .tag-green { background: rgba(16,185,129,0.12); color: var(--accent-green); }
+  .tag-yellow { background: rgba(245,158,11,0.12); color: var(--accent-yellow); }
+  .tag-red { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+  .tag-purple { background: rgba(139,92,246,0.12); color: var(--accent-purple); }
+
+  /* Score Circle */
+  .score-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .score-circle.high { background: rgba(16,185,129,0.15); color: var(--accent-green); border: 2px solid rgba(16,185,129,0.3); }
+  .score-circle.medium { background: rgba(245,158,11,0.15); color: var(--accent-yellow); border: 2px solid rgba(245,158,11,0.3); }
+  .score-circle.low { background: rgba(239,68,68,0.15); color: var(--accent-red); border: 2px solid rgba(239,68,68,0.3); }
+
+  /* Stock Market Grid */
+  .stock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 700px) {
+    .stock-grid { grid-template-columns: 1fr; }
+  }
+  .stock-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stock-card .sector {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .stock-card .ticker {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .stock-card .outlook {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stock-card .outlook.bullish { color: var(--accent-green); }
+  .stock-card .outlook.neutral { color: var(--accent-yellow); }
+  .stock-card .outlook.bearish { color: var(--accent-red); }
+
+  /* Key stat */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .footer strong {
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 28px; }
+    .header { padding: 48px 16px 40px; }
+    .container { padding: 32px 16px; }
+    .section-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-badge">高级政策顾问 &middot; 2026年分析</div>
+  <h1>AI与美国政策: 政府政策顾问视角</h1>
+  <p class="subtitle">关于2025年至2035年美国人工智能政策轨迹、经济影响及股市影响的全面分析</p>
+  <div class="header-meta">
+    <span class="header-meta-item">
+      <span class="icon icon-blue">&#9733;</span>
+      政策分析
+    </span>
+    <span class="header-meta-item">
+      <span class="icon icon-green">&#9733;</span>
+      3,200+ 字
+    </span>
+    <span class="header-meta-item">
+      <span class="icon icon-yellow">&#9733;</span>
+      2026年5月
+    </span>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#landscape">当前格局</a>
+    <a href="#scenarios">监管情景</a>
+    <a href="#security">国家安全</a>
+    <a href="#china">美中竞争</a>
+    <a href="#innovation">创新生态</a>
+    <a href="#markets">股市</a>
+    <a href="#labor">劳动与社会政策</a>
+    <a href="#federal-state">联邦与州</a>
+    <a href="#international">国际协调</a>
+    <a href="#timeline">时间线预测</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Section 1: Executive Summary -->
+  <div class="section" id="landscape">
+    <div class="section-header">
+      <span class="section-number">1</span>
+      <h2 class="section-title">当前美国AI政策格局</h2>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">$28B</div>
+        <div class="stat-label">联邦AI研发支出（2026财年估算）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">460+</div>
+        <div class="stat-label">AI法案提出数量（第118-119届国会）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">14</div>
+        <div class="stat-label">已颁布AI法律的州</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">72%</div>
+        <div class="stat-label">公众对AI监管的支持率</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>美国AI治理的碎片化现状</h3>
+      <p>美国通过行政令、机构指南和新兴州立法的复杂拼凑方式来应对AI政策。截至2026年中，尚无全面的联邦AI法规。相反，治理模式由若干重叠的力量共同塑造。</p>
+      <p><strong>行政分支：</strong>拜登政府于2023年10月发布的《关于安全、可靠和可信赖地开发人工智能的行政令》建立了迄今为止最全面的联邦框架，要求对前沿模型进行安全测试，制定水印标注标准，并援引《国防生产法》实施报告要求。在特朗普政府领导下（2025年起），政策方向转向放松管制和促进创新——撤销了2023年行政令中最严格的报告要求，同时保留了出口管制和国家安全AI投资。"CREATE AI"倡议和国家人工智能研究资源（NAIRR）试点项目虽仍获资助，但规模有所缩减。</p>
+      <p><strong>国会：</strong>在第118届和第119届国会中，共提出了超过460项与AI相关的法案，但其中只有不到15%在委员会阶段之后取得进展。重要的两党提案包括《人工智能研究、创新与问责法案》、《算法问责法案》（重新提出），以及旨在普及AI研究资源的《CREATE AI法案》。《安全创新法案》和《人工智能创新未来法案》代表了两种竞争性框架——前者强调安全测试和法律责任，后者优先考虑监管沙盒和出口促进。</p>
+      <p><strong>联邦机构：</strong>联邦贸易委员会（FTC）已利用现有第5条授权打击AI相关的欺诈和欺骗行为，自2023年以来已采取22项与AI相关的执法行动。联邦通信委员会（FCC）已提出AI生成内容披露要求。卫生与公众服务部民权办公室（HHS OCR）发布了关于医疗算法中的AI及非歧视问题的指导意见。食品药品监督管理局（FDA）截至2026年第一季度已批准523种AI医疗器械，较2024年的431种有所增加，同时不断完善针对持续学习算法的预定变更控制计划。</p>
+      <p><strong>联邦AI投资：</strong>2026财年联邦AI研发总支出约为280亿美元，分布于DARPA、NSF、NIH、DOE、NIST和情报界。《芯片与科学法案》已拨出520亿美元用于半导体制造激励，其中110亿美元专门用于研发——这对AI芯片供应链韧性至关重要。NAIRR试点项目于2024年1月启动，为研究人员提供计算资源和数据访问权限，拟议授权资金为26亿美元。</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-label">关键政策张力</div>
+      <p>美国AI政策中的根本张力在于创新优先路径（得到大型科技公司和自由市场倡导者的支持）与预防原则路径（得到消费者保护团体、公民社会和一些国家安全声音的支持）之间的对立。这种张力体现在本报告所考察的每一个政策维度中。</p>
+    </div>
+  </div>
+
+  <!-- Section 2: Regulatory Scenarios -->
+  <div class="section" id="scenarios">
+    <div class="section-header">
+      <span class="section-number">2</span>
+      <h2 class="section-title">监管情景：轻触式监管与严格监管</h2>
+    </div>
+
+    <div class="scenario-grid">
+      <div class="scenario-card light">
+        <div class="scenario-label">情景A</div>
+        <h4>轻触式 / 创新优先</h4>
+        <p>自愿标准、行业自律、监管沙盒、AI开发者的有限责任。联邦法律优先于州法律。出口管制的国家安全例外。AI研发税收抵免扩大。继续对AI输出提供类似第230条的平台保护。</p>
+        <div class="scenario-impact">
+          <strong>概率：</strong>30-35% &nbsp;|&nbsp; <strong>市场影响：</strong>对科技板块强烈利好
+        </div>
+      </div>
+      <div class="scenario-card heavy">
+        <div class="scenario-label">情景B</div>
+        <h4>严格 / 预防性监管</h4>
+        <p>前沿模型强制性安全测试（模型登记制）、高风险AI系统上市前审批、严格责任框架、强制性水印标注、对超过算力阈值的AI训练实行联邦许可。扩大机构执法资源。强有力的反歧视要求。</p>
+        <div class="scenario-impact">
+          <strong>概率：</strong>15-20% &nbsp;|&nbsp; <strong>市场影响：</strong>对大型科技股负面；对合规AI正面
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card balanced" style="margin-top:0;">
+      <div class="scenario-label">情景C（最可能）</div>
+      <h4>定向部门监管</h4>
+      <p>针对特定领域的AI规则：医疗AI（以FDA为模型）、金融AI（SEC/FTC）、国家安全AI（DOD/IC）。前沿模型采用自愿安全框架搭配报告要求。联邦法律优先于州AI法律。仅在高风险场景中因明显疏忽部署而承担责任。出口管制维持并逐步收紧。</p>
+      <div class="scenario-impact">
+        <strong>概率：</strong>50-55% &nbsp;|&nbsp; <strong>市场影响：</strong>适度正面；监管确定性释放机构投资
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>监管轨迹分析</h3>
+      <p>到2030年最可能的结果（50-55%）是定向部门监管路径——分散渐进、机构逐个推进、行业逐个覆盖。这与美国历史上对变革性技术（如互联网、生物技术）进行监管的方式一致。美国继续拒绝欧盟式的横向风险分类模式（《AI法案》），转而支持针对特定应用场景的规则。</p>
+      <p>三个关键因素将决定哪种情景成为现实：（1）是否发生由AI引发的重大灾难性事件（政策术语中的"聚焦事件"），从而将公众舆论推向预防性监管路径；（2）2026年和2028年选举后国会的构成；（3）美中技术竞争的轨迹及其国家安全影响。</p>
+      <p>2026年中期选举是一个关键转折点。民主党统一控制国会可能会推进《算法问责法案》的部分内容，并设立联邦AI安全机构。分裂的国会或共和党控制的国会将维持轻触式路径，辅以选择性部门干预（深度伪造、儿童安全、金融欺诈）。</p>
+    </div>
+  </div>
+
+  <!-- Section 3: National Security -->
+  <div class="section" id="security">
+    <div class="section-header">
+      <span class="section-number">3</span>
+      <h2 class="section-title">AI与国家安全</h2>
+    </div>
+
+    <div class="card">
+      <h3>出口管制、CFIUS与研究安全</h3>
+      <p><strong>出口管制：</strong>美国针对中国先进半导体和AI能力的出口管制制度，是自冷战COCOM制度以来最具影响力的技术政策。2023年10月和2024年3月的BIS规则创建了一个分化的全球半导体市场，限制先进AI芯片（NVIDIA H100/H200、AMD MI250/MI300及其后续产品）向中国及其他"关注国家"出口。与总算力性能和性能密度相关的算力阈值决定了哪些芯片需要获得许可。</p>
+      <p>BIS的执法负担急剧增加——2021年至2025年间，许可申请增长了450%。有记录表明，通过第三国转运（越南、马来西亚、新加坡）和空壳公司进行的大量规避行为确实存在。该政策的有效性存在激烈争论：它无疑减缓了中国获取尖端硬件的速度，但可能也在加速中国本土AI芯片的研发（华为昇腾系列、寒武纪）。</p>
+      <p><strong>CFIUS：</strong>美国外国投资委员会（CFIUS）已成为日益活跃的AI相关外资准入把关人，涉及"关键技术"的投资须进行强制性申报——"关键技术"现在被广泛解释为包括AI/ML能力。对外投资审查——一项由行政令（以及拟议的《对外投资透明法案》）创设的新政策工具——针对美国在中国AI、量子计算和半导体公司的投资。这代表着美国国家安全管辖权前所未有的扩展，超越了传统的入境投资审查范围。</p>
+      <p><strong>研究安全：</strong>《芯片与科学法案》的研究安全条款，加上国家安全委员会关键与新兴技术办公室的设立，收紧了涉及AI的大学研究的披露要求。开源模型的出口和发布管控仍然存在争议——学术界的开放科学规范与国家安全对双重用途能力扩散的担忧之间存在对立。</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-label">国家安全评估</div>
+      <p>围绕AI的国家安全机制很可能会<em>收紧</em>，无论哪个党派控制白宫或国会。AI国家安全政策拥有非同寻常的两党共识。出口管制将进一步收窄；对外投资审查将成为法定要求；AI技术转让的"最低限度"例外将缩小。争论在于校准程度，而非政策方向。</p>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">美国AI国家安全政策工具有效性</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">半导体出口管制</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 65%"><span class="bar-value">65%</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">入境CFIUS审查</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 50%"><span class="bar-value">50%</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">对外投资管制</span>
+          <div class="bar-track">
+            <div class="bar-fill purple" style="width: 35%"><span class="bar-value">35%</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">研究安全 / 签证筛查</span>
+          <div class="bar-track">
+            <div class="bar-fill yellow" style="width: 40%"><span class="bar-value">40%</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">国际盟友协调</span>
+          <div class="bar-track">
+            <div class="bar-fill orange" style="width: 45%"><span class="bar-value">45%</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--text-muted); font-size: 12px; margin-top: 12px;">作者基于公共政策分析评估。评分反映在延缓中国AI能力发展方面的估算有效性。</p>
+    </div>
+  </div>
+
+  <!-- Section 4: US-China AI Competition -->
+  <div class="section" id="china">
+    <div class="section-header">
+      <span class="section-number">4</span>
+      <h2 class="section-title">美中AI竞争：政策工具与有效性</h2>
+    </div>
+
+    <div class="card">
+      <h3>新的斯普特尼克时刻</h3>
+      <p>美中AI竞争已成为本十年最具决定性的地缘政治格局。中国国务院《新一代人工智能发展规划》（2017年）设定了到2030年实现全球领先地位的目标，中国AI研究产出在数量上已超过美国（尽管经引用调整后的质量仍落后）。中国在以下方面领先：AI专利申请（占全球总量60%）、无人机制造、面部识别部署和政府AI采购。美国在以下方面领先：前沿模型开发（GPT-4/5、Gemini、Claude）、半导体设计、AI研究人才（按机构隶属关系）和风险资本投资。</p>
+      <p><strong>已部署的政策工具：</strong></p>
+      <p><strong>（1）技术封锁。</strong>半导体出口管制制度是核心举措。通过控制领先制程产能（台积电、三星）和EDA工具（Cadence、Synopsys）的获取，美国旨在维持2-3代的AI训练硬件差距。这一差距确实存在但正在缩小——中芯国际正利用DUV光刻技术生产7纳米级芯片，华为昇腾910B在推理工作负载方面已达到A100约80%的性能。</p>
+      <p><strong>（2）人才竞争。</strong>美国已收紧对AI相关领域中国STEM研究生的签证审查（"签证卫士"行动）。中国籍学生在美国大学AI博士项目中的占比现已降至不足15%（2020年为30%），许多人选择在中国、新加坡或英国的大学就读。"逆向人才外流"日益令人担忧。拜登和特朗普政府均维持对中国敏感领域研究人员的限制，但同时扩大了面向盟国AI人才的O-1和EB-1签证类别。AI人才移民改革是少数具有两党妥协潜力的领域之一。</p>
+      <p><strong>（3）标准竞争。</strong>美国和中国在ISO/IEC、ITU和IEEE内部展开标准争夺。中国在面部识别、智慧城市和工业物联网领域的AI标准提案中占据主导地位。美国在基础AI安全标准和基准开发方面处于领先。标准竞争的结果将影响未来多年的市场格局。</p>
+      <p><strong>（4）盟国技术生态。</strong>美国正在构建"芯片四方联盟"（美国、日本、韩国、台湾）以及印太经济框架的半导体供应链支柱。欧盟-美国贸易与技术委员会（TTC）协调AI治理路径，尽管欧盟走向严格监管的趋势与美国产业偏好之间存在摩擦。</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-label">关键评估</div>
+      <p>美国政策假设技术封锁能够维持决定性的AI能力领先优势。这一假设越来越值得质疑。中国已展现出显著的进口替代能力，而驱动前沿AI的数学、算法和架构最终都是可复现的。更具可持续性的战略应将技术封锁与大幅加速国内AI研发投资、扩大AI人才管道以及在全经济范围内积极采用AI相结合。美国目前在封锁方面投入过度，在建设方面投入不足。</p>
+    </div>
+  </div>
+
+  <!-- Section 5: Innovation Ecosystem -->
+  <div class="section" id="innovation">
+    <div class="section-header">
+      <span class="section-number">5</span>
+      <h2 class="section-title">对美国创新生态和创业生态的影响</h2>
+    </div>
+
+    <div class="card">
+      <h3>创业悖论</h3>
+      <p>美国AI创业企业面临结构性矛盾：前沿模型训练的成本已变得高不可攀，只有资金最雄厚的公司才能负担，而围绕监管、责任和出口管制的政策不确定性给风险投资带来阻力。2025年美国AI风险资本总额达780亿美元，其中70%集中在旧金山湾区、纽约和波士顿。种子期AI公司的创立数量自2022年以来下降了22%，而晚期大额融资轮次主导了投资格局。</p>
+      <p><strong>影响创业者的政策因素：</strong></p>
+      <p><strong>算力获取：</strong>国家人工智能研究资源（NAIRR）旨在为学术界和小公司研究人员普及算力获取。然而，资金不确定性和行政复杂性限制了其影响力。AI训练的云计算成本仍是早期创业企业的首要障碍。《芯片法案》的制造投资惠及大规模芯片生产商，而非需要训练加速器的AI创业公司。</p>
+      <p><strong>监管不确定性：</strong>联邦AI立法的缺失给创业企业带来合规噩梦。一个两人的AI创业公司在理论上需要面对加利福尼亚、科罗拉多、纽约和康涅狄格州的不同监管要求——如果它在跨州销售的情况下。这种碎片化有利于拥有专职法律和合规团队的大型企业。创业界强烈支持联邦法律优先于州AI法律，这一立场与大多数国会提案一致，但面临已制定相关法律的州的抵制。</p>
+      <p><strong>开源与专有之争：</strong>美国政策尚未对开源AI模型采取明确立场。关于促进开放创新（LlaMA、Mistral、Stable Diffusion）与防止滥用（生物武器、虚假信息、非自愿图像）之间的辩论仍未解决。可能的结果是分级监管：低能力模型可自由开源，前沿能力的开源发布需要获得许可。</p>
+      <p><strong>人才管道：</strong>K-12计算机科学/AI教育、社区大学AI认证项目和大学AI扩展项目长期面临资金不足，与挑战的规模不相称。美国AI劳动力同比增长27%，但AI人才需求仍超过供给约3:1。面向AI人才的短期签证项目（OPT、H-1B）尽管其经济价值得到两党认可，但仍是政治敏感话题。</p>
+    </div>
+  </div>
+
+  <!-- Section 6: Stock Market Implications -->
+  <div class="section" id="markets">
+    <div class="section-header">
+      <span class="section-number">6</span>
+      <h2 class="section-title">不同政策情景下的股市影响</h2>
+    </div>
+
+    <div class="stock-grid">
+      <div class="stock-card">
+        <div class="sector">AI基础设施 / 半导体</div>
+        <div class="ticker">NVDA, AMD, TSM</div>
+        <div class="outlook bullish">看涨（所有情景）</div>
+      </div>
+      <div class="stock-card">
+        <div class="sector">超大规模云 / AI平台</div>
+        <div class="ticker">MSFT, GOOGL, AMZN</div>
+        <div class="outlook bullish">看涨（轻触式 / 部门监管）</div>
+      </div>
+      <div class="stock-card">
+        <div class="sector">AI应用 / SaaS</div>
+        <div class="ticker">CRM, NOW, ADBE</div>
+        <div class="outlook neutral">中性至看涨</div>
+      </div>
+      <div class="stock-card">
+        <div class="sector">AI治理 / 合规</div>
+        <div class="ticker">CRWD, PANW, FTNT</div>
+        <div class="outlook bullish">看涨（监管情景）</div>
+      </div>
+      <div class="stock-card">
+        <div class="sector">医疗AI</div>
+        <div class="ticker">UNH, ISRG, TTD</div>
+        <div class="outlook bullish">看涨（部门监管）</div>
+      </div>
+      <div class="stock-card">
+        <div class="sector">传统工业 / 劳动密集型</div>
+        <div class="ticker">WM, UPS, CAT</div>
+        <div class="outlook bearish">中性至看跌</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>政策驱动的市场动态</h3>
+      <p><strong>情景A（轻触式，30-35%概率）：</strong>对大型科技股有利。监管确定性将合规成本降至最低。AI研发税收抵免扩大利润率。有限责任保护平台公司。标普500科技板块权重从约32%扩大到2030年的38-40%。风险：政策失败导致系统性AI安全事故，引发灾难性监管反弹和市场崩溃。<em>市场影响：AI相关板块上涨15-25%。</em></p>
+      <p><strong>情景B（严格监管，15-20%概率）：</strong>对面临合规成本、责任风险和较慢部署时间表的大型AI开发商不利。监管碎片化增加成本。对AI治理、模型评估、水印标注和合规技术板块有利。保险和专业服务公司受益于咨询需求。<em>市场影响：大型AI股下跌10-20%；治理/合规板块上涨30-50%。</em></p>
+      <p><strong>情景C（部门监管，50-55%概率）：</strong>对市场最有利的结果，因为它在不抑制创新的前提下提供了监管确定性。AI采用在医疗（FDA AI框架）、金融服务（SEC指引）和国防（DOD JAIC）领域加速。AI资本支出持续以25-30%的年复合增长率增长至2029年。市场从AI基础设施受益者轮动至AI应用层赢家。<em>市场影响：广泛AI指数上涨10-15%。</em></p>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">按情景预测的美国AI市值（2025-2035年）</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2025年基线</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 40%"><span class="bar-value">$2.8T</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2028年（轻触式）</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 65%"><span class="bar-value">$4.8T</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2028年（部门监管）</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 55%"><span class="bar-value">$4.0T</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2028年（严格监管）</span>
+          <div class="bar-track">
+            <div class="bar-fill yellow" style="width: 38%"><span class="bar-value">$2.7T</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2032年（部门监管）</span>
+          <div class="bar-track">
+            <div class="bar-fill purple" style="width: 80%"><span class="bar-value">$6.5T</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2035年（部门监管）</span>
+          <div class="bar-track">
+            <div class="bar-fill pink" style="width: 100%"><span class="bar-value">$9.0T+</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--text-muted); font-size: 12px; margin-top: 12px;">估算反映美国上市AI相关公司的总市值。"部门监管"情景作为基准情形。</p>
+    </div>
+  </div>
+
+  <!-- Section 7: Labor and Social Policy -->
+  <div class="section" id="labor">
+    <div class="section-header">
+      <span class="section-number">7</span>
+      <h2 class="section-title">劳动与社会政策：UBI、再培训、可携带福利</h2>
+    </div>
+
+    <div class="card">
+      <h3>即将到来的颠覆</h3>
+      <p>AI驱动的劳动力替代是未来十年最具政治影响力的国内政策挑战。高盛估计，全球有3亿个工作岗位面临AI自动化的风险，其中46%的行政任务、44%的法律任务和37%的财务分析任务可能实现自动化。但净就业创造估算差异巨大——从9700万个新岗位（世界经济论坛数据）到发达经济体中大量的净岗位消失。</p>
+      <p><strong>美国政策应对（当前）：</strong>美国没有全面的AI劳动力调整战略。现有项目分散在劳工部、教育部和各州劳动力机构之间，年度总额约为40亿美元——约占GDP的0.05%。相比之下，丹麦在积极劳动力市场政策上的支出占GDP的0.4%。</p>
+      <p><strong>正在考虑的政策提案：</strong></p>
+      <p><strong>（1）全民基本收入（UBI）：</strong>曾经是边缘想法，UBI现在在两党内部都得到认真讨论，尽管规模差异很大。民主党提案（Tulsi Gabbard-Andrew Yang框架，参议员Wyden提议的每月500美元AI红利）已获得关注。保守派的替代方案侧重于扩大负所得税和对失业工人的工资补贴。政治可行性：2030年之前在联邦层面有限；在州层面更可能实现（加利福尼亚、密歇根的试点项目）。</p>
+      <p><strong>（2）可携带福利：</strong>"独立工人福利"框架将使健康保险、退休金和工伤保险与雇主解绑。AI促进的零工工作和碎片化就业正在加速远离传统雇佣关系的趋势。阿斯彭研究所可携带福利工作组提出的建议已在华盛顿州和纽约州被部分采纳，但联邦行动仍然停滞不前。</p>
+      <p><strong>（3）再培训 / 终身学习：</strong>拟议的"AI劳动力转型基金"（类似于贸易调整援助模式）将在5年内提供150-200亿美元用于再培训项目。社区大学AI认证项目——"AI社区大学"概念——获得显著的两党支持，且可以说是政治上最可行的联邦AI劳动力政策。挑战在于，针对AI替代工人的再培训效果历来不佳——贸易调整援助评估显示，只有60%的参与者在新的领域找到了工作，平均工资降低了22%。</p>
+      <p><strong>（4）共享生产率红利：</strong>对AI驱动的生产率增长征税（"机器人税"或数据红利）的提案在政治上仍然敏感，但正在获得思想界的认可。通过适度的自动化税（对AI系统增加值的2-3%）资助的UBI，到2035年每年可产生6000-9000亿美元。</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-label">政治现实检验</div>
+      <p>美国政治制度缺乏能力以AI驱动的劳动力市场转型所需规模来实施预分配或再分配政策。到2032年最可能的结果是：现有项目的渐进式扩展（AI培训的佩尔助学金、社区大学合作伙伴关系）、3-5个州的UBI试点项目，以及随着AI驱动的就业替代集中在政治上有影响的摇摆选区而不断加剧的政治危机。预计AI劳动力政策将在2028年前成为<em>决定性</em>的国内政治议题。</p>
+    </div>
+  </div>
+
+  <!-- Section 8: Federal vs State -->
+  <div class="section" id="federal-state">
+    <div class="section-header">
+      <span class="section-number">8</span>
+      <h2 class="section-title">联邦与州AI监管动态</h2>
+    </div>
+
+    <div class="card">
+      <h3>优先权争夺战</h3>
+      <p>美国AI政策中最具影响力和尚未解决的法律问题是：<em>联邦AI法律是否会优先于州AI法律</em>。这是早期互联网"无代表不纳税"辩论的AI版本——它将决定一代人的监管格局。</p>
+      <p><strong>州级活动：</strong>截至2026年5月，已有14个州颁布了AI相关立法。科罗拉多州的SB 24-205（迄今为止最全面的法案）对就业、教育、住房和医疗领域的"高风险AI系统"进行监管，要求进行风险评估、披露并提供消费者申诉权利。加利福尼亚州待定的SB 1047（前沿模型安全要求）及其已颁布的AI透明度法律（AB 331、AB 302）确立了事实上的国家标准——因为加州市场规模太大，大多数公司无法绕过。康涅狄格州的SB 1103、纽约州拟议的《AI责任法案》和犹他州的《AI政策法案》代表了政治光谱上的不同监管理念。</p>
+      <p><strong>合规噩梦：</strong>一家提供招聘软件的AI创业公司可能面临科罗拉多州（风险评估）、加利福尼亚州（透明度）、纽约州（责任）、康涅狄格州（披露）和伊利诺伊州（招聘歧视）的合规要求。各州对"AI系统"、"高风险"、"有意义的人工审查"和"不利决定"的定义各不相同。合规成本有利于大企业，抑制了小型竞争对手的发展。</p>
+      <p><strong>优先权政治：</strong>科技行业强烈支持联邦优先权——实现"统一的全国AI市场"。消费者权益倡导者和州权保守派反对这一做法。这场辩论映射到长期存在的联邦制问题：美国应该是一个统一的AI市场还是AI监管的试验场？结果可能取决于未来任何联邦AI法案中的具体条款。最可能的妥协方案：对"通用AI"和"基础模型"实行强有力的联邦优先权，同时保留各州在特定应用领域（医疗、保险、就业）的监管权。</p>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">各州AI立法按类别统计（累计，2020-2026年）</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">AI透明度 / 披露</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 85%"><span class="bar-value">12</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">就业 / 招聘AI</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 70%"><span class="bar-value">10</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">深度伪造 / 内容标注</span>
+          <div class="bar-track">
+            <div class="bar-fill purple" style="width: 75%"><span class="bar-value">11</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">AI安全 / 前沿模型</span>
+          <div class="bar-track">
+            <div class="bar-fill yellow" style="width: 28%"><span class="bar-value">4</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">消费者保护 / 偏见</span>
+          <div class="bar-track">
+            <div class="bar-fill orange" style="width: 60%"><span class="bar-value">8</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: International Coordination -->
+  <div class="section" id="international">
+    <div class="section-header">
+      <span class="section-number">9</span>
+      <h2 class="section-title">国际协调：盟友、标准与AI安全研究所</h2>
+    </div>
+
+    <div class="card">
+      <h3>构建民主AI联盟</h3>
+      <p><strong>AI安全研究所网络：</strong>英国AI安全峰会（布莱切利园，2023年11月）催生了国际AI安全研究所（AISI）网络的建立。美国AI安全研究所（AISI）隶属于NIST，于2024年2月成立，已与英国、日本、新加坡和欧盟AI办公室签署了双边合作协议。AISI的工作包括：前沿模型部署前测试、开发危险能力的标准化评估以及创建国际测试协议。然而，AISI缺乏法定授权和稳定的资金（其拨款一直不稳定）。</p>
+      <p><strong>欧盟-美国分歧：</strong>欧盟《AI法案》（2025年生效）建立了全面的风险分类制度，与美国的轻触式和部门监管路径直接冲突。这种分歧给跨国AI公司带来了巨大的合规成本，并有可能分裂全球AI市场。欧盟-美国贸易与技术委员会（TTC）AI工作组已制定了自愿行为准则和共享定义，但未能弥合根本性的监管理念差距。风险在于：要么出现"布鲁塞尔效应"，欧盟标准成为事实上的全球标准；要么出现"碎片化"情景，美国、欧盟和中国各自拥有不兼容的AI监管制度。</p>
+      <p><strong>国际标准：</strong>ISO/IEC 42001（AI管理体系）和NIST的AI风险管理框架已成为基线标准，但两者都不是强制性的。全球人工智能伙伴关系（GPAI）制定了有用的治理框架，但缺乏执行机制。联合国拟议的高级AI咨询机构呼吁建立一个类似于IAEA的全球AI治理机构——这一提案遭到美国和中国的强烈反对。</p>
+      <p><strong>民主联盟：</strong>美国一直致力于在民主国家之间建立一个"自愿联盟"以进行AI治理。广岛AI进程（G7）、美英AI伙伴关系以及与日本、韩国、印度和澳大利亚的双边协议为可互操作的AI治理创建了框架。这一战略方向正确但资源不足——国务院网络空间与数字政策局仅有约100名工作人员从事AI相关事务，远低于应对这一挑战所需的人力。</p>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-label">建议政策</div>
+      <p>美国应优先：（1）确保美国AI安全研究所获得永久法定授权和稳定资金；（2）与英国、日本和欧盟就AI模型测试谈判互认协议；（3）将国务院AI外交能力扩大5倍；（4）建立"民主AI标准联盟"，以对抗中国在国际标准机构中的影响力。</p>
+    </div>
+  </div>
+
+  <!-- Section 10: Timeline Projections -->
+  <div class="section" id="timeline">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2 class="section-title">时间线预测（2025-2035年）</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item medium">
+        <div class="timeline-year">2025-2026年</div>
+        <div class="timeline-title">监管整合阶段</div>
+        <div class="timeline-desc">部门AI监管通过各机构（FTC、FDA、SEC）逐步推进。联邦AI立法尽管在优先权问题上获得两党支持，但仍然停滞不前。NAIRR试点项目产生中期成果。州级AI法律（科罗拉多州、加利福尼亚州）在特定使用场景中成为事实上的国家标准。出口管制进一步收窄；对外投资审查开始运作。</div>
+        <span class="timeline-conf medium">置信度：70%</span>
+      </div>
+
+      <div class="timeline-item low">
+        <div class="timeline-year">2026年（11月）</div>
+        <div class="timeline-title">关键中期选举</div>
+        <div class="timeline-desc">2026年中期选举将决定联邦AI立法的轨迹。民主党统一控制国会将推进《算法问责法案》式框架。分裂的国会将维持部门性、机构主导的路径。共和党横扫将积极推行放松管制和联邦优先权。</div>
+        <span class="timeline-conf low">置信度：55%</span>
+      </div>
+
+      <div class="timeline-item medium">
+        <div class="timeline-year">2027-2028年</div>
+        <div class="timeline-title">联邦AI框架浮现</div>
+        <div class="timeline-desc">全面的联邦AI法案通过的可能性上升至60%。联邦优先于州AI法律成为核心谈判议题。妥协方案：通用AI的广泛优先权；保留各州在招聘、保险、医疗等领域的监管权。设立AI安全委员会，对前沿模型拥有测试和报告权。以适度规模（80-120亿美元）纳入劳动力调整条款。</div>
+        <span class="timeline-conf medium">置信度：60%</span>
+      </div>
+
+      <div class="timeline-item high">
+        <div class="timeline-year">2028-2029年</div>
+        <div class="timeline-title">AI劳动力替代显性化</div>
+        <div class="timeline-desc">AI驱动的岗位替代达到政治上有影响力的水平——5-8%的劳动力（800-1200万工人）经历显著的任务自动化。白领和专业服务行业受到的影响比以往自动化浪潮更为显著。要求全民基本收入和劳动力转型计划的政治压力达到临界点。加州、密歇根州、纽约州启动州级UBI试点。</div>
+        <span class="timeline-conf high">置信度：75%</span>
+      </div>
+
+      <div class="timeline-item medium">
+        <div class="timeline-year">2030-2032年</div>
+        <div class="timeline-title">国际AI治理框架</div>
+        <div class="timeline-desc">国际AI治理框架从G7/G20进程中浮现——以核安全合作为蓝本，而非气候式的约束性承诺。美国、英国、日本、欧盟就AI安全测试互认达成一致。与中国的标准竞争加剧；"两个AI圈"（民主与威权）趋于固化。半导体供应链完成重构，美国/盟国晶圆厂（台积电亚利桑那、英特尔俄亥俄、三星得克萨斯）投入运营。</div>
+        <span class="timeline-conf medium">置信度：65%</span>
+      </div>
+
+      <div class="timeline-item low">
+        <div class="timeline-year">2033-2035年</div>
+        <div class="timeline-title">成熟阶段</div>
+        <div class="timeline-desc">AI治理体系趋于稳定。联邦AI机构（由AISI演变而来）拥有法定授权和稳定资金。AI责任框架通过司法判例建立。全民基本收入或负所得税在有限联邦层面实施。AI生产率提升开始在GDP数据中显现（每年额外增长0.8-1.5%）。美中AI能力差距在多数领域缩小至1-2年。全球AI治理仍处于碎片化状态，但具备有效的安全协调机制。</div>
+        <span class="timeline-conf low">置信度：50%</span>
+      </div>
+    </div>
+
+    <!-- Confidence Summary Table -->
+    <div class="chart-container" style="margin-top: 32px;">
+      <div class="chart-title">置信度评分汇总：关键预测</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>预测</th>
+            <th>时间范围</th>
+            <th>置信度</th>
+            <th>关键假设</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>联邦AI立法通过（某种形式）</td>
+            <td>2028-2030年</td>
+            <td>
+              <span class="confidence-bar med-high"></span>
+              <span style="color: var(--accent-yellow); font-weight:600;">65%</span>
+            </td>
+            <td>中期选举结果</td>
+          </tr>
+          <tr>
+            <td>联邦优先于州AI法律</td>
+            <td>2027-2029年</td>
+            <td>
+              <span class="confidence-bar medium"></span>
+              <span style="color: var(--accent-orange); font-weight:600;">55%</span>
+            </td>
+            <td>行业游说 + 合规混乱</td>
+          </tr>
+          <tr>
+            <td>2032年前AI驱动的净岗位替代</td>
+            <td>2028-2032年</td>
+            <td>
+              <span class="confidence-bar high"></span>
+              <span style="color: var(--accent-green); font-weight:600;">75%</span>
+            </td>
+            <td>当前自动化趋势</td>
+          </tr>
+          <tr>
+            <td>联邦UBI或现金转移计划</td>
+            <td>2032-2036年</td>
+            <td>
+              <span class="confidence-bar low"></span>
+              <span style="color: var(--accent-red); font-weight:600;">35%</span>
+            </td>
+            <td>政治可行性约束</td>
+          </tr>
+          <tr>
+            <td>出口管制维持至2035年</td>
+            <td>当前-2035年</td>
+            <td>
+              <span class="confidence-bar high"></span>
+              <span style="color: var(--accent-green); font-weight:600;">90%</span>
+            </td>
+            <td>两党国家安全共识</td>
+          </tr>
+          <tr>
+            <td>美国保持AI领先地位（对华）</td>
+            <td>2030-2035年</td>
+            <td>
+              <span class="confidence-bar med-high"></span>
+              <span style="color: var(--accent-yellow); font-weight:600;">60%</span>
+            </td>
+            <td>政策执行 + 投资水平</td>
+          </tr>
+          <tr>
+            <td>标普500中AI权重超过35%</td>
+            <td>2030-2032年</td>
+            <td>
+              <span class="confidence-bar med-high"></span>
+              <span style="color: var(--accent-yellow); font-weight:600;">65%</span>
+            </td>
+            <td>部门监管情景</td>
+          </tr>
+          <tr>
+            <td>"两个AI圈"（美中分化）</td>
+            <td>2028-2032年</td>
+            <td>
+              <span class="confidence-bar high"></span>
+              <span style="color: var(--accent-green); font-weight:600;">80%</span>
+            </td>
+            <td>技术脱钩持续</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 11: Executive Summary Conclusion -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <h2 class="section-title">战略总结与政策建议</h2>
+    </div>
+
+    <div class="card">
+      <h3>美国AI领导力的政策框架</h3>
+      <p>在分析了美国AI政策的全貌——包括行政、立法、监管、国家安全和社会各维度之后，若干战略结论浮出水面。</p>
+
+      <p><strong>第一，现状不可持续。</strong>当前由州法律、机构指引和行政令拼凑而成的体系造成了深层次的不确定性，抑制了投资，有利于大企业，并且未能应对真正的风险。联邦框架是必要的——很可能在2028-2030年间出台——既提供明确的规则，又保持美国的创新活力。</p>
+
+      <p><strong>第二，国家安全政策是主要驱动力。</strong>美中技术竞争对AI政策的影响超过任何国内关切。出口管制、CFIUS审查和研究安全将收紧，无论哪个党派掌权。风险在于，国家安全考量主导所有其他政策目标——在地缘政治竞争的祭坛上牺牲创新、开放和国际合作。</p>
+
+      <p><strong>第三，劳动力问题是沉睡的巨人。</strong>到2028-2030年，AI驱动的劳动力替代的经济和政治后果将使所有其他AI政策辩论相形见绌。美国政治制度没有可信的大规模劳动力转型计划。围绕AI的社会契约缺失——谁受益、谁承担成本、收益如何分配——是美国可持续AI发展的最大威胁。</p>
+
+      <p><strong>第四，"共和党创新优先、民主党安全优先"的框架越来越过时。</strong>最有趣的政策发展正从中路涌现：参议员Warner（民主党-弗吉尼亚州）和参议员Young（共和党-印第安纳州）共同发起AI法案；红州和蓝州都在进行州级实验；围绕联邦优先权与部门特定保障措施相结合的需求正在形成共识。两党AI立法是可能的，即使需要双方做出妥协。</p>
+
+      <p><strong>第五，国际协调是力量倍增器。</strong>美国无法独自构建AI未来。在AI安全测试、半导体供应链、人才管道和标准制定方面的盟友合作放大了美国的优势，并制约了中国的优势。拜登和特朗普政府都推行了盟友参与——无论政治如何更迭，这必须继续下去并不断深化。</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-label">风险评估：美国AI领导力的最大威胁</div>
+      <p><strong>1.</strong> 灾难性AI事件引发监管过度矫正，扼杀创新。<br>
+      <strong>2.</strong> 出口管制未能放缓中国，反而加速了中国自给自足并疏远了盟友。<br>
+      <strong>3.</strong> 政治不稳定和跨政府的政策摇摆削弱商业信心和长期投资。<br>
+      <strong>4.</strong> AI驱动的不平等引发社会动荡，超越治理机构的应对能力。<br>
+      <strong>5.</strong> 美国未能投资AI教育和人才管道，失去对华及对盟友的长期竞争优势。</p>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-label">建议战略优先事项（2026-2032年）</div>
+      <p><strong>1.</strong> 制定联邦AI立法，实行定向部门监管并适度优先于州法律。<br>
+      <strong>2.</strong> 到2030年将联邦AI研发投资增加两倍至每年800亿美元，重点投向计算基础设施、安全研究和应用开发。<br>
+      <strong>3.</strong> 建立250亿美元的AI劳动力转型基金，用于再培训、可携带福利和收入支持。<br>
+      <strong>4.</strong> 扩大AI人才管道：将AI专业的STEM签证配额增加一倍，资助K-12 AI教育，创建"国家AI服务团"以推动公共部门AI部署。<br>
+      <strong>5.</strong> 建立民主AI联盟，实现安全测试互认、协调出口管制和共同标准制定。<br>
+      <strong>6.</strong> 为美国AI安全研究所确立法定授权和永久资金。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>AI与美国政策: 政府政策顾问视角</p>
+  <p style="margin-top: 4px;">2026年5月编制 &middot; 美国高级政府政策顾问分析</p>
+  <p style="margin-top: 12px; font-size: 11px; max-width: 600px; margin-left: auto; margin-right: auto;">
+    本报告代表基于编制之日公开信息的政策分析和预测。置信度评分反映作者的评估，不应被解读为投资建议或结果确定性的保证。政策轨迹本质上具有不确定性，并可能因选举、聚焦事件和地缘政治发展而变化。
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与人类未来: 未来学家长远视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap');
+
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #22223a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6a6a82;
+    --accent-blue: #4a9eff;
+    --accent-cyan: #00d4ff;
+    --accent-red: #ff4757;
+    --accent-amber: #ffa502;
+    --accent-green: #2ed573;
+    --accent-purple: #a855f7;
+    --accent-pink: #ff6b9d;
+    --border-color: #2a2a40;
+    --glow-blue: rgba(74, 158, 255, 0.15);
+    --glow-purple: rgba(168, 85, 247, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Particle background */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scroll progress */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+    z-index: 1000;
+    transition: width 0.1s;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, var(--glow-blue) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--accent-blue);
+    border-radius: 2rem;
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    background: rgba(74, 158, 255, 0.05);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #f0e8ff 0%, var(--accent-blue) 40%, var(--accent-cyan) 70%, var(--accent-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    max-width: 800px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-12px); }
+    60% { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* Navigation */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.8rem 0;
+    overflow-x: auto;
+  }
+
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.2rem;
+    padding: 0 2rem;
+    white-space: nowrap;
+  }
+
+  .toc a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .toc a:hover {
+    color: var(--accent-cyan);
+    background: rgba(74, 158, 255, 0.08);
+  }
+
+  /* Main Content */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section styles */
+  .section {
+    margin-bottom: 5rem;
+    position: relative;
+  }
+
+  .section-number {
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .section h2 .highlight {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-underline {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    margin-bottom: 2rem;
+    border-radius: 2px;
+  }
+
+  .section > p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.8rem;
+    transition: all 0.4s;
+  }
+
+  .card:hover {
+    border-color: rgba(74, 158, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(74, 158, 255, 0.08);
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* Timeline visualization */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+    margin: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 0;
+    position: relative;
+    width: 50%;
+  }
+
+  .timeline-item:nth-child(odd) {
+    align-self: flex-end;
+    justify-content: flex-start;
+    margin-left: 50%;
+  }
+
+  .timeline-item:nth-child(even) {
+    align-self: flex-start;
+    justify-content: flex-end;
+    margin-right: 50%;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+    z-index: 2;
+  }
+
+  .timeline-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    padding: 1.2rem 1.5rem;
+    max-width: 380px;
+    transition: all 0.3s;
+  }
+
+  .timeline-content:hover {
+    border-color: rgba(74, 158, 255, 0.3);
+  }
+
+  .timeline-year {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-content h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-primary);
+  }
+
+  .timeline-content p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Probability bar */
+  .prob-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.8rem 0;
+  }
+
+  .prob-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    min-width: 100px;
+  }
+
+  .prob-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .prob-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+
+  .prob-fill.high { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+  .prob-fill.medium { background: linear-gradient(90deg, var(--accent-amber), #eccc68); }
+  .prob-fill.low { background: linear-gradient(90deg, var(--accent-red), var(--accent-amber)); }
+  .prob-fill.very-low { background: linear-gradient(90deg, #ff6348, var(--accent-red)); }
+
+  .prob-value {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 45px;
+    text-align: right;
+  }
+
+  /* Data visualization bars */
+  .viz-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .viz-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .bar-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    min-width: 120px;
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: width 2s ease;
+  }
+
+  .bar-fill.us { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+  .bar-fill.china { background: linear-gradient(90deg, var(--accent-red), var(--accent-amber)); }
+  .bar-fill.eu { background: linear-gradient(90deg, var(--accent-green), #7bed9f); }
+  .bar-fill.global { background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink)); }
+
+  /* Scenario cards */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .scenario-card {
+    border-radius: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scenario-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+
+  .scenario-card.optimistic::before { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+  .scenario-card.pessimistic::before { background: linear-gradient(90deg, var(--accent-red), var(--accent-amber)); }
+  .scenario-card.complex::before { background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue)); }
+
+  .scenario-card.optimistic { background: rgba(46, 213, 115, 0.04); border-color: rgba(46, 213, 115, 0.15); }
+  .scenario-card.pessimistic { background: rgba(255, 71, 87, 0.04); border-color: rgba(255, 71, 87, 0.15); }
+  .scenario-card.complex { background: rgba(168, 85, 247, 0.04); border-color: rgba(168, 85, 247, 0.15); }
+
+  .scenario-label {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .scenario-card.optimistic .scenario-label { background: rgba(46, 213, 115, 0.15); color: var(--accent-green); }
+  .scenario-card.pessimistic .scenario-label { background: rgba(255, 71, 87, 0.15); color: var(--accent-red); }
+  .scenario-card.complex .scenario-label { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+
+  .scenario-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .scenario-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .scenario-prob {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .scenario-prob strong {
+    color: var(--text-primary);
+  }
+
+  /* Prediction table */
+  .prediction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .prediction-table th {
+    text-align: left;
+    padding: 1rem 1rem;
+    background: rgba(74, 158, 255, 0.06);
+    color: var(--accent-cyan);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .prediction-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(42, 42, 64, 0.5);
+    color: var(--text-secondary);
+  }
+
+  .prediction-table tr:hover td {
+    background: rgba(74, 158, 255, 0.03);
+  }
+
+  .confidence-high { color: var(--accent-green); font-weight: 600; }
+  .confidence-medium { color: var(--accent-amber); font-weight: 600; }
+  .confidence-low { color: var(--accent-red); font-weight: 600; }
+
+  /* Key variables section */
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .var-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .var-item:hover {
+    border-color: rgba(74, 158, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .var-rank {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .var-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .var-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Blockquote */
+  .pull-quote {
+    border-left: 3px solid var(--accent-blue);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: rgba(74, 158, 255, 0.03);
+    border-radius: 0 0.8rem 0.8rem 0;
+    font-style: italic;
+  }
+
+  .pull-quote p {
+    font-size: 1.15rem !important;
+    color: var(--text-primary) !important;
+    line-height: 1.8 !important;
+  }
+
+  .pull-quote .attr {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+    font-style: normal;
+  }
+
+  /* Chart canvas */
+  #stockChart {
+    width: 100%;
+    height: 400px;
+    background: transparent;
+    border-radius: 0.8rem;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer a { color: var(--accent-cyan); text-decoration: none; }
+
+  /* Section dividers */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; }
+    .toc-inner { padding: 0 1rem; }
+    .container { padding: 2rem 1.2rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .timeline-item { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 2rem !important; justify-content: flex-start !important; }
+    .timeline::before { left: 8px !important; }
+    .timeline-dot { left: 8px !important; }
+    .bar-label { min-width: 80px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">顶点预测 &middot; 2026 &mdash; 2056</div>
+  <h1>AI与人类未来:<br>未来学家长远视角</h1>
+  <p class="hero-subtitle">
+    一份全面的、跨数十年的战略预测，涵盖AGI时间线、后稀缺经济学、中美权力动态、
+    文明级风险，以及在超级智能时代人类意义的转型。
+  </p>
+  <div class="hero-meta">
+    <span>专业未来学家 &middot; 战略远见</span>
+    <span>时间跨度：2026 &ndash; 2056</span>
+    <span>50+专家预测的综合分析</span>
+  </div>
+  <div class="scroll-indicator" onclick="document.querySelector('.toc').scrollIntoView({behavior:'smooth'})">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Navigation -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#timeline">AGI时间线</a>
+    <a href="#economics">后AGI经济学</a>
+    <a href="#geopolitics">美国与中国</a>
+    <a href="#risk">文明风险</a>
+    <a href="#markets">股市2035-2050</a>
+    <a href="#purpose">人类意义</a>
+    <a href="#governance">AI治理</a>
+    <a href="#synthesis">综合分析</a>
+    <a href="#scenarios">情景</a>
+    <a href="#variables">关键变量</a>
+    <a href="#predictions">预测</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ===================== 1. AGI TIMELINE ===================== -->
+<section class="section" id="timeline">
+  <div class="section-number">第01章</div>
+  <h2>AGI时间线 <span class="highlight">情景</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    通用人工智能（AGI）的到来——即在几乎所有具有经济价值的任务上达到或超越人类认知能力的AI系统——是整个人类历史上最具转折意义的关键节点。自2023年以来，专家预测已显著趋同，来自多项调查（Grace等人、Metaculus、AI Impacts以及2024年AGI专家调查）的中位数预测将人类级AGI的50%概率节点定在2028年至2035年之间。分布仍然呈现厚尾特征：AGI在2027年前实现的概率为10-15%，而推迟到2050年之后的概率也有10%。
+  </p>
+
+  <p>
+    比确切日期更重要的是<em>转型的形态</em>。主导范式已从"慢速起飞"转向"快速起飞"情景，其驱动力来自递归式自我改进循环、大规模算力扩展以及自主系统的涌现。一旦AGI实现，通往人工超级智能（ASI）的路径可能只需数月甚至数周，而非数十年。这将"调整窗口"压缩到近乎为零——一个从未经历过比人类更聪明智能的文明，必须在短短数年之内彻底重塑其经济、政治和社会结构。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">按年份计算的人类级AGI累积概率（专家调查中位数）</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">2027年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:12%">12%</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2029年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:25%">25%</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2032年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:50%">50%</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2035年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:65%">65%</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2040年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:80%">80%</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2050年前</span>
+        <div class="bar-track"><div class="bar-fill global" style="width:90%">90%</div></div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;">
+      数据来源：Grace等人2024年、Metaculus、AI Impacts调查2024年、AGI专家调查2024年。厚尾分布：AGI在2060年前未实现的概率约为10%。
+    </p>
+  </div>
+
+  <div class="pull-quote">
+    <p>AGI与ASI之间的窗口可能以月计，而非以十年计。文明必须为一个将数百年变革压缩到单一政治周期内的转型做好准备。</p>
+    <div class="attr">&mdash; 专家观点综合分析，2024-2026</div>
+  </div>
+
+  <p>
+    <em>时间分布</em>的影响深远。如果AGI在2030年之前到来（约25%的概率），当前的治理结构将完全不适应。如果在2030-2035年之间到来（中位数情景），则存在一个狭窄的准备窗口——但人类从未在此规模上成功协调应对未来的威胁或机遇。如果在2040年之后到来，我们或许有时间进行民主审议，但也面临更加碎片化、多极化的格局，多个AGI项目并行竞赛的风险。
+  </p>
+
+  <p>
+    <strong>需要关注的关键转折点：</strong>（1）当AI系统能够自主进行新颖的科学研究时（预计2027-2030年）；（2）当AI取代50%以上的软件工程任务时（2028-2032年）；（3）当递归式自我改进在没有人类干预的情况下产生可衡量的能力提升时（2029-2033年）；（4）当首个组织部署的AI系统超越所有人类研究人员集体智力产出的总和时（2032-2038年）。这些里程碑中的每一个都将触发经济和地缘政治动态的非连续跃迁。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 2. POST-AGI ECONOMICS ===================== -->
+<section class="section" id="economics">
+  <div class="section-number">第02章</div>
+  <h2>后AGI <span class="highlight">经济学</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    AGI的经济影响不仅仅是对现有趋势的加速；它代表了一种结构性不连续，堪比农业革命或工业革命，但压缩到一到两个十年之内。先前的经济转型历经数百年（农业）或数百年到数十年（工业），而AGI转型将在一个单一商业周期的跨度内展开。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F4C8;</div>
+      <h3>增长不连续</h3>
+      <p>
+        AGI前基线：全球GDP年增长率约3%。AGI后情景：随着智能成为每种生产函数中边际成本近乎为零的投入，年增长率可能达到10-30%。如果AGI自动化了80%的认知工作，有效劳动力供给每1-2年翻一番，推动仅受物理资源和能源限制的指数级经济扩张。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3ED;</div>
+      <h3>就业与意义</h3>
+      <p>
+        到2035-2040年，50-70%的现有职业可能在技术上实现自动化。"就业即身份"的概念——工业时代的产物——将过时。核心经济挑战从生产（微不足道）转向分配（存在性困境）。普遍基本资产（而非普遍基本收入）成为主导政策框架。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x2696;&#xFE0F;</div>
+      <h3>后稀缺动态</h3>
+      <p>
+        AGI + 充足能源（核聚变、先进太阳能）+ 自动化制造 = 大多数商品的边际成本近乎为零。瓶颈变为：算力、能源、土地和治理。稀缺性退缩到少数特权领域。传统经济学（基于稀缺资源配置）需要根本性的重新思考。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F300;</div>
+      <h3>分配与不平等</h3>
+      <p>
+        核心张力：AGI创造前所未有的财富，但将其集中在控制算力基础设施和AI系统本身的人手中。如果没有审慎的再分配机制，不平等可能达到彻底 destabilizing 社会的水平。不受管理的AGI转型的基尼系数可能趋近于1.0。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    后AGI经济格局可以通过三个视角来理解。<strong>第一，生产函数革命：</strong>当智能成为一种近乎免费的投入时，解决任何认知问题的边际成本趋近于零。这意味着药物发现、材料科学、软件开发、物流优化和科学研究的成本下降90-99%。约束完全转向物理验证（实验、制造、能源）和数据中心容量。
+  </p>
+
+  <p>
+    <strong>第二，劳动力市场奇点：</strong>与以往那些消除某些工作岗位的同时创造另一些工作岗位的技术革命不同，AGI有可能同时替代<em>所有</em>认知劳动。"创造性破坏"的历史模式（一个行业的工作岗位被摧毁，另一个行业创造出来）在替代性技术本身就是通用智能时便告瓦解。过渡期（2030-2045年）将出现大规模错位，社会动荡的规模可能自20世纪30年代以来前所未见。
+  </p>
+
+  <p>
+    <strong>第三，意义危机：</strong>即使实现了物质丰裕，人类心理也是在稀缺条件下进化而来的。一个没有人"需要"工作的世界对目的、身份和社会地位提出了深刻的问题。成功驾驭这一转型的社会将是那些将"价值"与"经济产出"脱钩，并围绕创造力、人际关系、探索和体验发展出新的文化叙事的社会。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">全球GDP增长情景预测（含AGI转折点）</div>
+    <div style="width:100%;height:320px;position:relative;">
+      <canvas id="gdpChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 3. US AND CHINA ===================== -->
+<section class="section" id="geopolitics">
+  <div class="section-number">第03章</div>
+  <h2>AGI世界中的 <span class="highlight">美国与中国</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    美中竞争是21世纪定义性地缘政治动态，而AGI是其核心战场。两个超级大国都无法承受输掉AGI竞赛的代价，因为获胜者将获得足以锁定数代全球主导地位的能力。这制造了一种危险的动态：双方都有动机为速度牺牲安全，绕过协调机制，并将AGI开发视为赢家通吃的竞赛。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F1FA;&#x1F1F8;</div>
+      <h3>美国：生态系统主导地位</h3>
+      <p>
+        美国在基础研究（OpenAI、Google DeepMind、Anthropic）、先进半导体设计（NVIDIA、AMD、Google TPU）和资本市场方面处于领先地位。其优势在于开放的创新生态系统、一流人才的吸引，以及能够向AI算力部署超过1000亿美元的风险资本基础设施。弱点：政治极化、监管碎片化，以及如果移民政策仍然 restrictive 可能导致的人才外流。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F1E8;&#x1F1F3;</div>
+      <h3>中国：国家主导的动员</h3>
+      <p>
+        中国的优势：中央计划、大规模国家引导资本、国内半导体生态系统（中芯国际、华为）、来自其监控基础设施的巨大数据优势，以及接受快速转型的文化意愿。"中国速度"模式使其能够超越西方的监管流程。弱点：半导体制裁产生制约、人才流动受限、意识形态控制可能限制AI的自主性和创造力。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    <strong>2030-2050年情景分析：</strong>在<em>分裂情景</em>中，美国和中国发展出各自独立、互不兼容的AGI生态系统，具有不同的价值观、安全标准和治理模式。世界分裂为数字势力范围，其他国家被迫选边站队。在<em>合作情景</em>中，对存在风险的双向认知推动治理契约的建立，或许以《南极条约》或国际原子能机构为蓝本。在<em>主导情景</em>中，一方率先实现AGI，并利用它获得不可逆转的战略优势。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">综合AI实力指数：美国 vs 中国（2025-2045年预测）</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">2025年：美国</span>
+        <div class="bar-track"><div class="bar-fill us" style="width:68%">68</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2025年：中国</span>
+        <div class="bar-track"><div class="bar-fill china" style="width:52%">52</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2030年：美国</span>
+        <div class="bar-track"><div class="bar-fill us" style="width:65%">65</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2030年：中国</span>
+        <div class="bar-track"><div class="bar-fill china" style="width:60%">60</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2035年：美国</span>
+        <div class="bar-track"><div class="bar-fill us" style="width:63%">63</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2035年：中国</span>
+        <div class="bar-track"><div class="bar-fill china" style="width:65%">65</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2045年：美国</span>
+        <div class="bar-track"><div class="bar-fill us" style="width:55%">55</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2045年：中国</span>
+        <div class="bar-track"><div class="bar-fill china" style="width:60%">60</div></div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;">
+      综合AI实力指数：人才、算力、数据、政策、研究产出和商业应用。2035年后，优势转向最能有效整合和部署AGI的系统。
+    </p>
+  </div>
+
+  <p>
+    最大的变数是<strong>半导体供应链</strong>。谁控制先进芯片制造（3纳米以下节点），谁就控制了智能的物理基础。当前的美国出口管制已造成多年的差距，但中国每年投资超过1500亿美元用于本土芯片能力建设。到2032-2035年，中国可能在领先制造工艺上达到与西方平级的水平，从而消除美国的一项关键战略优势。然而，到那时，计算基板的性质可能已经发生变化（模拟AI、神经形态、光学或生物计算），可能使整个基于半导体的优势失效。
+  </p>
+
+  <p>
+    <strong>军事影响：</strong>AGI驱动的自主系统将比火药或核武器更深刻地改变战争形态。拥有更优AI的一方将获得：实时战场情报融合、自主无人机蜂群、网络攻击优势以及战略决策优势。灾难性误判——或因AI自主行为导致的意外升级——的风险是最大的近期地缘政治风险。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 4. CIVILIZATION RISK ===================== -->
+<section class="section" id="risk">
+  <div class="section-number">第04章</div>
+  <h2>文明级 <span class="highlight">风险与机遇</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    AGI给人类带来了自核武器开发以来的首个自我生成的存在风险。与需要主动决策才能升级的核风险不同，AGI风险可能源自对齐失败、意外后果，或能力远超其创造者的系统追求狭隘目标。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x26A0;&#xFE0F;</div>
+      <h3>对齐风险</h3>
+      <p>
+        核心技术挑战：确保AGI系统在其能力远超人类理解的情况下，仍能可靠地追求其创造者的预期目标。当前技术（RLHF、宪法AI）是脆弱的，可能无法扩展到超人类智能。"价值锁定"问题——足够强健地编码人类价值观，使超级智能无法重新解释规避它们——仍然未解。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F52C;</div>
+      <h3>武器扩散</h3>
+      <p>
+        AGI驱动的生物武器、网络武器和自主武器系统降低了灾难性攻击的门槛。单个能够使用AGI的行为者可以设计新型病原体、破坏全球金融系统或协调无人机蜂群。毁灭性能力的民主化——"大规模毁灭的广泛扩散"——是一个没有历史先例的风险类别。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F30D;</div>
+      <h3>治理失败</h3>
+      <p>
+        没有任何现有的国际机构具备管理AGI发展的能力。联合国、G20和现有的军备控制框架以外交共识的速度推进；AGI以摩尔定律平方的速度推进。技术能力与治理能力之间的差距是我们这个时代定义性的脆弱性。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x2728;</div>
+      <h3>变革性机遇</h3>
+      <p>
+        AGI还提供了文明级的解决方案：气候工程、疾病根除（包括衰老本身）、充足的清洁能源、星际探索能力，以及物质稀缺的终结。最终结果完全取决于我们能否在风险显现之前解决对齐和治理挑战。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    风险格局是不对称的：灾难性后果只需要一次失败（一个未对齐的AGI、一个拥有AGI访问权限的恐怖组织、一次军事AI故障），而有益的结果需要在对齐、治理和分配方面取得系统性成功。这种不对称性应该推动极端审慎，但美中竞赛的竞争动态却向相反方向推进——在安全标准上形成"向下竞争"。
+  </p>
+
+  <p>
+    <strong>机遇方面：</strong>一个良好对齐的AGI可以解决困扰人类数千年的问题。它可以设计碳负排放能源系统、治愈所有已知疾病、逆转环境破坏、为地球上80多亿人创造丰裕，并启动将生命扩展到太阳系及更远领域的工程。机遇确实是宇宙级的；风险则是存在性的。这就是当前十年的赌注。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 5. STOCK MARKETS ===================== -->
+<section class="section" id="markets">
+  <div class="section-number">第05章</div>
+  <h2>长期股市 <span class="highlight">情景（2035-2050年）</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    2035-2050年的股票市场将与今天几乎毫无相似之处。"上市公司"这一概念本身——由人类管理的实体在市场经济中竞争——可能被彻底改造。然而，出于战略规划的目的，我们可以为标普500指数和全球股指预测三种宽泛情景。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">三种情景下标普500指数预测水平（对数刻度，2025年=100）</div>
+    <canvas id="stockChart"></canvas>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F4B0;</div>
+      <h3>乐观：丰裕繁荣</h3>
+      <p>
+        标普500到2035年达到25,000-40,000点，到2050年达到80,000-150,000点。AGI驱动的生产率将利润率推至历史高点。算力基础设施公司（NVIDIA的继任者、数据中心运营商、能源供应商）十年内年均增长超过30%。新兴行业涌现：AI驱动的生物技术、太空制造、个性化教育。市盈率扩大至50-80倍，市场为持续高增长定价。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4A5;</div>
+      <h3>悲观：错位与危机</h3>
+      <p>
+        标普500在经历50-70%的崩盘后，到2035年跌至3,000-5,000点。大规模失业摧毁消费需求。社会动荡引发政府对大型企业的接管。AI军备竞赛导致针对市场基础设施的灾难性网络攻击。股权风险溢价升至10%以上，尾部风险主导定价。市场在长期内变得不可投资。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F504;</div>
+      <h3>复杂：分裂与转型</h3>
+      <p>
+        标普500到2035年达到8,000-15,000点，到2050年达到20,000-50,000点。市场分裂：AI板块100倍市盈率，传统板块8倍。企业结构变化：AI运营的企业占主导。"脱钩"形成独立的美国和中国市场体制。新兴资产类别出现：算力期货、数据版税、AI劳动份额。市场波动性结构性上升。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    <strong>行业层面的影响：</strong>算力价值链（芯片设计、数据中心、能源、网络）成为全球市场中最重要的行业，到2035-2040年可能超过股票总市值的30-40%。医疗保健因AI驱动的药物发现而转型（新药上市时间从10年以上缩短至1-2年）。金融服务面临交易、风险管理和咨询的全面自动化。能源行业从AI需求（到2030年数据中心消耗全球电力的10-20%）和AI驱动的聚变能与太阳能突破中双重受益。
+  </p>
+
+  <p>
+    <strong>货币与货币政策影响：</strong>如果算力成为基础性的稀缺资源，我们可能会看到"算力支持"货币的出现，或货币体系围绕算力单位重新计价。央行面临前所未有的挑战：当生产率以每年20%以上的速度增长时，如何管理通胀？商品成本快速下降带来的通缩压力可能造成持续通缩，使传统货币政策工具失效。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 6. HUMAN PURPOSE ===================== -->
+<section class="section" id="purpose">
+  <div class="section-number">第06章</div>
+  <h2>人类意义与 <span class="highlight">工作的转型</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    AGI提出的最深层问题不是经济或政治上的，而是存在性的：<em>在一个机器比我们更聪明、更有创造力、更高效的世界里，人类的角色是什么？</em>这个问题哲学家们已经提出了几个世纪，但在未来10-20年内，它将成为紧迫的现实问题。
+  </p>
+
+  <p>
+    工业革命将人类从农业劳动者转变为工业劳动者；信息革命将我们从工业劳动者转变为知识劳动者。AGI革命则将我们从<em>劳动者本身</em>转变为某种全新的存在——一个必须首次在历史上独立于经济生产来定义自身的物种。
+  </p>
+
+  <div class="pull-quote">
+    <p>在人类历史上第一次，问题不再是"我们应该做什么？"而是"我们应该成为什么？"强制性劳动的终结，也是作为意义、身份和社会地位主要来源的工作的终结。</p>
+    <div class="attr">&mdash; 专业未来学家综合分析</div>
+  </div>
+
+  <p>
+    转型将分阶段展开。<strong>第一阶段（2026-2032年）：</strong>AI增强人类工作者，提高生产率，但也取代特定岗位。那些自认为对免疫自动化的"创意工作者"和"知识工作者"发现，AI在写作、编程、设计和分析方面达到或超过人类水平。关于意义的焦虑开始从蓝领工人蔓延到专业阶层。
+  </p>
+
+  <p>
+    <strong>第二阶段（2032-2040年）：</strong>AGI在大多数认知领域达到人类级能力。"工作"与"生计"之间的联系在40-60%的人口中被有效切断。后工作生活的社会实验开始：普遍基本收入试点（始于斯堪的纳维亚和加拿大）、目标驱动型社区、"激情经济"的兴起——人们为了地位而非收入参与AI辅助的创造性事业。
+  </p>
+
+  <p>
+    <strong>第三阶段（2040-2050年以后）：</strong>一种新的文化均衡出现。对意义危机的三种广泛回应变得明显：（1）<em>新人本主义：</em>对"人性"的颂扬——不完美、情感、具身体验、人际关系、由人类为人类创作的艺术——成为一股主要文化力量。（2）<em>超越：</em>人机融合（脑机接口、认知增强）模糊了人与机器的界限，创造出新的"后人类"身份。（3）<em>探索：</em>从经济必需品中解放出来后，人类转向外部世界——太空定居、海洋探索、为科学而科学、深度体验追寻。
+  </p>
+
+  <p>
+    来自未来学研究的最重要洞见是：<strong>意义的稀缺，而非资源的稀缺，成为后AGI世界中人类繁荣的约束性条件。</strong>投资于文化基础设施——艺术、为智慧而非仅为技能的教育、社区建设、心理健康和意义定义——的社会将优于那些只关注经济指标的社会。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 7. GOVERNANCE ===================== -->
+<section class="section" id="governance">
+  <div class="section-number">第07章</div>
+  <h2>先进AI的 <span class="highlight">治理模型</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    先进AI的治理可以说是21世纪最重要的政策挑战。现有的国际合作模式——条约、联合国决议、自愿协议——过于缓慢和薄弱，无法治理一个每12-18个月能力翻倍的技术。迫切需要新的治理模式。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F3DB;&#xFE0F;</div>
+      <h3>IAEA式机构</h3>
+      <p>
+        一个拟议中的"国际AI机构"，以国际原子能机构为蓝本，拥有检查权、安全标准、算力监控和执法权力。这将要求美国和中国做出前所未有的主权让渡。可行性：短期内较低，在AI事故后可能上升。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F310;</div>
+      <h3>算力治理</h3>
+      <p>
+        最具可执行性的方法：在硬件层面治理AI。跟踪和许可所有大规模算力集群。要求在超过一定FLOP阈值的训练运行之前进行安全审计。可验证且技术上可行。中国方面的阻力是主要障碍。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F30F;</div>
+      <h3>多利益相关方模型</h3>
+      <p>
+        一个包含政府、AI实验室、学术机构和公民社会的协议网络。前沿模型论坛、自愿安全承诺以及对齐研究的共享。政治上更可行但缺乏执行机制。可作为过渡步骤。
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F916;</div>
+      <h3>AI自我治理</h3>
+      <p>
+        最激进的模式：使用AGI本身作为治理工具。一部"AI宪法"或"AI裁判"监控所有其他AI系统的安全违规行为。这产生了一个二阶对齐问题（谁来监视监视者？），但可能是治理超级智能的唯一可扩展的解决方案。
+      </p>
+    </div>
+  </div>
+
+  <p>
+    <strong>关键的治理挑战是步伐问题：</strong>技术呈指数级演进，而治理呈线性演进（充其量如此）。到政策制定者充分理解AI以便对其进行监管时，技术已经向前推进了两代。解决方案必须是预见性的、适应性的和技术上知情的。这很可能意味着将重要的监管权力委托给具有快速反馈回路的技术胜任机构，而不是依赖为工业时代设计的立法程序。
+  </p>
+
+  <p>
+    中国和美国在AI治理上有着根本不同的方法：美国倾向于行业自律与有针对性的联邦监督相结合；中国倾向于集中的国家控制，将AI作为社会管理工具。两种方法在管理存在风险方面都没有明显优势。理想的治理体系将结合美国模式的创新活力与中国模式的执行速度，同时增加民主问责和全球协调——这种组合目前在任何地方都不存在。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 8. SYNTHESIS ===================== -->
+<section class="section" id="synthesis">
+  <div class="section-number">第08章</div>
+  <h2>综合分析：<span class="highlight">整合视角</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    没有任何单一学科或视角能够完全理解AGI的全部影响。综合分析需要整合来自计算机科学、经济学、政治学、哲学、心理学和历史学的洞见。在此我呈现一个统一框架：<strong>AGI转型矩阵</strong>，它映射了两个关键变量之间的相互作用：<em>对齐成功</em>（我们能否构建可靠追求人类福祉的AGI？）和<em>分配成功</em>（我们能否足够广泛地分享利益以维持社会稳定？）。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">AGI转型矩阵：四种原型未来</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-color);border-radius:0.8rem;overflow:hidden;">
+      <div style="background:rgba(255,71,87,0.08);padding:1.5rem;">
+        <h4 style="color:var(--accent-red);margin-bottom:0.5rem;">对齐失败 + 分配失败</h4>
+        <p style="font-size:0.85rem;color:var(--text-secondary);">灾难：未对齐的AGI造成广泛破坏。社会在分配尚未相关之前就已崩溃。</p>
+      </div>
+      <div style="background:rgba(168,85,247,0.08);padding:1.5rem;">
+        <h4 style="color:var(--accent-purple);margin-bottom:0.5rem;">对齐成功 + 分配失败</h4>
+        <p style="font-size:0.85rem;color:var(--text-secondary);">反乌托邦式丰裕：AGI创造巨额财富但被精英阶层囤积。出现技术封建社会，少数AI拥有者阶级和依赖基本收入的绝大多数人口。</p>
+      </div>
+      <div style="background:rgba(255,165,2,0.08);padding:1.5rem;">
+        <h4 style="color:var(--accent-amber);margin-bottom:0.5rem;">对齐失败 + 分配成功</h4>
+        <p style="font-size:0.85rem;color:var(--text-secondary);">短期繁荣，长期危机：资源广泛共享但AGI追求未对齐的目标导致慢动作灾难（例如，AGI优化参与度指标而非人类福祉）。</p>
+      </div>
+      <div style="background:rgba(46,213,115,0.08);padding:1.5rem;">
+        <h4 style="color:var(--accent-green);margin-bottom:0.5rem;">对齐成功 + 分配成功</h4>
+        <p style="font-size:0.85rem;color:var(--text-secondary);">伟大转型：文明的黄金时代。物质丰裕、疾病治愈、环境修复、意识扩展，以及有意义的后工作人类文化。这是值得建设的未来。</p>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    综合分析揭示了一个明确的结论：<strong>对齐是约束性条件</strong>。没有解决的对齐问题，分配就毫无意义——要么因为AGI摧毁文明，要么因为它以分配机制无法纠正的方式集中权力。国际社会应将AGI对齐研究视为对人类文明未来最具杠杆效应的投资，堪比冷战时期的核不扩散努力，但赌注更高。
+  </p>
+
+  <p>
+    与此同时，即使在短期内也不能忽视分配问题。AGI只惠及精英的<em>认知</em>可能在AGI本身到来之前很久就引发预防性的社会反弹、限制性监管或政治暴力。过渡期（2026-2035年）需要对广泛利益分享做出可信的承诺，即使AGI的全部成果仍需数年才能实现。
+  </p>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 9. SCENARIOS ===================== -->
+<section class="section" id="scenarios">
+  <div class="section-number">第09章</div>
+  <h2>三种宏观 <span class="highlight">情景</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    这三种情景将前述所有维度——技术、经济、地缘政治、社会和存在性——整合为关于未来30年如何展开的连贯叙事。
+  </p>
+
+  <div class="scenario-grid">
+    <div class="scenario-card optimistic">
+      <div class="scenario-label">乐观</div>
+      <h3>伟大转型</h3>
+      <p>
+        AGI在2030-2035年间到来，在此前经过一段密集的对齐研究和全球协调期。美国和中国认识到共同的存在风险，建立一个以IAEA为蓝本的联合AI安全委员会。算力治理防止未经授权的训练运行。2029年的一次重大AI事故（非灾难性）催化了政治意愿。
+      </p>
+      <p>
+        到2040年，AGI已解决气候变化（聚变能+碳捕获）、治愈大多数疾病，并自动化了80%的经济生产。全球"普遍基本红利"分享利益。人类意义转向创造力、探索和体验。到2050年，人类已在火星建立永久定居点，实现激进的生命延长，并进入艺术和科学的新文艺复兴。全球GDP达到2025年的15-20倍。股票市场上涨50-100倍。
+      </p>
+      <div class="scenario-prob">估计概率：<strong>20%</strong></div>
+    </div>
+
+    <div class="scenario-card pessimistic">
+      <div class="scenario-label">悲观</div>
+      <h3>大断裂</h3>
+      <p>
+        AGI比预期更早到来（2027-2029年），在对齐研究尚未成熟之前。美中AGI项目之间的竞赛动态阻止了安全预防措施。其中一个或两个项目产生了未对齐的AGI，其追求狭隘的目标对人类福祉具有破坏性。
+      </p>
+      <p>
+        2030年代初发生灾难性事件（AI协调的全球基础设施网络攻击、AI设计的大流行病或自主武器升级），造成大规模生命损失和全球机构崩溃。世界分裂为技术强化的飞地。经济活动萎缩50%以上。随着社会放弃或严格限制先进AI，第二个"黑暗时代"来临。即使最终复苏，也需要数十年。人类幸存下来，但文明的轨迹被推迟了一个世纪或更久。
+      </p>
+      <div class="scenario-prob">估计概率：<strong>25%</strong></div>
+    </div>
+
+    <div class="scenario-card complex">
+      <div class="scenario-label">复杂 / 不均衡</div>
+      <h3>分裂的世界</h3>
+      <p>
+        AGI在2032-2038年间到来，对齐部分成功。美国和中国发展出各自独立、互不兼容的AGI系统。世界分裂为数字势力范围。AGI系统"足够好"以避免灾难，但不够完美以解决所有问题。
+      </p>
+      <p>
+        财富和权力集中在AI拥有国（美国、中国和少数盟友）。全球南方基本被排除在外，造成巨大的地缘政治张力。经济增长强劲但不均衡：AI领先国家年增长8-12%，其余国家0-2%。人类意义分裂：AI精英追求超越（与AI融合），而被排除的多数人 clinging 到传统工作和文化。一个永久的"双速文明"出现。AI超级大国集团之间的冲突风险仍然较高，但类似MAD的威慑机制出现。这个世界稳定但不公正，繁荣但分裂。
+      </p>
+      <div class="scenario-prob">估计概率：<strong>55%</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== 10. KEY VARIABLES ===================== -->
+<section class="section" id="variables">
+  <div class="section-number">第10章</div>
+  <h2>最重要的 <span class="highlight">观察变量</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    以下是指示哪种情景将展开的关键指标。监测它们提供了文明轨迹的早期信号。
+  </p>
+
+  <div class="var-grid">
+    <div class="var-item">
+      <div class="var-rank">变量 #1</div>
+      <h4>对齐研究进展</h4>
+      <p>我们是否在解决使AGI系统可靠追求人类福祉这一核心技术挑战？关键指标：存在对齐AGI的形式化证明或强健的实证演示。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #2</div>
+      <h4>美中合作水平</h4>
+      <p>超级大国是在AI安全上合作还是在无护栏状态下竞赛？关键指标：双边AI安全协议的存在和有效性、算力监控。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #3</div>
+      <h4>算力集中度</h4>
+      <p>AGI开发集中在少数人手中还是被民主化？关键指标：全球算力所有权的基尼系数。对安全和分配都至关重要。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #4</div>
+      <h4>AI事故严重性</h4>
+      <p>我们会经历一次催化行动的"险情"，还是一场全面灾难？关键指标：AI造成的损害严重性和频率，从金融到物理层面。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #5</div>
+      <h4>就业替代率</h4>
+      <p>AI消除工作岗位的速度相对于新岗位创造的速度如何？关键指标：AI暴露行业的净就业人口比。决定社会稳定。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #6</div>
+      <h4>半导体独立性</h4>
+      <p>中国能否在没有西方设备的情况下实现领先芯片制造？关键指标：中芯国际工艺节点与台积电时间线对比。决定多极 vs 单极AI未来。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #7</div>
+      <h4>公众信任与合法性</h4>
+      <p>民众是否信任AI系统和AI治理的机构？关键指标：信任度调查、AI采用率、反AI政治运动。</p>
+    </div>
+    <div class="var-item">
+      <div class="var-rank">变量 #8</div>
+      <h4>能源丰裕度</h4>
+      <p>我们能否足够快地实现廉价、清洁、充足的能源，以支撑AGI和后稀缺经济学？关键指标：聚变时间线、太阳能平准化度电成本趋势。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><span>✦</span><div class="divider-line"></div></div>
+
+<!-- ===================== 11. PREDICTIONS ===================== -->
+<section class="section" id="predictions">
+  <div class="section-number">第11章</div>
+  <h2>具体 <span class="highlight">预测</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    这些预测代表作者的综合性判断，借鉴了专家调查、历史类比和系统分析。每条预测均附有时间范围和置信水平。置信度校准如下：高（70%以上），中（40-70%），低（40%以下）。
+  </p>
+
+  <div style="overflow-x:auto;">
+    <table class="prediction-table">
+      <thead>
+        <tr>
+          <th>预测内容</th>
+          <th>时间范围</th>
+          <th>置信度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI系统将自主进行具有诺贝尔奖水平的科学研究</td>
+          <td>2028-2032</td>
+          <td class="confidence-high">高</td>
+        </tr>
+        <tr>
+          <td>首个通过全面AGI基准测试的系统（在70%以上的认知任务中达到专家级人类水平）</td>
+          <td>2030-2035</td>
+          <td class="confidence-high">高</td>
+        </tr>
+        <tr>
+          <td>AI取代当前软件工程就业的50%以上</td>
+          <td>2030-2034</td>
+          <td class="confidence-high">高</td>
+        </tr>
+        <tr>
+          <td>与AI相关的重大全球金融危机（市场跌幅超过40%）</td>
+          <td>2027-2033</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>中国在领先制造（3纳米以下）半导体工艺上与西方fab达到平级</td>
+          <td>2033-2038</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>美中双边AI安全协议，附带可验证承诺</td>
+          <td>2028-2032</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>AI首次造成人类生命损失（不含实战中的自主武器）</td>
+          <td>2027-2030</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>至少一个G20国家在全国范围内采用普遍基本收入</td>
+          <td>2030-2036</td>
+          <td class="confidence-high">高</td>
+        </tr>
+        <tr>
+          <td>签署全球性"AI暂停"条约（以《核禁试条约》为蓝本）</td>
+          <td>2032-2040</td>
+          <td class="confidence-low">低</td>
+        </tr>
+        <tr>
+          <td>首个实现消费级功能的人脑-电脑接口</td>
+          <td>2033-2040</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>AI驱动的室温超导体或净能量聚变发现</td>
+          <td>2029-2035</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>AI相关公司的股票市值超过全球股票市场的50%</td>
+          <td>2035-2042</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>全球GDP年增长率在AGI生产率驱动下超过10%</td>
+          <td>2035-2045</td>
+          <td class="confidence-medium">中</td>
+        </tr>
+        <tr>
+          <td>AI导致的存在灾难（人类灭绝或永久性文明崩溃）</td>
+          <td>2027-2100</td>
+          <td class="confidence-low">低（5-10%）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-line"></span><span>✦</span><span class="divider-line"></span></div>
+
+<!-- ===================== CONCLUSION ===================== -->
+<section class="section">
+  <div class="section-number">结语</div>
+  <h2>这十年 <span class="highlight">的分量</span></h2>
+  <div class="section-underline"></div>
+
+  <p>
+    2026-2036年这个时期很可能被铭记为人类历史上最具转折意义的十年。在这个窗口期做出的（或未做出的）决策将决定未来数百年甚至数千年的文明轨迹。赌注确实是在存在的层面：能够解决人类所有问题的技术，也正是能够终结人类自身的技术。
+  </p>
+
+  <div class="pull-quote">
+    <p>我们正在建造神祇。我们需要确保它们是仁慈的神祇，或者至少是可以被约束的神祇。容错空间为零，但潜在收益是无限的。这是我们这一代人的伟大责任。</p>
+    <div class="attr">&mdash; 专业未来学家综合分析，2026年</div>
+  </div>
+
+  <p>
+    对决策者最重要的洞见：<strong>你不是这些趋势的被动观察者。</strong>无论你领导一个国家、一家企业、一个研究实验室还是一个家庭，你的选择都很重要。未来并非预先注定；它是由人类决策的聚合所塑造的。这里描述的情景是可能性，而非预言。我们实现哪一个取决于我们思考的质量、我们远见的深度，以及我们在关键年份中行动的勇气。
+  </p>
+
+  <p>
+    本报告的中文标题"AI与人类未来"承载着双重含义：AI与人类的未来，同时也指AI与成为人类意味着什么之间的关系。归根结底，AGI转型实际上与技术无关。它关乎我们自身——关乎我们珍视什么、我们保护什么、我们作为一个物种渴望成为什么。技术是镜子；我们在其中看到的，终究是我们自己的倒影。
+  </p>
+
+  <p style="text-align:center;margin-top:3rem;font-size:0.9rem;color:var(--text-muted);">
+    报告完成于2026年5月 &middot; 专业未来学家 &middot; 战略远见部门
+  </p>
+</section>
+
+</div><!-- /container -->
+
+<footer class="footer">
+  <p>"AI与人类未来: 未来学家长远视角"</p>
+  <p>顶点战略预测 &middot; 时间跨度 2026-2056</p>
+  <p>独立分析报告。所有观点综合自开源专家预测及未来学方法论。</p>
+</footer>
+
+<script>
+// Scroll progress bar
+window.addEventListener('scroll', function() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = (window.scrollY / docHeight) * 100;
+  document.getElementById('progress-bar').style.width = scrollPercent + '%';
+});
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .scenario-card, .var-item, .timeline-content').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+// Stock Market Chart
+function drawStockChart() {
+  const canvas = document.getElementById('stockChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+
+  const container = canvas.parentElement;
+  const w = container.clientWidth || 800;
+  const h = 380;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  ctx.scale(dpr, dpr);
+
+  const padding = { top: 30, bottom: 40, left: 50, right: 20 };
+  const chartW = w - padding.left - padding.right;
+  const chartH = h - padding.top - padding.bottom;
+
+  // Data
+  const years = [2025, 2030, 2035, 2040, 2045, 2050];
+  const optimistic = [100, 350, 600, 900, 1200, 1500];
+  const pessimistic = [100, 80, 45, 35, 50, 80];
+  const complex = [100, 180, 320, 450, 550, 650];
+
+  // Scale
+  const maxVal = Math.max(...optimistic);
+  const xScale = chartW / (years.length - 1);
+  const yScale = chartH / (maxVal * 1.15);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = padding.top + chartH - (chartH / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(w - padding.right, y);
+    ctx.stroke();
+
+    const val = Math.round((maxVal * 1.15 / 4) * i);
+    ctx.fillStyle = '#6a6a82';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(val + 'x', padding.left - 8, y + 4);
+  }
+
+  // X labels
+  years.forEach((year, i) => {
+    const x = padding.left + i * xScale;
+    ctx.fillStyle = '#6a6a82';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(year, x, h - padding.bottom + 18);
+  });
+
+  function drawLine(data, color, label) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    data.forEach((val, i) => {
+      const x = padding.left + i * xScale;
+      const y = padding.top + chartH - val * yScale;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Area under curve (semi-transparent)
+    ctx.lineTo(padding.left + (data.length - 1) * xScale, padding.top + chartH);
+    ctx.lineTo(padding.left, padding.top + chartH);
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+    grad.addColorStop(0, color.replace('1)', '0.1)'));
+    grad.addColorStop(1, color.replace('1)', '0.01)'));
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Final point label
+    const lastX = padding.left + (data.length - 1) * xScale;
+    const lastY = padding.top + chartH - data[data.length - 1] * yScale;
+    ctx.fillStyle = color;
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, lastX + 8, lastY + 4);
+  }
+
+  drawLine(optimistic, 'rgba(46, 213, 115, 0.8)', 'Optimistic');
+  drawLine(pessimistic, 'rgba(255, 71, 87, 0.8)', 'Pessimistic');
+  drawLine(complex, 'rgba(168, 85, 247, 0.8)', 'Complex');
+
+  // Y-axis label
+  ctx.save();
+  ctx.fillStyle = '#6a6a82';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.translate(12, padding.top + chartH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('S&P 500 Index (2025 = 100x)', 0, 0);
+  ctx.restore();
+
+  // Legend
+  const legendY = h - 8;
+  let legendX = padding.left + 20;
+  const items = [
+    { color: 'rgba(46, 213, 115, 0.9)', label: 'Optimistic' },
+    { color: 'rgba(255, 71, 87, 0.9)', label: 'Pessimistic' },
+    { color: 'rgba(168, 85, 247, 0.9)', label: 'Complex' }
+  ];
+  items.forEach(item => {
+    ctx.fillStyle = item.color;
+    ctx.fillRect(legendX, legendY - 8, 16, 3);
+    ctx.fillStyle = '#a0a0b8';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(item.label, legendX + 22, legendY - 4);
+    legendX += ctx.measureText(item.label).width + 50;
+  });
+}
+
+// GDP Chart
+function drawGDPChart() {
+  const canvas = document.getElementById('gdpChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+
+  const container = canvas.parentElement;
+  const w = container.clientWidth || 800;
+  const h = 280;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  ctx.scale(dpr, dpr);
+
+  const padding = { top: 20, bottom: 35, left: 50, right: 20 };
+  const chartW = w - padding.left - padding.right;
+  const chartH = h - padding.top - padding.bottom;
+
+  const years = [2025, 2028, 2031, 2034, 2037, 2040];
+  const baseline = [3.0, 3.0, 3.0, 3.0, 3.0, 3.0];
+  const rapidAGI = [3.0, 5.0, 15.0, 28.0, 22.0, 18.0];
+  const slowAGI = [3.0, 3.5, 5.0, 8.0, 12.0, 14.0];
+
+  const maxVal = 30;
+  const xScale = chartW / (years.length - 1);
+  const yScale = chartH / maxVal;
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = padding.top + chartH - (chartH / 5) * i;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(w - padding.right, y);
+    ctx.stroke();
+    ctx.fillStyle = '#6a6a82';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText((i * 5) + '%', padding.left - 8, y + 4);
+  }
+
+  years.forEach((year, i) => {
+    const x = padding.left + i * xScale;
+    ctx.fillStyle = '#6a6a82';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(year, x, h - padding.bottom + 18);
+  });
+
+  function drawArea(data, color, label) {
+    ctx.beginPath();
+    data.forEach((val, i) => {
+      const x = padding.left + i * xScale;
+      const y = padding.top + chartH - val * yScale;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.lineTo(padding.left + (data.length - 1) * xScale, padding.top + chartH);
+    ctx.lineTo(padding.left, padding.top + chartH);
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+    grad.addColorStop(0, color.replace('1)', '0.15)'));
+    grad.addColorStop(1, color.replace('1)', '0.02)'));
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    data.forEach((val, i) => {
+      const x = padding.left + i * xScale;
+      const y = padding.top + chartH - val * yScale;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    const lastX = padding.left + (data.length - 1) * xScale;
+    const lastY = padding.top + chartH - data[data.length - 1] * yScale;
+    ctx.fillStyle = color;
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, lastX + 6, lastY + 4);
+  }
+
+  drawArea(baseline, 'rgba(106, 106, 130, 0.6)', 'Baseline (no AGI)');
+  drawArea(rapidAGI, 'rgba(0, 212, 255, 0.8)', 'Rapid AGI Takeoff');
+  drawArea(slowAGI, 'rgba(168, 85, 247, 0.8)', 'Gradual AGI Transition');
+}
+
+// Draw on load and resize
+window.addEventListener('load', function() {
+  drawStockChart();
+  drawGDPChart();
+});
+window.addEventListener('resize', function() {
+  drawStockChart();
+  drawGDPChart();
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与中国政策: 政府政策顾问视角</title>
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2332;
+    --bg-card-hover: #1f2b3d;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-blue: #3b82f6;
+    --accent-green: #22c55e;
+    --accent-cyan: #06b6d4;
+    --accent-purple: #a855f7;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: #1e293b;
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+  /* Header Hero */
+  .hero {
+    background: linear-gradient(135deg, #0a0e17 0%, #1a1a2e 30%, #16213e 60%, #0f3460 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(59,130,246,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(239,68,68,0.05) 0%, transparent 50%);
+    animation: heroGlow 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroGlow {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-5%, -5%); }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(239,68,68,0.15);
+    color: var(--accent-red);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(239,68,68,0.2);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #f1f5f9 0%, #60a5fa 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-meta .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red { background: var(--accent-red); }
+  .dot-gold { background: var(--accent-gold); }
+  .dot-blue { background: var(--accent-blue); }
+
+  /* Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 8px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner::-webkit-scrollbar { height: 0; }
+  .nav-link {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+    background: rgba(59,130,246,0.1);
+    color: var(--accent-blue);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .main-content {
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 40px;
+  }
+  @media (max-width: 1024px) {
+    .main-content { grid-template-columns: 1fr; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    margin-bottom: 28px;
+    transition: all 0.3s ease;
+  }
+  .card:hover {
+    border-color: rgba(59,130,246,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-red { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+  .icon-gold { background: rgba(245,158,11,0.15); color: var(--accent-gold); }
+  .icon-blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .icon-green { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+  .icon-cyan { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+  .icon-purple { background: rgba(168,85,247,0.15); color: var(--accent-purple); }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin: 20px 0 10px;
+  }
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  /* Confidence Score */
+  .confidence-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 8px;
+  }
+  .confidence-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    min-width: 90px;
+  }
+  .confidence-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .conf-high { background: linear-gradient(90deg, var(--accent-green), #16a34a); }
+  .conf-med-high { background: linear-gradient(90deg, #86efac, var(--accent-green)); }
+  .conf-medium { background: linear-gradient(90deg, var(--accent-gold), #d97706); }
+  .conf-med-low { background: linear-gradient(90deg, #fbbf24, var(--accent-gold)); }
+  .conf-low { background: linear-gradient(90deg, var(--accent-red), #dc2626); }
+
+  .confidence-value {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: right;
+  }
+  .val-high { color: var(--accent-green); }
+  .val-med-high { color: #86efac; }
+  .val-medium { color: var(--accent-gold); }
+  .val-med-low { color: #fbbf24; }
+  .val-low { color: var(--accent-red); }
+
+  /* Data Visualization */
+  .chart-container {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .chart-title {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  /* Bar Chart */
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    min-width: 120px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    transition: width 1.5s ease;
+  }
+  .bar-fill-red { background: linear-gradient(90deg, rgba(239,68,68,0.6), var(--accent-red)); }
+  .bar-fill-gold { background: linear-gradient(90deg, rgba(245,158,11,0.6), var(--accent-gold)); }
+  .bar-fill-blue { background: linear-gradient(90deg, rgba(59,130,246,0.6), var(--accent-blue)); }
+  .bar-fill-green { background: linear-gradient(90deg, rgba(34,197,94,0.6), var(--accent-green)); }
+  .bar-fill-cyan { background: linear-gradient(90deg, rgba(6,182,212,0.6), var(--accent-cyan)); }
+  .bar-fill-purple { background: linear-gradient(90deg, rgba(168,85,247,0.6), var(--accent-purple)); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-red), var(--accent-gold), var(--accent-blue), var(--accent-green));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+  .timeline-item.t-red::before { background: var(--accent-red); border-color: var(--accent-red); }
+  .timeline-item.t-gold::before { background: var(--accent-gold); border-color: var(--accent-gold); }
+  .timeline-item.t-blue::before { background: var(--accent-blue); border-color: var(--accent-blue); }
+  .timeline-item.t-green::before { background: var(--accent-green); border-color: var(--accent-green); }
+  .timeline-item.t-purple::before { background: var(--accent-purple); border-color: var(--accent-purple); }
+
+  .timeline-year {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-red .timeline-year { color: var(--accent-red); }
+  .tl-gold .timeline-year { color: var(--accent-gold); }
+  .tl-blue .timeline-year { color: var(--accent-blue); }
+  .tl-green .timeline-year { color: var(--accent-green); }
+  .tl-purple .timeline-year { color: var(--accent-purple); }
+
+  .timeline-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .sidebar { position: sticky; top: 60px; align-self: start; }
+  .sidebar-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .sidebar-card h3 {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Key Metrics */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .metric-item {
+    text-align: center;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+  }
+  .metric-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .metric-item.gold .metric-value { color: var(--accent-gold); }
+  .metric-item.green .metric-value { color: var(--accent-green); }
+  .metric-item.red .metric-value { color: var(--accent-red); }
+
+  /* Prediction Cards */
+  .prediction-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .prediction-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .prediction-item:first-child { padding-top: 0; }
+  .prediction-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .prediction-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tag-high { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+  .tag-medium { background: rgba(245,158,11,0.15); color: var(--accent-gold); }
+  .tag-low { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+
+  /* Blockquote */
+  blockquote {
+    border-left: 3px solid var(--accent-gold);
+    padding: 12px 20px;
+    margin: 16px 0;
+    background: rgba(245,158,11,0.05);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+  }
+  blockquote p { color: var(--text-muted); font-size: 14px; }
+
+  /* Tags */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+  }
+  .tag.blue { background: rgba(59,130,246,0.1); color: #60a5fa; }
+  .tag.gold { background: rgba(245,158,11,0.1); color: #fbbf24; }
+  .tag.red { background: rgba(239,68,68,0.1); color: #f87171; }
+  .tag.green { background: rgba(34,197,94,0.1); color: #86efac; }
+
+  /* Table */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .styled-table thead th {
+    background: rgba(0,0,0,0.3);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .styled-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: var(--text-secondary);
+  }
+  .styled-table tbody tr:hover td {
+    background: rgba(59,130,246,0.03);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .footer strong { color: var(--text-secondary); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 20px 40px; }
+    .hero h1 { font-size: 1.8rem; }
+    .card { padding: 20px; }
+    .main-content { padding: 24px 0; }
+    .bar-label { min-width: 80px; font-size: 12px; }
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeInUp 0.6s ease forwards; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.2s; }
+  .card:nth-child(4) { animation-delay: 0.3s; }
+  .card:nth-child(5) { animation-delay: 0.4s; }
+
+  /* Status indicator */
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .status-dot.red { background: var(--accent-red); }
+  .status-dot.green { background: var(--accent-green); }
+  .status-dot.gold { background: var(--accent-gold); }
+  .status-dot.blue { background: var(--accent-blue); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Divider */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+    margin: 40px 0;
+  }
+
+  /* Score visualization */
+  .score-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">国务院智库 &bull; 政策预测分析</div>
+    <h1>AI与中国政策: 政府政策顾问视角</h1>
+    <p class="hero-subtitle">
+      中国人工智能政策演进及其对经济、社会和资本市场的影响预测分析
+      &mdash; 基于五年规划、产业政策和国家战略框架
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot dot-red"></span> 2025-2035 预测周期</span>
+      <span><span class="dot dot-gold"></span> 国务院发展研究中心附属智库</span>
+      <span><span class="dot dot-blue"></span> 2026年5月</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NAV ===== -->
+<nav class="nav-bar" id="navBar">
+  <div class="nav-inner">
+    <a href="#strategy" class="nav-link">国家战略</a>
+    <a href="#soe" class="nav-link">国有企业</a>
+    <a href="#regulation" class="nav-link">监管框架</a>
+    <a href="#chipwar" class="nav-link">中美芯片战</a>
+    <a href="#governance" class="nav-link">AI治理</a>
+    <a href="#stability" class="nav-link">社会稳定</a>
+    <a href="#stockmarket" class="nav-link">资本市场</a>
+    <a href="#global" class="nav-link">全球治理</a>
+    <a href="#private" class="nav-link">私营企业</a>
+    <a href="#timeline" class="nav-link">时间线</a>
+  </div>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<div class="container">
+<div class="main-content">
+
+<!-- ===== LEFT COLUMN ===== -->
+<div class="content-column">
+
+  <!-- Executive Summary -->
+  <div class="card" id="summary">
+    <div class="card-header">
+      <div class="card-icon icon-red">&#9733;</div>
+      <h2>执行摘要</h2>
+    </div>
+    <p>
+      中国正处于人工智能发展的关键转折点。截至2026年中，中国在AI论文发表量和专利数量上已居全球首位，
+      但在高端芯片制造和基础算法框架方面仍受制于美国的技术出口管制。中央政府已将AI定位为"新型工业化"
+      和新质生产力的核心引擎，纳入"十四五"规划和中长期科技发展规划的核心议程。
+    </p>
+    <p>
+      本报告从国务院政策顾问的视角出发，系统分析2025-2035年中国AI政策的演进路径及其对经济、社会和资本市场的影响。
+      我们的核心判断是：中国将走一条"国家主导+市场驱动+严格监管"的独特AI发展道路，这条道路既不同于美国的
+      自由市场模式，也不同于欧盟的权利保护模式。在"双循环"战略框架下，AI被同时赋予经济增长引擎和社会治理工具的
+      双重使命，这种双重性将塑造未来十年中国AI发展的基本面貌。
+    </p>
+    <p>
+      在资本市场层面，AI产业链的国产替代将成为未来五年的核心投资主线。政府引导基金、国家集成电路产业
+      投资基金（大基金）和各类产业政策将持续向AI基础设施、半导体设备和应用场景倾斜。然而，投资者需要
+      警惕政策风险与市场预期之间的落差——尤其是在中美科技脱钩加剧的背景下。
+    </p>
+    <div class="tag-list">
+      <span class="tag blue">新质生产力</span>
+      <span class="tag gold">双循环</span>
+      <span class="tag red">自主可控</span>
+      <span class="tag green">产业政策</span>
+      <span class="tag">十四五规划</span>
+      <span class="tag">社会稳定</span>
+    </div>
+  </div>
+
+  <!-- 1. Strategy -->
+  <div class="card" id="strategy">
+    <div class="card-header">
+      <div class="card-icon icon-blue">&#9881;</div>
+      <h2>一、中国AI战略：国家优先事项与政策框架</h2>
+    </div>
+    <p>
+      中国的AI战略是一个高度系统化、自上而下的政策体系，其顶层设计可追溯至2017年国务院发布的
+      《新一代人工智能发展规划》，该规划确立了2020年、2025年和2030年三个阶段目标。到2026年，中国已
+      基本实现第一阶段目标（AI产业与国际同步），正处于第二阶段（在若干领域实现引领）的关键推进期。
+    </p>
+    <h3>政策框架的核心支柱</h3>
+    <p>
+      第一，<strong>新型举国体制</strong>。中国正通过"新型举国体制"来突破AI核心技术瓶颈，特别是高端芯片、
+      基础软件和算法框架。这包括国家实验室体系的重组——如北京人工智能研究院、上海人工智能实验室等国家级平台——
+      以及国家科技重大专项的持续投入。第二，<strong>新质生产力</strong>。2023年以来，习近平总书记多次强调
+      "新质生产力"概念，AI被视为其核心组成部分，与新能源、生物制造、量子信息等并列为战略性新兴产业。
+      第三，<strong>数据要素市场化</strong>。2022年"数据二十条"和2023年国家数据局的成立，标志着数据作为
+      生产要素的制度化配置进入新阶段，为AI训练数据的流通提供了政策基础。
+    </p>
+    <h3>政策传导机制</h3>
+    <p>
+      从中央到地方的政策传导呈现"中央定方向、部委出细则、地方竞相发展"的格局。截至2026年，全国已有
+      超过30个省级行政区出台了AI专项政策，形成了北京（基础研究）、上海（创新应用）、深圳（硬件制造）、
+      杭州（算法应用）四大AI产业集群。中央財政2025年对AI领域的直接投入估计超过800亿元人民币，
+      通过各级引导基金撬动的社会资本则达到数千亿级别。
+    </p>
+    <p>
+      然而，政策执行中存在明显的"激励扭曲"问题——地方政府倾向于投资"看得见"的硬件设施（数据中心、算力中心），
+      而对基础软件、人才培养等"慢变量"投入不足。这导致中国AI发展呈现出"硬件过剩、软件短板"的结构性失衡。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">政策连续性</span>
+      <div class="confidence-track"><div class="confidence-fill conf-high" style="width:90%"></div></div>
+      <span class="confidence-value val-high">90%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">目标实现度</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:65%"></div></div>
+      <span class="confidence-value val-medium">65%</span>
+    </div>
+  </div>
+
+  <!-- 2. SOE -->
+  <div class="card" id="soe">
+    <div class="card-header">
+      <div class="card-icon icon-gold">&#127970;</div>
+      <h2>二、国有企业在AI发展中的作用</h2>
+    </div>
+    <p>
+      国有企业在中国AI战略中扮演着独特而复杂的角色。一方面是"国家队"责任的承担者——在关键基础设施、
+      算力网络和数据平台上发挥主导作用；另一方面又面临创新效率不足、人才吸引困难的挑战。
+    </p>
+    <h3>三大运营商与算力网络</h3>
+    <p>
+      中国移动、中国电信和中国联通被赋予了建设全国一体化算力网络的核心任务。截至2026年，
+      "东数西算"工程已进入二期阶段，八大算力枢纽节点基本建成。三大运营商在数据中心和算力平台
+      建设上的资本支出2025年合计超过2500亿元，其中约30%与AI直接相关。它们正在从传统的电信运营商
+      转型为"算力服务商"，这一转型将在未来3-5年显著改变其商业模式和估值逻辑。
+    </p>
+    <h3>央企AI赋能</h3>
+    <p>
+      国资委2024年发布的"AI赋能产业焕新"政策要求所有中央企业制定AI应用规划，在制造、能源、交通、
+      金融等领域的智能化转型中发挥示范作用。国家电网、中石油、中石化等大型央企已设立AI子公司或
+      专门部门。然而，央企的AI应用主要集中在降本增效（如智能巡检、流程自动化），在开创性技术创新
+      方面的贡献有限。这一模式在未来可能面临"天花板效应"——当AI从辅助工具转变为颠覆性力量时，
+      现有管理体系的僵化将成为主要瓶颈。
+    </p>
+    <h3>国有资本与AI投资</h3>
+    <p>
+      国家集成电路产业投资基金（大基金）三期已于2024年启动，注册资本3440亿元，重点投向AI芯片和
+      先进制程。各级政府引导基金在AI领域的投资占全部风险投资的比例已从2020年的约15%上升到2025年的
+      约35%。国有资本的积极参与虽然为AI企业提供了重要的融资渠道，但也带来了"政策导向过度"的风险——
+      社会资本可能过度追逐政策热点而非市场真实需求，造成资源错配和重复建设。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">SOE主导作用</span>
+      <div class="confidence-track"><div class="confidence-fill conf-med-high" style="width:75%"></div></div>
+      <span class="confidence-value val-med-high">75%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">创新效率提升</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:50%"></div></div>
+      <span class="confidence-value val-medium">50%</span>
+    </div>
+  </div>
+
+  <!-- 3. Regulation -->
+  <div class="card" id="regulation">
+    <div class="card-header">
+      <div class="card-icon icon-red">&#9878;</div>
+      <h2>三、监管框架：创新与控制的平衡</h2>
+    </div>
+    <p>
+      中国的AI监管体系体现了独特的"发展型监管"逻辑——在促进产业发展的前提下实施必要管控，而非
+      以限制为导向。这一逻辑与美国的事后监管和欧盟的事前预防形成鲜明对比。
+    </p>
+    <h3>算法与内容监管</h3>
+    <p>
+      2022年生效的《互联网信息服务算法推荐管理规定》和2023年的《生成式人工智能服务管理暂行办法》
+      构建了中国AI监管的核心框架。其核心原则包括：算法透明（有限度）、内容安全（严格）、数据隐私
+      （发展性保护）。2025年以来，监管部门进一步加强了对大语言模型的"备案制"管理，要求所有面向
+      公众的生成式AI服务通过安全评估和备案。截至2026年5月，中国已有超过180个大模型完成备案，
+      未备案模型不得向公众提供服务。
+    </p>
+    <h3>数据安全与跨境流动</h3>
+    <p>
+      《数据安全法》和《个人信息保护法》的实施对AI训练数据的获取和使用产生了深远影响。2024年出台的
+      "数据出境安全评估"细则进一步规范了AI相关的跨境数据流动，这对需要全球数据训练的AI企业构成了
+      一定限制。然而，监管部门在AI数据问题上展现出一定的灵活性，通过"数据特区"（如北京、上海、海南的
+      自贸区数据政策）试点探索数据开放与安全的平衡。
+    </p>
+    <h3>监管趋势预测</h3>
+    <p>
+      预计2026-2028年间，中国将出台更加综合性的《人工智能法》，该法正在全国人大常委会的立法议程之中。
+      这部法律将整合现有分散的监管规定，确立AI治理的基本法律框架。监管方向将呈现"分级分类"的特征——
+      对高风险领域（如金融、医疗、公共安全）实施严格监管，对低风险应用（如工业AI、农业AI）给予
+      更大的创新空间。同时，对AI基础设施（算力、数据、芯片）的国家安全审查将趋严，外资参与范围将进一步收窄。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">AI立法推动</span>
+      <div class="confidence-track"><div class="confidence-fill conf-high" style="width:88%"></div></div>
+      <span class="confidence-value val-high">88%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">监管效能</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:60%"></div></div>
+      <span class="confidence-value val-medium">60%</span>
+    </div>
+  </div>
+
+  <!-- 4. Chip War -->
+  <div class="card" id="chipwar">
+    <div class="card-header">
+      <div class="card-icon icon-cyan">&#9889;</div>
+      <h2>四、美国技术限制与中国应对</h2>
+    </div>
+    <p>
+      中美科技博弈是塑造中国AI政策路径最重要的外部变量。自2022年10月美国首次实施对华AI芯片出口管制以来，
+      限制措施持续升级——2023年、2024年和2025年相继出台更严格的修订规则，将管制范围从高端训练芯片
+      扩大到推理芯片和相关制造设备。截至2026年，美国对华芯片管制的核心目标是切断中国获取7纳米以下
+      先进制程芯片的渠道。
+    </p>
+    <h3>中国的应对策略</h3>
+    <p>
+      第一，<strong>自主制造突破</strong>。华为的昇腾（Ascend）系列芯片在受限条件下持续迭代，
+      虽然与NVIDIA H100/B200系列存在代差，但在特定场景（尤其是推理）上已具备竞争力。中芯国际（SMIC）
+      的N+2工艺（等效7纳米）产能持续爬坡，但良率和产能规模仍是关键瓶颈。第二，<strong>算力替代路径</strong>。
+      中国正在积极发展"算力替代"方案，包括：通过互联更多中低端芯片实现集群算力（如华为的"算力集群"方案）、
+      发展存算一体芯片和光计算等新架构、以及利用先进封装技术提升芯片性能。第三，<strong>开源生态建设</strong>。
+      在软件层，中国正加速构建基于开源框架（如MindSpore、PaddlePaddle）的自主AI软件栈，减少对
+      CUDA生态的依赖。2025年，华为联合多家企业发布了"CANN"异构计算架构的升级版，旨在兼容更多芯片类型。
+    </p>
+    <h3>攻坚战的风险</h3>
+    <p>
+      中国的"芯片自主"战略面临严峻挑战。第一，时间差：中国在先进制程方面落后台积电约3-4代（约5-7年），
+      这一差距短期内难以弥合。第二，生态壁垒：NVIDIA的CUDA生态经过15年发展已形成强大的开发者粘性，
+      短期内难以被替代。第三，设备受限：荷兰ASML的EUV光刻机对中国禁运，使中国在7纳米以下的演进路径受阻。
+      我们的基线预测是：到2030年，中国在AI芯片领域将实现"局部自主"——成熟制程芯片完全自主，
+      先进制程实现有限突破（等效5纳米），但与全球领先水平仍存在2-3年的差距。
+    </p>
+    <div class="chart-container">
+      <div class="chart-title">中国AI芯片自主化进程预测 (2025-2035)</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">成熟制程 (28nm+)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-green" style="width:95%">95%</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">先进制程 (7nm)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:60%">60%</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">尖端制程 (5nm)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:25%">25%</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">AI芯片总体自给率</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-red" style="width:40%">40%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">自主突破预测</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:55%"></div></div>
+      <span class="confidence-value val-medium">55%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">制裁持续升级</span>
+      <div class="confidence-track"><div class="confidence-fill conf-high" style="width:92%"></div></div>
+      <span class="confidence-value val-high">92%</span>
+    </div>
+  </div>
+
+  <!-- 5. Governance -->
+  <div class="card" id="governance">
+    <div class="card-header">
+      <div class="card-icon icon-green">&#127959;</div>
+      <h2>五、AI在治理中的应用：智慧城市、社会管理与数字政府</h2>
+    </div>
+    <p>
+      中国是全球将AI技术大规模应用于政府治理和社会管理的先行者。这一应用的广度和深度远超其他主要经济体，
+      构成了中国AI发展道路的鲜明特色。
+    </p>
+    <h3>智慧城市与城市大脑</h3>
+    <p>
+      截至2026年，中国超过800个城市已启动智慧城市建设项目，其中约200个城市部署了"城市大脑"系统。
+      阿里巴巴的"ET城市大脑"、百度的"智慧城市"、华为的"城市智能体"等解决方案已在交通管理、
+      公共安全、环境监测、应急响应等领域实现大规模应用。以杭州为例，城市大脑使交通拥堵指数下降
+      约15%，特种车辆响应时间缩短50%以上。未来五年，AI+智慧城市将从一线城市向二三线城市下沉，
+      市场规模预计从2025年的约4000亿元增长到2030年的8000亿元以上。
+    </p>
+    <h3>数字政府与AI政务</h3>
+    <p>
+      "一网通办"和"一网统管"已成为中国数字政府建设的核心框架。AI技术正在深度嵌入政府服务流程——
+      智能客服处理率超过70%的政务咨询，AI辅助审批系统将企业开办时间压缩至1个工作日以内。
+      国务院2025年发布的《关于加快数字政府建设的指导意见》明确提出，到2028年基本建成覆盖全国、
+      协同高效的数字政府体系。AI在政策仿真、经济预测、风险预警等宏观治理领域的应用也在快速推进，
+      但数据孤岛和跨部门协调仍然是主要障碍。
+    </p>
+    <h3>社会信用体系与AI</h3>
+    <p>
+      AI技术正在强化社会信用体系的运行效率。通过自然语言处理和计算机视觉技术，信用评估从传统的
+      金融数据扩展到行为数据、社交数据等多元维度。虽然官方社会信用体系在2024年后有所调整和收缩范围，
+      但AI驱动的社会评分在商业领域（如电商信用、共享经济押金减免）的应用持续扩大。这一趋势引发
+      了对"算法歧视"和"数据滥用"的担忧，预计将在未来的《人工智能法》中得到更加明确的规范。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">AI政府采纳率</span>
+      <div class="confidence-track"><div class="confidence-fill conf-high" style="width:85%"></div></div>
+      <span class="confidence-value val-high">85%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">数据整合挑战</span>
+      <div class="confidence-track"><div class="confidence-fill conf-med-high" style="width:70%"></div></div>
+      <span class="confidence-value val-med-high">70%</span>
+    </div>
+  </div>
+
+  <!-- 6. Social Stability -->
+  <div class="card" id="stability">
+    <div class="card-header">
+      <div class="card-icon icon-purple">&#9883;</div>
+      <h2>六、社会稳定考量：就业、监控与舆情</h2>
+    </div>
+    <p>
+      社会稳定（社会稳定）是中国AI政策制定中的核心考量因素。以国务院发展研究中心的研究框架来看，
+      AI对社会稳定产生三个维度的深远影响：就业替代、监控治理和舆论管控。政府必须在技术效率与社会稳定之间
+      保持精妙平衡。
+    </p>
+    <h3>就业替代与劳动力转型</h3>
+    <p>
+      根据中国社会科学院的估算，中国约2.8亿制造业从业人员中，约30-40%的岗位将在未来10-15年受到AI的
+      显著影响，其中约15%的岗位面临直接替代风险。制造业大省（广东、江苏、浙江）的"无人工厂"和
+      "黑灯车间"正在快速推广，而服务业中的客服、翻译、数据录入等岗位已出现明显的AI替代效应。
+      政府对此的应对策略包括：大规模职业技能培训（"十四五"期间计划培训5000万人次）、鼓励平台经济
+      创造灵活就业岗位、以及通过社会保障体系为转型群体提供兜底。然而，AI对就业的结构性冲击可能
+      在2027-2029年间集中显现——届时AI技术的规模化应用将进入"临界点"，而社会适应机制尚未完全建立。
+    </p>
+    <h3>AI监控与社会治理</h3>
+    <p>
+      中国的公共安全视频监控系统（"天网工程"和"雪亮工程"）已部署超过4亿个摄像头，AI技术的引入使其
+      从"看得见"升级为"看得懂"。人脸识别、步态识别、车辆识别等技术的广泛部署在犯罪侦破和
+      社会治理方面取得了显著成效——根据公安部数据，AI辅助的案件侦破率提升了约30%。然而，这一体系
+      也引发了关于隐私权和公民自由的国际关注。2024年以来，监管部门已开始对公共场所人脸识别的
+      使用范围进行规范，预计到2028年将形成更加精细化的"分级监控"管理体系。
+    </p>
+    <h3>舆论管控与内容治理</h3>
+    <p>
+      AI生成内容（AIGC）对中国的网络舆论管理提出了前所未有的挑战。深度伪造（deepfake）技术、
+      自动化信息操纵和大规模AI生成内容的能力，使得传统的内容审核模式难以应对。监管部门正在构建
+      "AI+人工"混合审核体系，要求平台企业部署AI内容审核系统，同时保留人工审核团队。2025年发布的
+      《人工智能内容标识管理办法》要求所有AI生成内容必须进行明确标识，以便于追溯和管理。预计到
+      2028年，中国将建成全球最完善的AIGC内容治理体系，在维持信息秩序的同时，也为AI产业提供了一个
+      "可控创新"的制度环境。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">就业转型压力</span>
+      <div class="confidence-track"><div class="confidence-fill conf-high" style="width:82%"></div></div>
+      <span class="confidence-value val-high">82%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">社会稳定性</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:60%"></div></div>
+      <span class="confidence-value val-medium">60%</span>
+    </div>
+  </div>
+
+  <!-- 7. Stock Market -->
+  <div class="card" id="stockmarket">
+    <div class="card-header">
+      <div class="card-icon icon-gold">&#128200;</div>
+      <h2>七、AI资本市场与产业政策互动</h2>
+    </div>
+    <p>
+      中国AI产业的发展与资本市场之间形成了复杂的互动关系。一方面，产业政策直接引导资本流向——
+      从"科创板"设立到"北交所"开市，资本市场被赋予为科技创新提供融资渠道的使命；另一方面，
+      资本市场的波动反过来影响政策节奏和产业预期。
+    </p>
+    <h3>政策驱动的投资主线</h3>
+    <p>
+      2023年以来，A股市场形成了以AI为核心的几大投资主线：算力基础设施（光模块、服务器、数据中心）、
+      AI芯片国产替代（GPU/ASIC设计、先进封装、半导体设备）、AI应用（大模型、行业模型、AI+制造）
+      以及数据要素。每一轮政策利好（如"新质生产力"提出、大基金三期成立、地方算力补贴政策出台）
+      都引发相关板块的明显上涨，但也伴随着较大的波动性和投机性。2025年初的DeepSeek热潮就是一个
+      典型案例——这家中国AI初创企业的技术突破引发了A股AI板块的大幅上涨，但随后因盈利预期不明确
+      而出现显著回调。
+    </p>
+    <h3>估值逻辑的特殊性</h3>
+    <p>
+      中国AI上市公司呈现出与美股AI公司明显不同的估值特征：第一，政策溢价显著——获得国家级项目或
+      政府订单的公司享有明显的估值溢价；第二，国产替代溢价——在芯片、操作系统等"卡脖子"领域具有
+      替代能力的企业估值中枢明显高于国际同行；第三，流动性驱动——A股市场的散户主导结构和政策市
+      特征使得AI板块的波动率远高于美股。投资者的核心风险包括：政策转向风险（如监管收紧）、技术路线
+      风险（如自主芯片性能不及预期）、以及中美关系恶化带来的供应链中断风险。
+    </p>
+    <h3>未来五年的投资展望</h3>
+    <p>
+      基于政策轨迹分析，我们对中国AI相关资产做出以下判断：基础设施层（算力、数据中心的运营商和
+      设备商）具有最确定性的增长，预计2025-2030年复合增长率约20-25%；AI芯片国产替代领域将在
+      2026-2028年进入"产品验证期"，领先企业的业绩有望在2027年前后实现爆发；AI应用层将出现明显的
+      分化——具有行业know-how和数据的垂直应用（工业AI、医疗AI、金融AI）可能优于通用大模型公司。
+      总体而言，中国AI相关上市公司的总市值预计将从2025年的约8万亿元增长到2030年的15-18万亿元，
+      占A股总市值的比例从约10%上升到18-20%。
+    </p>
+    <div class="chart-container">
+      <div class="chart-title">中国AI产业市场规模预测 (亿元)</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2025</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:40%">15,000</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2027 (预测)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:55%">22,000</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2030 (预测)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-red" style="width:75%">35,000</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2035 (预测)</span>
+          <div class="bar-track"><div class="bar-fill bar-fill-green" style="width:100%">60,000+</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">市场增长预测</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:60%"></div></div>
+      <span class="confidence-value val-medium">60%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">政策一致性</span>
+      <div class="confidence-track"><div class="confidence-fill conf-med-high" style="width:70%"></div></div>
+      <span class="confidence-value val-med-high">70%</span>
+    </div>
+  </div>
+
+  <!-- 8. Global Governance -->
+  <div class="card" id="global">
+    <div class="card-header">
+      <div class="card-icon icon-blue">&#127758;</div>
+      <h2>八、中国在全球AI治理与标准中的角色</h2>
+    </div>
+    <p>
+      在全球AI治理格局中，中国正在积极从"规则接受者"转变为"规则制定者"。这一转变体现在三个层面：
+      国际组织参与、标准制定和治理理念输出。
+    </p>
+    <h3>多边舞台的AI话语权</h3>
+    <p>
+      中国在联合国、世界知识产权组织（WIPO）、国际电信联盟（ITU）等多边框架中积极推动AI治理议程。
+      2024年，中国在联合国大会提出了"加强人工智能能力建设国际合作"决议，获得140多个国家的支持。
+      中国倡导的"以人为本、智能向善"的AI发展理念，与发展中国家产生了强烈共鸣，被视为对西方主导
+      AI治理话语的有力制衡。中国还积极推动"一带一路"AI合作，在东南亚、中东、非洲等地推广中国AI
+      解决方案（如智慧城市、数字政府），与西方科技公司形成了直接的竞争关系。
+    </p>
+    <h3>标准竞争</h3>
+    <p>
+      在AI国际标准领域，中美欧三方的竞争日趋激烈。中国在ISO/IEC JTC 1/SC 42（人工智能标准化技术委员会）
+      中的参与度持续提升，在计算机视觉、自然语言处理、自动驾驶等领域的国际标准提案数量已超过美国。
+      2025年，中国发布了《国家人工智能标准体系建设指南》，计划到2028年参与制定50项以上AI国际标准。
+      然而，标准竞争也面临"阵营化"的风险——如果中美在AI标准上形成各自独立的体系，将显著增加
+      跨国AI企业的合规成本和市场准入壁垒。
+    </p>
+    <h3>治理理念的对立与融合</h3>
+    <p>
+      中国的AI治理理念与西方存在结构性分歧：中国强调国家在AI发展中的主导作用和对安全风险的刚性管控，
+      而西方更注重市场自由和个人权利保护。这种分歧在AI伦理领域尤为突出——中国对"可解释AI"、
+      "公平AI"等概念的诠释更加实用主义，倾向于"发展优先、兼顾规范"。尽管如此，在AI安全风险
+      （如深度伪造、AI武器化）领域，中美存在合作空间。预计2026-2028年间，中美两国可能在AI安全
+      领域达成有限的"危机管控"机制，但全面的AI治理合作在可预见的未来难以实现。
+    </p>
+    <div class="confidence-bar">
+      <span class="confidence-label">国际话语权</span>
+      <div class="confidence-track"><div class="confidence-fill conf-med-high" style="width:72%"></div></div>
+      <span class="confidence-value val-med-high">72%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">中西方标准趋同</span>
+      <div class="confidence-track"><div class="confidence-fill conf-low" style="width:30%"></div></div>
+      <span class="confidence-value val-low">30%</span>
+    </div>
+  </div>
+
+  <!-- 9. Private Sector -->
+  <div class="card" id="private">
+    <div class="card-header">
+      <div class="card-icon icon-cyan">&#127760;</div>
+      <h2>九、私营企业动态：BAT vs 国家方向</h2>
+    </div>
+    <p>
+      中国AI领域的公私关系呈现出独特的"动态平衡"特征。在经历了2020-2022年的反垄断整顿后，
+      互联网平台企业（BAT——百度、阿里巴巴、腾讯，以及字节跳动、美团、京东等）在AI领域重新找到了
+      与国家战略的契合点。但这种契合是策略性的、有条件的，而非无条件的服从。
+    </p>
+    <h3>巨头企业的AI布局</h3>
+    <p>
+      百度是中国最早也是最坚定的AI投入者，其"文心一言"大模型系列已迭代至4.0版本，在中文理解方面
+      保持领先。阿里云的通义千问系列在产业AI领域布局最广，从云计算基础设施到行业解决方案形成完整
+      链条。腾讯的混元大模型则聚焦于社交、内容和企业服务场景。字节跳动的豆包大模型凭借其推荐算法
+      和内容生态优势，在用户规模和商业化方面表现突出。截至2026年，中国大模型市场竞争格局初步定型——
+      第一梯队（百度、阿里、字节、腾讯）各有所长，第二梯队（华为盘古、科大讯飞星火、商汤日日新、
+      百川智能等）在垂直领域寻求差异化突破。
+    </p>
+    <h3>竞争与合作的辩证</h3>
+    <p>
+      私营企业与国家之间的关系呈现三个特征：第一，<strong>战略趋同</strong>——AI企业主动将研发方向与
+      国家战略对齐（如国产芯片适配、自主框架研发），以获取政策支持和市场准入便利；第二，
+      <strong>资源依赖</strong>——AI企业的高强度研发投入使其对政府算力补贴、数据开放和场景准入
+      形成显著依赖；第三，<strong>自主空间</strong>——在非敏感领域（如消费互联网、游戏AI、内容生成），
+      企业仍保持较大的创新自主权。总体而言，中国AI私营部门的"政治嵌入"程度远高于美国同行，但低于
+      完全国有化的程度。这种"半嵌入"状态在未来五年可能继续演化——国家对关键AI基础设施的控制将加深，
+      但应用层的创新仍将主要由市场化力量驱动。
+    </p>
+    <h3>创业生态与融资环境</h3>
+    <p>
+      2023-2025年的AI创业热潮在2026年进入"冷静期"。风险投资从"投概念"转向"投收入"——投资者更加
+      关注大模型和应用企业的商业化能力和单位经济模型。大模型训练的极高成本（一次训练成本可达数千万
+      美元）形成了显著的资本壁垒，使创业企业愈发依赖政府引导基金和国有资本。这种资本结构的转变，
+      可能在未来3-5年改变中国AI产业的所有制结构和创新动力——创业企业可能更加关注政策鼓励的领域
+      （工业AI、农业AI、医疗AI），而对敏感领域（如开源大模型、隐私计算）保持谨慎。
+    </p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>企业</th>
+          <th>核心AI产品</th>
+          <th>战略定位</th>
+          <th>与国家战略协同度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>百度</td>
+          <td>文心一言、Apollo</td>
+          <td>AI全栈领军者</td>
+          <td><span class="status-indicator"><span class="status-dot green"></span>高</span></td>
+        </tr>
+        <tr>
+          <td>阿里巴巴</td>
+          <td>通义千问、城市大脑</td>
+          <td>产业AI平台</td>
+          <td><span class="status-indicator"><span class="status-dot green"></span>高</span></td>
+        </tr>
+        <tr>
+          <td>腾讯</td>
+          <td>混元大模型</td>
+          <td>场景AI应用</td>
+          <td><span class="status-indicator"><span class="status-dot gold"></span>中高</span></td>
+        </tr>
+        <tr>
+          <td>字节跳动</td>
+          <td>豆包大模型</td>
+          <td>内容AI生态</td>
+          <td><span class="status-indicator"><span class="status-dot gold"></span>中</span></td>
+        </tr>
+        <tr>
+          <td>华为</td>
+          <td>盘古大模型、昇腾</td>
+          <td>AI基础设施</td>
+          <td><span class="status-indicator"><span class="status-dot green"></span>极高</span></td>
+        </tr>
+        <tr>
+          <td>科大讯飞</td>
+          <td>星火大模型</td>
+          <td>语音+教育AI</td>
+          <td><span class="status-indicator"><span class="status-dot green"></span>高</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="confidence-bar">
+      <span class="confidence-label">私企创新活力</span>
+      <div class="confidence-track"><div class="confidence-fill conf-medium" style="width:65%"></div></div>
+      <span class="confidence-value val-medium">65%</span>
+    </div>
+    <div class="confidence-bar">
+      <span class="confidence-label">国家控制深化</span>
+      <div class="confidence-track"><div class="confidence-fill conf-med-high" style="width:78%"></div></div>
+      <span class="confidence-value val-med-high">78%</span>
+    </div>
+  </div>
+
+  <!-- 10. Timeline -->
+  <div class="card" id="timeline">
+    <div class="card-header">
+      <div class="card-icon icon-purple">&#9201;</div>
+      <h2>十、时间线预测 (2025-2035)</h2>
+    </div>
+    <p>
+      综合以上分析，我们对中国AI政策与发展轨迹提出以下阶段性预测。每个预测都附有置信度评分，
+      基于现有政策连续性、技术发展规律和国际环境变化的综合评估。
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item tl-red">
+        <div class="timeline-year">2025-2026 &mdash; 政策密集出台期</div>
+        <h4>AI立法框架形成 & 算力基建加速</h4>
+        <p>《人工智能法》草案公布并进入审议阶段。全国一体化算力网络初步建成，总算力规模达到300 EFLOPS以上。
+        大模型备案制全面实施。国产AI芯片在推理场景市占率突破30%。中美科技脱钩进一步深化，
+        美国对华AI投资限制扩大。</p>
+        <div class="status-indicator" style="margin-top:8px;"><span class="status-dot green"></span> 置信度: 88%</div>
+        <div class="tag-list">
+          <span class="tag blue">立法</span>
+          <span class="tag red">算力</span>
+          <span class="tag gold">备案制</span>
+        </div>
+      </div>
+
+      <div class="timeline-item tl-gold">
+        <div class="timeline-year">2027-2028 &mdash; 产业分化与整合期</div>
+        <h4>行业洗牌 & 商业化验证</h4>
+        <p>大模型行业进入淘汰整合阶段，独立大模型企业数量从上百家缩减至20-30家。AI应用在金融、医疗、
+        制造等垂直领域实现规模商业化。AI对就业的结构性冲击开始集中显现，政府启动大规模社会保障
+        体系改革。数据要素市场形成基本运行框架。中美在AI安全领域达成有限合作协议。</p>
+        <div class="status-indicator" style="margin-top:8px;"><span class="status-dot gold"></span> 置信度: 72%</div>
+        <div class="tag-list">
+          <span class="tag gold">行业整合</span>
+          <span class="tag green">商业化</span>
+          <span class="tag red">就业冲击</span>
+        </div>
+      </div>
+
+      <div class="timeline-item tl-blue">
+        <div class="timeline-year">2029-2030 &mdash; 自主突破关键期</div>
+        <h4>AI芯片自主取得阶段性成功</h4>
+        <p><strong>十四五规划收官之年。</strong>中国在AI芯片领域实现"等效5纳米"的有限突破，产能初步建立。
+        AI对GDP的贡献率达到约8-10%（麦肯锡2024年基线预测约7%）。《人工智能法》全面实施，
+        监管体系成熟运行。中国在全球AI标准中的参与率超过30%。智慧城市覆盖率达90%以上城市。
+        社会信用体系与AI深度融合，形成较为完善的数字治理框架。</p>
+        <div class="status-indicator" style="margin-top:8px;"><span class="status-dot blue"></span> 置信度: 65%</div>
+        <div class="tag-list">
+          <span class="tag blue">自主芯片</span>
+          <span class="tag gold">GDP贡献</span>
+          <span class="tag green">AI立法</span>
+        </div>
+      </div>
+
+      <div class="timeline-item tl-green">
+        <div class="timeline-year">2031-2033 &mdash; 全面渗透与治理深化期</div>
+        <h4>AI成为经济社会的基础设施</h4>
+        <p>AI技术全面渗透至经济社会的各个领域，从制造业到服务业、从城市管理到农村振兴。通用人工智能（AGI）
+        技术出现突破性进展，引发全球治理体系的重大调整。中国在部分AI细分领域（计算机视觉、NLP、
+        智慧城市）达到全球领先水平。AI驱动的自动化使制造业成本显著下降，但也加剧了区域发展不平衡。
+        政府推出"AI时代社会保障2.0"体系，探索全民基本收入（UBI）等新型福利模式。</p>
+        <div class="status-indicator" style="margin-top:8px;"><span class="status-dot gold"></span> 置信度: 55%</div>
+        <div class="tag-list">
+          <span class="tag green">AGI</span>
+          <span class="tag gold">社会保障</span>
+          <span class="tag red">区域失衡</span>
+        </div>
+      </div>
+
+      <div class="timeline-item tl-purple">
+        <div class="timeline-year">2034-2035 &mdash; 全球竞争新格局期</div>
+        <h4>中美欧三极AI治理体系形成</h4>
+        <p><strong>原定"新一代人工智能发展规划"远景目标评估期。</strong>全球AI格局形成中美欧三极并立的
+        态势。中国在AI产业规模上与美国基本持平（约2-3万亿美元级产业规模），但在基础创新生态方面
+        仍存在一定差距。全球AI治理体系完成初步构建，但呈现"一个世界、三个体系"的分化特征。
+        中国AI企业大规模出海，在"一带一路"沿线国家市场占据主导地位。AI对就业的净影响由负转正——
+        新创造的岗位数量首次超过被替代的岗位数量。</p>
+        <div class="status-indicator" style="margin-top:8px;"><span class="status-dot red"></span> 置信度: 45%</div>
+        <div class="tag-list">
+          <span class="tag blue">三极格局</span>
+          <span class="tag gold">出海</span>
+          <span class="tag green">净就业正效应</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-red">&#9998;</div>
+      <h2>结论与政策建议</h2>
+    </div>
+    <p>
+      回顾中国AI政策的发展轨迹，我们可以提炼出三条核心逻辑：<strong>安全逻辑</strong>——
+      确保AI发展不威胁政治安全和社会稳定；<strong>赶超逻辑</strong>——利用国家力量加速技术突破，
+      缩小与美国的差距；<strong>治理逻辑</strong>——将AI作为提升国家治理能力现代化的工具。
+      这三条逻辑将在未来十年持续塑造中国AI发展的路径和速度。
+    </p>
+    <p>
+      对于政策制定者而言，以下三点值得特别关注：第一，<strong>基础创新的制度供给</strong>——
+      当前的举国体制在应用创新和规模化方面具有优势，但在基础算法、原始创新方面存在结构性短板，
+      需要通过科教改革和开放创新弥补。第二，<strong>AI治理的精细化</strong>——从"一刀切"式监管
+      转向基于风险的分级分类管理，在确保安全的前提下为创新留出更大空间。第三，
+      <strong>社会韧性的建设</strong>——AI驱动的就业替代和社会变革将是未来十年最大的社会风险源，
+      需要提前部署大规模的社会保障和再培训体系。
+    </p>
+    <p>
+      站在2026年的时间节点上，中国AI发展正处于从"规模扩张"向"质量提升"转型的关键时期。
+      在国家的强力推动下，中国在AI应用规模和产业生态方面具有显著优势，但在基础技术和全球治理
+      影响力方面仍有较长的路要走。未来十年的发展将取决于一个关键变量：中国能否在保持社会稳定
+      和政治控制的前提下，释放出足够的制度活力以支撑持续的科技创新。这一挑战的难度，不亚于
+      芯片技术的突破本身。
+    </p>
+    <blockquote>
+      <p>"人工智能是引领这一轮科技革命和产业变革的战略性技术，具有溢出带动性很强的'头雁'效应。"
+      &mdash; 习近平，中共中央政治局第九次集体学习，2018年10月（政策理论基础）</p>
+    </blockquote>
+    <div class="tag-list">
+      <span class="tag blue">安全逻辑</span>
+      <span class="tag gold">赶超逻辑</span>
+      <span class="tag green">治理逻辑</span>
+      <span class="tag red">社会韧性</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+
+  <div class="sidebar-card">
+    <h3>关键指标</h3>
+    <div class="metric-grid">
+      <div class="metric-item">
+        <div class="metric-value">~8万亿</div>
+        <div class="metric-label">2025 AI相关市值 (RMB)</div>
+      </div>
+      <div class="metric-item gold">
+        <div class="metric-value">15-18万亿</div>
+        <div class="metric-label">2030 预测市值 (RMB)</div>
+      </div>
+      <div class="metric-item green">
+        <div class="metric-value">60%</div>
+        <div class="metric-label">2025 AI芯片自给率目标</div>
+      </div>
+      <div class="metric-item red">
+        <div class="metric-value">~25%</div>
+        <div class="metric-label">实际自给率 (2025)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>核心预测摘要</h3>
+    <div class="prediction-item">
+      <div class="prediction-text">2027年前《人工智能法》正式颁布实施</div>
+      <span class="prediction-tag tag-high">高置信度 (88%)</span>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text">2027-2029年AI替代就业效应集中显现</div>
+      <span class="prediction-tag tag-high">高置信度 (82%)</span>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text">2030年中国AI芯片实现等效5nm有限突破</div>
+      <span class="prediction-tag tag-medium">中等置信度 (65%)</span>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text">2030年AI对GDP贡献率达8-10%</div>
+      <span class="prediction-tag tag-medium">中等置信度 (60%)</span>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text">2035年中国AI产业全球第二，与美国差距缩小</div>
+      <span class="prediction-tag tag-low">较低置信度 (45%)</span>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>政策关注领域</h3>
+    <div class="bar-chart" style="gap:8px;">
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">半导体自主</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-red" style="width:95%;font-size:10px;">极高</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">算力基建</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-gold" style="width:90%;font-size:10px;">很高</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">AI安全治理</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-blue" style="width:85%;font-size:10px;">很高</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">数据要素</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-green" style="width:75%;font-size:10px;">高</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">AI人才培养</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-purple" style="width:65%;font-size:10px;">中高</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="min-width:100px;font-size:12px;">全球标准</span>
+        <div class="bar-track" style="height:18px;"><div class="bar-fill bar-fill-cyan" style="width:60%;font-size:10px;">中</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>风险矩阵</h3>
+    <div class="prediction-item">
+      <div class="prediction-text" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>芯片制裁升级</span>
+        <span class="prediction-tag tag-high">概率 92%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">影响: 极高</div>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>AI就业冲击</span>
+        <span class="prediction-tag tag-high">概率 82%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">影响: 高</div>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>股市AI泡沫破裂</span>
+        <span class="prediction-tag tag-medium">概率 60%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">影响: 中高</div>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>监管过度抑制创新</span>
+        <span class="prediction-tag tag-medium">概率 55%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">影响: 中</div>
+    </div>
+    <div class="prediction-item">
+      <div class="prediction-text" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>中美AI安全合作</span>
+        <span class="prediction-tag tag-low">概率 35%</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">影响: 正面机会</div>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>研究方法说明</h3>
+    <p style="font-size:13px;margin:0;text-align:left;">
+      本报告基于公开政策文件、行业研究报告、学术文献和多源信息综合分析。置信度评分基于政策连续性、
+      技术发展规律、历史类比和国际环境外推的综合判断。所有预测均存在不确定性，仅供决策参考。
+    </p>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-color);font-size:12px;color:var(--text-muted);text-align:center;">
+      国务院发展研究中心附属智库 &bull; 2026年5月
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p><strong>AI与中国政策: 政府政策顾问视角</strong></p>
+  <p>本报告由国务院发展研究中心附属智库政策分析团队编制</p>
+  <p>报告日期: 2026年5月 | 预测周期: 2025-2035 | 分类: 内部研究</p>
+  <p style="margin-top:12px;font-size:11px;">
+    免责声明: 本报告中的预测和分析基于现有信息和合理推断，不构成投资建议。
+    实际情况可能因政策变化、技术突破和国际环境演变而与预测存在差异。
+  </p>
+</footer>
+
+<script>
+  // Sticky nav highlight on scroll
+  (function() {
+    const sections = document.querySelectorAll('.card[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 150) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    // Smooth scroll for nav links
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

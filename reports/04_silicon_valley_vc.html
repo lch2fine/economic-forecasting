@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI投资浪潮: 硅谷风投视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #222240;
+    --accent-blue: #4f8cff;
+    --accent-purple: #7c5cfc;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00e676;
+    --accent-orange: #ff9100;
+    --accent-red: #ff1744;
+    --accent-pink: #f50057;
+    --text-primary: #e8e8f0;
+    --text-secondary: #9090a8;
+    --text-muted: #5c5c78;
+    --border-color: #2a2a40;
+    --gradient-1: linear-gradient(135deg, #4f8cff, #7c5cfc);
+    --gradient-2: linear-gradient(135deg, #00d4ff, #4f8cff);
+    --gradient-3: linear-gradient(135deg, #ff9100, #f50057);
+    --gradient-4: linear-gradient(135deg, #00e676, #00d4ff);
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Particle background */
+  #particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 20s infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+    25% { transform: translateY(-100px) translateX(30px); opacity: 0.3; }
+    50% { transform: translateY(-200px) translateX(-20px); opacity: 0.1; }
+    75% { transform: translateY(-300px) translateX(40px); opacity: 0.25; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(79,140,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(124,92,252,0.05) 0%, transparent 50%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(79,140,255,0.3);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    background: rgba(79,140,255,0.05);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #e8e8f0 0%, #4f8cff 40%, #7c5cfc 70%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, backdrop-filter 0.3s;
+  }
+
+  .nav.scrolled {
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo span {
+    color: var(--accent-blue);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent-blue);
+  }
+
+  /* Sections */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(79,140,255,0.2);
+    color: var(--accent-cyan);
+    background: rgba(79,140,255,0.05);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  /* Thesis Block */
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .thesis-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .thesis-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79,140,255,0.3);
+    box-shadow: var(--shadow-card);
+  }
+
+  .thesis-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .thesis-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .thesis-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Chart Containers */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .chart-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .chart-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Bar Chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    height: 250px;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    justify-content: space-around;
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-wrapper {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    height: 100%;
+  }
+
+  .bar {
+    width: 28px;
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    position: relative;
+    transition: height 1s ease;
+  }
+
+  .bar-us {
+    background: var(--gradient-1);
+  }
+
+  .bar-china {
+    background: var(--gradient-3);
+  }
+
+  .bar-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .bar-value {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Horizontal bar for confidence */
+  .confidence-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.8rem 0;
+  }
+
+  .confidence-label {
+    min-width: 200px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .confidence-track {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-primary);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1.5s ease;
+  }
+
+  .confidence-pct {
+    min-width: 40px;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .bar-chart {
+      height: 180px;
+      gap: 0.8rem;
+    }
+    .bar {
+      width: 18px;
+    }
+    .hero-stats {
+      gap: 1.5rem;
+    }
+    .nav-links {
+      display: none;
+    }
+    .section {
+      padding: 4rem 1.2rem;
+    }
+    .confidence-label {
+      min-width: 120px;
+      font-size: 0.8rem;
+    }
+  }
+
+  /* Company Cards */
+  .company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+
+  .company-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .company-card:hover {
+    border-color: rgba(79,140,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .company-card .name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .company-card .sector {
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+
+  .company-card .desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .company-card .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 0.8rem;
+    margin-right: 0.4rem;
+  }
+
+  .tag-valuation { background: rgba(0,212,255,0.1); color: var(--accent-cyan); }
+  .tag-funding { background: rgba(79,140,255,0.1); color: var(--accent-blue); }
+
+  /* Theme Cards */
+  .theme-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    border-left: 3px solid;
+    transition: transform 0.3s;
+  }
+
+  .theme-card:hover {
+    transform: translateX(6px);
+  }
+
+  .theme-card .theme-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .theme-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .theme-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* Impact Grid */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .impact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .impact-card:hover {
+    border-color: rgba(79,140,255,0.25);
+    transform: translateY(-3px);
+  }
+
+  .impact-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .impact-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .impact-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .impact-card .disruption-score {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Doughnut SVG */
+  .donut-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+  }
+
+  .donut-item {
+    text-align: center;
+  }
+
+  .donut-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+  }
+
+  .timeline-item {
+    padding-left: 50px;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 3px solid var(--accent-blue);
+  }
+
+  .timeline-item .year {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.3rem 0;
+  }
+
+  .timeline-item p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    margin: 2rem 0;
+  }
+
+  /* Comparison Table */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .comp-table th {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .comp-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(42,42,64,0.5);
+    color: var(--text-secondary);
+  }
+
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .comp-table tr:hover td {
+    background: rgba(79,140,255,0.03);
+  }
+
+  /* Pie Chart SVG */
+  .svg-chart {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  /* Footer */
+  .footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer strong {
+    color: var(--text-secondary);
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Sub-sector tags */
+  .sector-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+
+  .sector-tag {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    transition: all 0.2s;
+  }
+
+  .sector-tag:hover {
+    border-color: var(--accent-blue);
+    background: rgba(79,140,255,0.08);
+  }
+
+  /* Numbers callout */
+  .callout-number {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Quote block */
+  .quote-block {
+    border-left: 3px solid var(--accent-blue);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: rgba(79,140,255,0.03);
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .quote-attribution {
+    margin-top: 0.8rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--accent-cyan);
+  }
+
+  /* SVG animated ring */
+  .ring-svg {
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: var(--bg-primary);
+    stroke-width: 6;
+  }
+
+  .ring-fg {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 2s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-logo"><span>AI</span> 投资浪潮</a>
+  <ul class="nav-links">
+    <li><a href="#thesis">投资论点</a></li>
+    <li><a href="#us-landscape">美国</a></li>
+    <li><a href="#china-landscape">中国</a></li>
+    <li><a href="#comparison">对比</a></li>
+    <li><a href="#themes">主题</a></li>
+    <li><a href="#predictions">预测</a></li>
+    <li><a href="#impact">影响</a></li>
+  </ul>
+</nav>
+
+<!-- Particles -->
+<div id="particles">
+  <div class="particle" style="top:10%;left:10%;animation-delay:0s;animation-duration:18s;"></div>
+  <div class="particle" style="top:20%;left:80%;animation-delay:2s;animation-duration:22s;"></div>
+  <div class="particle" style="top:50%;left:30%;animation-delay:4s;animation-duration:16s;width:4px;height:4px;"></div>
+  <div class="particle" style="top:70%;left:70%;animation-delay:1s;animation-duration:20s;"></div>
+  <div class="particle" style="top:85%;left:15%;animation-delay:3s;animation-duration:24s;"></div>
+  <div class="particle" style="top:35%;left:90%;animation-delay:5s;animation-duration:19s;"></div>
+  <div class="particle" style="top:60%;left:5%;animation-delay:2.5s;animation-duration:21s;width:2px;height:2px;"></div>
+  <div class="particle" style="top:5%;left:50%;animation-delay:4.5s;animation-duration:17s;width:5px;height:5px;"></div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">&#9670; 2026 投资者情报报告</div>
+  <h1 class="hero-title">AI投资浪潮:<br>硅谷风投视角</h1>
+  <p class="hero-subtitle">从 Sand Hill Road 到中关村 — 我们正处于 AI 驱动的创业投资黄金时代。这份报告深入剖析中美两大AI生态系统的机遇、挑战与未来十年预测。</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">$180B+</div>
+      <div class="hero-stat-label">2025年全球AI风投总额</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">280+</div>
+      <div class="hero-stat-label">全球AI独角兽数量</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">40%</div>
+      <div class="hero-stat-label">AI占风投资金比例</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">5.2x</div>
+      <div class="hero-stat-label">AI退出平均回报倍数</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>滚动</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+  </div>
+</section>
+
+<!-- Investor Thesis -->
+<section class="section" id="thesis">
+  <div class="section-header animate">
+    <div class="section-tag">投资框架</div>
+    <h2 class="section-title">投资人论点与框架</h2>
+    <p class="section-desc">我们对未来十年AI革命的核心投资论点。</p>
+  </div>
+
+  <div class="quote-block animate">
+    "AI不是单一赛道——它是所有行业将被重建的新基座。赢得未来十年的风投机构，是那些将AI视为堪比互联网本身的基础设施级变革的机构。"
+    <div class="quote-attribution">— 顶级风投机构管理合伙人</div>
+  </div>
+
+  <div class="thesis-grid">
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(79,140,255,0.1);">&#9878;</div>
+      <h3>基础设施层重构</h3>
+      <p>全球计算市场规模超过4000亿美元，正围绕AI工作负载进行重构。我们认为半导体供应链、云基础设施和数据中心地产将迎来前所未有的资本部署。英伟达的主导地位是真实存在的，但其护城河正受到定制芯片（ASIC）、芯粒技术和Groq、Cerebras、d-Matrix等初创公司新架构的挑战。</p>
+    </div>
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(0,212,255,0.1);">&#9881;</div>
+      <h3>应用层百花齐放</h3>
+      <p>真正的价值捕获将向应用层迁移。这一模式与互联网发展轨迹一致：基础设施趋于商品化，应用层实现差异化。面向医疗、法律、金融服务和制造业的垂直AI Agent将催生下一代SaaS巨头。我们在寻找那些深刻理解特定工作流程的创始人，而非通用AI包装公司。</p>
+    </div>
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(0,230,118,0.1);">&#9830;</div>
+      <h3>数据飞轮与网络效应</h3>
+      <p>最具防御性的AI公司将拥有专有数据循环，每次用户交互都能自我优化。模型权重日益商品化——Llama 3和DeepSeek V3等开源模型已接近前沿能力。持久的护城河不在于模型本身，而在于数据飞轮、分发渠道和创造转换成本的工作流集成。</p>
+    </div>
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(124,92,252,0.1);">&#9733;</div>
+      <h3>中美平行生态</h3>
+      <p>AI生态正在分化为两条平行轨道：美国主导（开放创新、海量算力、出口管制）和中国主导（效率驱动工程、国内供应链、国家支持规模化）。成功的全球投资组合必须对两条轨道都有敞口。中国的DeepSeek证明了以十分之一的算力预算即可达到前沿能力——这是AI资本支出效率的范式转变。</p>
+    </div>
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(255,145,0,0.1);">&#9889;</div>
+      <h3>AI Native 颠覆传统行业</h3>
+      <p>每个营收超过1000亿美元的行业都将被AI原生初创公司颠覆。金融服务（贷款、保险、交易）、医疗健康（诊断、药物发现）、法律（文档审查、合同分析）和教育（个性化辅导）代表着数万亿美元的可寻址市场。现有企业虽心知肚明，但在结构上无法快速应对。</p>
+    </div>
+    <div class="thesis-card animate">
+      <div class="thesis-icon" style="background:rgba(245,0,87,0.1);">&#9888;</div>
+      <h3>风险与监管不确定性</h3>
+      <p>地缘政治风险（出口管制、芯片禁令）、监管碎片化（欧盟AI法案、美国总统行政令、中国内容监管法规）以及AI能力发展的不可预测节奏，共同构成了肥尾风险特征。我们的投资组合构建必须考虑二元结果：早期AI投资既有全垒打式上涨，也有完全亏损式下行。</p>
+    </div>
+  </div>
+</section>
+
+<!-- US Landscape -->
+<section class="section" id="us-landscape">
+  <div class="section-header animate">
+    <div class="section-tag">美国</div>
+    <h2 class="section-title">美国AI创业生态</h2>
+    <p class="section-desc">美国在AI创业公司创立、资本部署和前沿研究方面持续保持全球领先地位，这得益于世界级的人才集群、深厚的资本市场以及创业型冒险文化。</p>
+  </div>
+
+  <!-- Funding trend chart -->
+  <div class="chart-container animate">
+    <div class="chart-title">美国AI风投资本季度部署情况（2022-2026）</div>
+    <div class="chart-subtitle">展示AI投资占全部风投比例的加速增长趋势</div>
+    <div class="bar-chart" style="height:200px;">
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:25%;"></div></div><div class="bar-label">Q1'22</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:28%;"></div></div><div class="bar-label">Q2'22</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:22%;"></div></div><div class="bar-label">Q3'22</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:30%;"></div></div><div class="bar-label">Q4'22</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:45%;"></div></div><div class="bar-label">Q1'23</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:52%;"></div></div><div class="bar-label">Q2'23</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:48%;"></div></div><div class="bar-label">Q3'23</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:55%;"></div></div><div class="bar-label">Q4'23</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:68%;"></div></div><div class="bar-label">Q1'24</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:72%;"></div></div><div class="bar-label">Q2'24</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:78%;"></div></div><div class="bar-label">Q3'24</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:85%;"></div></div><div class="bar-label">Q4'24</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:90%;"></div></div><div class="bar-label">Q1'25</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:95%;"></div></div><div class="bar-label">Q2'25</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:92%;"></div></div><div class="bar-label">Q3'25</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:100%;"></div></div><div class="bar-label">Q4'25</div></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:2rem;margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">
+      <span style="display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--gradient-1);"></span> 美国AI风投（十亿美元）</span>
+    </div>
+  </div>
+
+  <div class="animate">
+    <h3 style="font-size:1.3rem;font-weight:700;margin:2rem 0 1rem;">关键赛道与明星公司</h3>
+    <p style="color:var(--text-secondary);margin-bottom:1.5rem;">美国AI生态覆盖基础模型、AI基础设施、垂直SaaS和前沿应用。以下是各子赛道最具代表性的公司。</p>
+  </div>
+
+  <div class="company-grid animate">
+    <div class="company-card">
+      <div class="name">OpenAI</div>
+      <div class="sector">基础模型 / AGI</div>
+      <div class="desc">GPT-4o、o3、Sora。估值超3000亿美元。本周期最具代表性的AI公司。以前所未有的规模训练前沿模型。</div>
+      <span class="tag tag-valuation">估值3000亿美元</span>
+      <span class="tag tag-funding">累计融资200亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Anthropic</div>
+      <div class="sector">安全AGI / 基础模型</div>
+      <div class="desc">Claude 4 Opus、Claude Code。估值超850亿美元。因安全性和可靠性受企业青睐。与AWS深度合作。</div>
+      <span class="tag tag-valuation">估值850亿美元</span>
+      <span class="tag tag-funding">累计融资140亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">xAI</div>
+      <div class="sector">基础模型 / 基础设施</div>
+      <div class="desc">Grok、Colossus超级计算机。19天建成10万张H100集群。马斯克押注追求真实的AI与海量算力。</div>
+      <span class="tag tag-valuation">估值750亿美元</span>
+      <span class="tag tag-funding">累计融资120亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Databricks</div>
+      <div class="sector">数据+AI基础设施</div>
+      <div class="desc">数据湖仓 + MosaicML收购。估值620亿美元。企业级AI数据平台。营收超30亿美元年化运行率。</div>
+      <span class="tag tag-valuation">估值620亿美元</span>
+      <span class="tag tag-funding">累计融资100亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Scale AI</div>
+      <div class="sector">AI数据基础设施</div>
+      <div class="desc">为前沿模型提供数据标注和RLHF流水线。估值超250亿美元。模型训练的关键基础设施层。</div>
+      <span class="tag tag-valuation">估值250亿美元</span>
+      <span class="tag tag-funding">累计融资16亿美元</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Perplexity AI</div>
+      <div class="sector">AI搜索 / 消费端</div>
+      <div class="desc">挑战谷歌的AI原生搜索引擎。估值90亿美元。月查询量超1亿次。通过订阅和广告实现收入增长。</div>
+      <span class="tag tag-valuation">估值90亿美元</span>
+      <span class="tag tag-funding">累计融资5亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Groq</div>
+      <div class="sector">AI芯片 / 推理</div>
+      <div class="desc">LPU（语言处理单元）实现超高速推理。估值超60亿美元。实时AI推理速度500+ tokens/秒。与Meta合作。</div>
+      <span class="tag tag-valuation">估值60亿美元</span>
+      <span class="tag tag-funding">累计融资10亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Cursor (Anysphere)</div>
+      <div class="sector">AI原生开发者工具</div>
+      <div class="desc">AI优先的代码编辑器。估值超100亿美元。400万+开发者。重新定义软件编写方式——AI编程杀手级应用。</div>
+      <span class="tag tag-valuation">估值100亿美元</span>
+      <span class="tag tag-funding">累计融资3亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">Anduril</div>
+      <div class="sector">国防AI</div>
+      <div class="desc">AI驱动的国防系统。估值超280亿美元。自主无人机、Lattice平台。重大国防部合同。国防技术领先者。</div>
+      <span class="tag tag-valuation">估值280亿美元</span>
+      <span class="tag tag-funding">累计融资40亿+</span>
+    </div>
+    <div class="company-card">
+      <div class="name">DevOcean / Glean</div>
+      <div class="sector">企业AI / 知识管理</div>
+      <div class="desc">AI驱动的企业搜索和知识管理。合计估值超45亿美元。引领企业AI应用浪潮。</div>
+      <span class="tag tag-valuation">估值45亿+</span>
+      <span class="tag tag-funding">累计融资8亿+</span>
+    </div>
+  </div>
+
+  <div class="animate" style="margin-top:2rem;">
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">美国AI投资趋势总结</h3>
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      2025年美国AI风投总额约达1100亿美元，约占全部美国风投资本的40%。市场呈现哑铃策略特征：基础模型公司获得大规模超级轮融资（5亿+美元），而种子期垂直AI应用则呈长尾分布。AI初创公司的平均种子轮融资额从2022年的300万美元增长到2025年的650万美元，反映了资本密集度和投资者信心的双重提升。
+    </p>
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      关键趋势包括：（1）AI编程助手崛起为最具商业成功性的AI产品类别（合计ARR超30亿美元）；（2）企业AI采购从试验阶段转向专项预算，平均占IT支出的8-12%；（3）基础模型公司转向云平台商业模式（API收入+托管微调）；（4）"Agentic AI"作为超越聊天机器人的下一范式崭露头角。
+    </p>
+    <p style="color:var(--text-secondary);">
+      美国在半导体设计（英伟达、AMD、Groq）、前沿模型开发和深厚资本市场方面保持着决定性优势。然而，人才竞争已将AI工程师薪酬推至惊人水平——新毕业博士可获50万至100万美元以上的总薪酬包，压缩了早期创业公司的资金跑道。
+    </p>
+  </div>
+</section>
+
+<!-- China Landscape -->
+<section class="section" id="china-landscape">
+  <div class="section-header animate">
+    <div class="section-tag">中国</div>
+    <h2 class="section-title">中国AI创业生态</h2>
+    <p class="section-desc">尽管面临出口管制和地缘政治逆风，中国AI生态展现出了非凡的韧性和创新力——尤其是在工程效率、应用层创新和国内规模化方面。</p>
+  </div>
+
+  <div class="two-col animate">
+    <div class="chart-container" style="margin:0;">
+      <div class="chart-title">中国AI各子赛道融资情况（2025）</div>
+      <div class="chart-subtitle">总计：各阶段约450亿美元</div>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;padding:1rem 0;">
+        <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.85rem;">基础模型</span><span style="font-size:0.85rem;font-weight:600;">35%</span></div><div style="height:8px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:35%;height:100%;background:var(--gradient-1);border-radius:10px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.85rem;">AI应用/SaaS</span><span style="font-size:0.85rem;font-weight:600;">28%</span></div><div style="height:8px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:28%;height:100%;background:var(--gradient-2);border-radius:10px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.85rem;">自动驾驶</span><span style="font-size:0.85rem;font-weight:600;">18%</span></div><div style="height:8px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:18%;height:100%;background:var(--gradient-4);border-radius:10px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.85rem;">半导体/硬件</span><span style="font-size:0.85rem;font-weight:600;">12%</span></div><div style="height:8px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:12%;height:100%;background:var(--gradient-3);border-radius:10px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.85rem;">机器人/工业AI</span><span style="font-size:0.85rem;font-weight:600;">7%</span></div><div style="height:8px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:7%;height:100%;background:var(--accent-pink);border-radius:10px;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="chart-container" style="margin:0;">
+      <div class="chart-title">主要玩家市场定位</div>
+      <div class="chart-subtitle">百度、阿里巴巴、字节跳动及崛起中的初创公司</div>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;padding:1.5rem 0;">
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(79,140,255,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-cyan);">BAT</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">百度（文心）、阿里巴巴（通义千问）、腾讯（混元）——每家投入50-100亿美元以上</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(0,230,118,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-green);">ByteDance</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">豆包AI，大规模算力投入，依托20亿+用户生态</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(255,145,0,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-orange);">DeepSeek</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">颠覆者。以十分之一成本实现前沿模型。估值超60亿美元。游戏规则改变者。</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(124,92,252,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-purple);">Zhipu AI</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">GLM系列，清华系背景。企业市场强劲增长。估值超40亿美元。</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(245,0,87,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-pink);">Moonshot AI</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Kimi Chat — 2000万+用户。长上下文窗口领导者。估值超30亿美元。</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:rgba(0,212,255,0.05);border-radius:8px;">
+          <div style="min-width:80px;font-size:0.8rem;font-weight:600;color:var(--accent-cyan);">01.AI (Yi)</div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">李开复创办。Yi系列模型。聚焦推理效率。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate" style="margin-top:2rem;">
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">中国AI创业生态深度分析</h3>
+
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      中国AI生态是一个约束催生创新的悖论。对先进半导体（英伟达H100/B200、ASML光刻机）的出口管制本意是减缓中国的AI进展。然而，它们反而催化了一波工程效率突破——最引人注目的是DeepSeek证明了通过架构创新（MoE优化、多token预测、大规模FP8混合精度训练），前沿模型能力可以用极少的算力实现。
+    </p>
+
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      监管环境是一把双刃剑。一方面，中国国务院已将AI列为国家战略重点，投入数千亿国有资金，建设AI基础设施（计算中心、数据平台），并为自动驾驶和AI医疗提供监管沙盒。另一方面，严格的内容审核要求、数据本地化规定以及不断演进的AI监管框架带来了合规成本，并限制了某些应用场景（尤其是面向消费者的生成式AI）。
+    </p>
+
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      人才格局正在变化。中国每年培养的STEM博士超过任何其他国家（每年约5万+人），而随着中美关系紧张，AI人才流失趋势部分逆转。然而，最优秀的中国AI研究人员日益面临签证限制，参加美国会议和合作的机会减少。这加速了本土研究生态系统的发展——中国AI研究论文现在在数量和质量（日益提升）上均可与美国媲美，尤其在计算机视觉、自然语言处理和强化学习领域。
+    </p>
+
+    <p style="color:var(--text-secondary);">
+      国内市场的动态有利于AI采用：11亿互联网用户，移动优先的生态在关键垂直领域（支付、电商、社交）的数字渗透率超过美国，以及渴望实现自动化的制造业。AI正在中国工厂（用于质检的计算机视觉、预测性维护）、物流（自动驾驶配送车、仓库机器人）和金融服务（信用评分、欺诈检测、智能投顾）中大规模部署。
+    </p>
+  </div>
+</section>
+
+<!-- US vs China Comparison -->
+<section class="section" id="comparison">
+  <div class="section-header animate">
+    <div class="section-tag">对比分析</div>
+    <h2 class="section-title">中美AI创业生态对比</h2>
+    <p class="section-desc">在最影响风投决策的关键维度上进行系统性对比。</p>
+  </div>
+
+  <div class="chart-container animate">
+    <div class="chart-title">中美AI生态对比矩阵</div>
+    <div class="chart-subtitle">关键风投维度的正面评估</div>
+    <div style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>美国</th>
+            <th>中国</th>
+            <th>优势方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI风投总额（2025）</td>
+            <td>~$110B</td>
+            <td>~$45B</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国</td>
+          </tr>
+          <tr>
+            <td>AI独角兽（私营）</td>
+            <td>~180</td>
+            <td>~70</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国</td>
+          </tr>
+          <tr>
+            <td>前沿模型能力</td>
+            <td>GPT-4o, Claude 4, Gemini 2.5</td>
+            <td>DeepSeek V3/R1, Qwen 2.5, Yi</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国（差距缩小中）</td>
+          </tr>
+          <tr>
+            <td>AI工程人才储备</td>
+            <td>约25万专业工程师</td>
+            <td>约30万专业工程师</td>
+            <td style="color:var(--accent-orange);font-weight:600;">中国（数量）</td>
+          </tr>
+          <tr>
+            <td>顶尖研究产出</td>
+            <td>Stanford, MIT, Berkeley, CMU</td>
+            <td>清华、北大、中科院、上海交大</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国（质量优势）</td>
+          </tr>
+          <tr>
+            <td>半导体获取</td>
+            <td>完全可获取（英伟达、台积电、ASML）</td>
+            <td>受限（华为、中芯国际、国产工具）</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国（结构性）</td>
+          </tr>
+          <tr>
+            <td>国内市场体量</td>
+            <td>约3.3亿用户，高SaaS支出</td>
+            <td>约11亿用户，单用户收入较低</td>
+            <td style="color:var(--accent-blue);font-weight:600;">取决于商业模式</td>
+          </tr>
+          <tr>
+            <td>监管环境</td>
+            <td>持续演进，分行业推进（欧盟AI法案等）</td>
+            <td>政府主导，内容管控严格</td>
+            <td style="color:var(--accent-orange);font-weight:600;">美国（更有利）</td>
+          </tr>
+          <tr>
+            <td>退出环境（IPO/并购）</td>
+            <td>活跃（纳斯达克、纽交所、并购活跃）</td>
+            <td>受限（港交所、A股、监管）</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国（结构性）</td>
+          </tr>
+          <tr>
+            <td>政府AI资金投入</td>
+            <td>50亿+联邦+国防部（间接）</td>
+            <td>500亿+政府引导基金+补贴</td>
+            <td style="color:var(--accent-red);font-weight:600;">中国（规模）</td>
+          </tr>
+          <tr>
+            <td>算力成本效率</td>
+            <td>硬件成本较低，人力成本较高</td>
+            <td>硬件成本较高，人力成本较低</td>
+            <td style="color:var(--accent-orange);font-weight:600;">中国（工程效率）</td>
+          </tr>
+          <tr>
+            <td>消费端AI采用</td>
+            <td>ChatGPT（3亿+周活跃用户）</td>
+            <td>豆包、Kimi、文心一言（合计5亿+用户）</td>
+            <td style="color:var(--accent-orange);font-weight:600;">中国（规模）</td>
+          </tr>
+          <tr>
+            <td>企业端AI采用</td>
+            <td>40%+企业正在积极部署</td>
+            <td>35%+企业正在积极部署</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国略优</td>
+          </tr>
+          <tr>
+            <td>知识产权保护/护城河持久性</td>
+            <td>专利、商业秘密、合同</td>
+            <td>商业秘密、速度、数据护城河</td>
+            <td style="color:var(--accent-blue);font-weight:600;">美国（法律框架）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Doughnut Chart SVG -->
+  <div class="chart-container animate">
+    <div class="chart-title">全球AI风投资金市场份额</div>
+    <div class="chart-subtitle">2025年预估分布</div>
+    <div class="donut-container">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#12121a" stroke-width="30"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#usGrad)" stroke-width="30" stroke-dasharray="377" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90,100,100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#chinaGrad)" stroke-width="30" stroke-dasharray="377" stroke-dashoffset="277" stroke-linecap="round" transform="rotate(108,100,100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2a2a40" stroke-width="30" stroke-dasharray="377" stroke-dashoffset="330" stroke-linecap="round" transform="rotate(252,100,100)"/>
+        <text x="100" y="95" text-anchor="middle" fill="#e8e8f0" font-size="14" font-weight="700">$180B+</text>
+        <text x="100" y="112" text-anchor="middle" fill="#5c5c78" font-size="9">全球总额</text>
+        <defs>
+          <linearGradient id="usGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4f8cff"/>
+            <stop offset="100%" stop-color="#7c5cfc"/>
+          </linearGradient>
+          <linearGradient id="chinaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff9100"/>
+            <stop offset="100%" stop-color="#f50057"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:0.6rem;"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--gradient-1);"></span><span style="font-size:0.9rem;">美国：~61%（1100亿美元）</span></div>
+        <div style="display:flex;align-items:center;gap:0.6rem;"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--gradient-3);"></span><span style="font-size:0.9rem;">中国：~25%（450亿美元）</span></div>
+        <div style="display:flex;align-items:center;gap:0.6rem;"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#2a2a40;"></span><span style="font-size:0.9rem;">世界其他地区：~14%（250亿美元）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Investment Themes -->
+<section class="section" id="themes">
+  <div class="section-header animate">
+    <div class="section-tag">重点推荐</div>
+    <h2 class="section-title">未来十年五大AI投资主题</h2>
+    <p class="section-desc">我们相信未来十年最具非对称风投规模回报的领域。</p>
+  </div>
+
+  <div class="theme-card animate" style="border-left-color:var(--accent-blue);">
+    <div class="theme-number" style="color:var(--accent-blue);">主题 01</div>
+    <h3>AI原生软件开发</h3>
+    <p>软件的构建方式正在被彻底重塑。AI编程助手（Cursor、Copilot、Devin、Cognition）不仅是生产力工具——它们代表了一种范式转变，"开发者"从逐行编写代码转向描述意图并审查AI生成的输出。我们预计到2028年，超过70%的生产代码将由AI生成。这为开发者工具、代码审查基础设施、自动化测试、部署自动化以及面向代码生成的微调模型创造了巨大机遇。AI开发者工具的TAM到2030年预计超过500亿美元。我们正积极投资于构建"AI原生开发操作系统"的公司——涵盖AI生成代码的CI/CD、运行时监控和安全扫描。</p>
+  </div>
+
+  <div class="theme-card animate" style="border-left-color:var(--accent-purple);">
+    <div class="theme-number" style="color:var(--accent-purple);">主题 02</div>
+    <h3>企业级垂直AI Agent</h3>
+    <p>2024-2025周期表明，通用聊天机器人的企业付费意愿有限。下一波是垂直AI Agent——针对特定行业端到端工作流自动化的专用AI系统。法律AI（Ironclad、EvenUp、Spellbook）起草合同并预测诉讼结果。医疗AI（Ambience、Abridge）处理临床文档、医疗编码和事先授权。金融AI（Stripe、Brex、Ramp的AI财务自动化）管理应付账款、对账和欺诈检测。这些公司实现5-10倍的总留存率，因为它们替代的是整个工作流，而非仅仅增强单个任务。市场机会涉及未来7年内2000亿美元以上的企业软件支出被AI Agent取代。</p>
+  </div>
+
+  <div class="theme-card animate" style="border-left-color:var(--accent-cyan);">
+    <div class="theme-number" style="color:var(--accent-cyan);">主题 03</div>
+    <h3>AI基础设施与算力效率</h3>
+    <p>AI进步的瓶颈是算力——包括训练和推理。三大子主题主导：（1）替代性AI芯片：Groq的LPU、Cerebras的晶圆级芯片、D-Matrix的数字存内计算，以及一批挑战英伟达近乎垄断地位的初创公司。仅推理芯片市场到2030年将超过800亿美元。（2）AI数据中心：功率优化设施、液冷和模块化数据中心。单个1GW AI数据中心建造成本达50-100亿美元。（3）推理优化：模型压缩、量化、推测性解码和缓存层，将推理成本降低10-100倍。Together AI、Fireworks AI和OctoAI等公司正在构建推理交付层。在效率层面，中国以约束驱动的创新正在产生真正新颖的方法。</p>
+  </div>
+
+  <div class="theme-card animate" style="border-left-color:var(--accent-green);">
+    <div class="theme-number" style="color:var(--accent-green);">主题 04</div>
+    <h3>AI医疗与生命科学</h3>
+    <p>医疗健康是AI颠覆的最大可寻址市场——仅美国年度支出就达4.5万亿美元。最有前景的子赛道：（1）AI药物发现：Recursion、Insilico和Isomorphic Labs等公司正在将10年药物开发周期压缩至2-3年。（2）AI诊断：放射学、病理学和皮肤科AI达到或超过专科医生准确率。FDA已批准900+款AI医疗器械。（3）AI临床工作流：环境记录、事先授权自动化和临床决策支持。关键洞察：医疗健康是数据丰富、高价值、受监管的行业，AI可以同时改善结果和降低成本。胜出的公司将驾驭FDA/监管路径，同时通过医院系统集成构建防御性数据护城河。</p>
+  </div>
+
+  <div class="theme-card animate" style="border-left-color:var(--accent-orange);">
+    <div class="theme-number" style="color:var(--accent-orange);">主题 05</div>
+    <h3>自主系统与机器人技术</h3>
+    <p>AI与物理世界融合。大语言模型（用于推理）、计算机视觉（用于感知）和硬件进步（更便宜的传感器、更好的执行器）的融合正在大规模解锁自主系统。（1）自动驾驶：Waymo、特斯拉FSD和中国玩家（百度Apollo、小马智行）在围栏区域内接近L4/L5水平。仅Robotaxi市场到2035年预计达2万亿美元。（2）人形机器人：特斯拉Optimus、Figure AI、1X Technologies以及中国入场者（优必选、小米CyberOne）瞄准12万亿美元的全球劳动力市场。（3）仓库/工业机器人：Covariant、Berkshire Grey和Geek+等公司正在部署AI驱动的机器人拣选系统。关键风投洞察：硬件赋能的AI企业拥有更深护城河（硬件迭代周期、供应链复杂性），但需要更多资本和更长时间周期。回报后置但可能具有世代性。</p>
+  </div>
+</section>
+
+<!-- Predictions -->
+<section class="section" id="predictions">
+  <div class="section-header animate">
+    <div class="section-tag">预测</div>
+    <h2 class="section-title">AI独角兽创造与市场预测</h2>
+    <p class="section-desc">基于数据的预测：至2035年AI独角兽创造的速度与分布。</p>
+  </div>
+
+  <div class="chart-container animate">
+    <div class="chart-title">AI独角兽创造：历史与预测</div>
+    <div class="chart-subtitle">每年新增AI独角兽数量（2019-2025实际，2026-2035预测）</div>
+    <div class="bar-chart" style="height:220px;">
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:8%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2019</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:15%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2020</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:35%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2021</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:28%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2022</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:45%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2023</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:72%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2024</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:90%;"></div></div><div class="bar-label" style="font-size:0.6rem;">2025</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:75%;opacity:0.5;"></div></div><div class="bar-label" style="font-size:0.6rem;color:var(--text-muted);">2026</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:65%;opacity:0.5;"></div></div><div class="bar-label" style="font-size:0.6rem;color:var(--text-muted);">2027</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:70%;opacity:0.5;"></div></div><div class="bar-label" style="font-size:0.6rem;color:var(--text-muted);">2028</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:60%;opacity:0.35;"></div></div><div class="bar-label" style="font-size:0.6rem;color:var(--text-muted);">2030</div></div>
+      <div class="bar-group"><div class="bar-wrapper" style="height:100%;justify-content:flex-end;"><div class="bar bar-us" style="height:50%;opacity:0.25;"></div></div><div class="bar-label" style="font-size:0.6rem;color:var(--text-muted);">2035</div></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:2rem;margin-top:0.8rem;font-size:0.8rem;color:var(--text-muted);">
+      <span style="display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent-blue);"></span> 实际</span>
+      <span style="display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent-blue);opacity:0.4;"></span> 预测</span>
+    </div>
+  </div>
+
+  <div class="two-col animate" style="margin-top:1rem;">
+    <div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">核心预测</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">2026-2027</div>
+          <h4>AI独角兽高峰：全球每年80-100家新独角兽</h4>
+          <p>由垂直AI Agent和企业AI采用驱动。当前周期顶峰。基础模型层开始整合。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2028-2029</div>
+          <h4>回调与整合：每年40-60家新独角兽</h4>
+          <p>市场理性回归。AI包装公司出局。赢家在垂直SaaS、开发者工具和基础设施中涌现。首批AI初创公司大规模IPO。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2030-2032</div>
+          <h4>下一波：每年50-70家新独角兽</h4>
+          <p>实体AI（机器人、自动驾驶）实现规模化。AI原生生物技术诞生首批重磅药物。AGI里程碑驱动新一轮投资周期。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2033-2035</div>
+          <h4>成熟期：每年30-50家新独角兽</h4>
+          <p>AI成为嵌入式基础设施。创业公司创造回归正常化。通过IPO和现有企业并购实现重大退出。市场在高于前AI时代基线的水平上稳定。</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">预测与置信度评分</h3>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <div class="confidence-bar">
+          <span class="confidence-label">到2028年AI占全部风投比例超过50%</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:92%;background:var(--gradient-1);"></div></div>
+          <span class="confidence-pct">92%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2030年中国产生估值500亿+美元的AI公司</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:85%;background:var(--gradient-2);"></div></div>
+          <span class="confidence-pct">85%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2028年AI编程取代50%以上人工软件开发</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:80%;background:var(--gradient-4);"></div></div>
+          <span class="confidence-pct">80%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2035年至少3家AI公司估值超1万亿美元</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:75%;background:var(--gradient-3);"></div></div>
+          <span class="confidence-pct">75%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2030年中国实现AI推理芯片自主</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:65%;background:var(--accent-purple);"></div></div>
+          <span class="confidence-pct">65%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2032年实现AGI（人类级AI）</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:40%;background:var(--accent-pink);"></div></div>
+          <span class="confidence-pct">40%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">到2035年AI机器人颠覆20%以上制造业劳动力</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:70%;background:var(--accent-orange);"></div></div>
+          <span class="confidence-pct">70%</span>
+        </div>
+        <div class="confidence-bar">
+          <span class="confidence-label">美国维持AI领导地位至2030年</span>
+          <div class="confidence-track"><div class="confidence-fill" style="width:78%;background:var(--accent-cyan);"></div></div>
+          <span class="confidence-pct">78%</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;padding:1.5rem;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-color);">
+        <h4 style="font-size:1rem;font-weight:600;margin-bottom:0.8rem;">投资组合构建建议</h4>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">
+          基于上述预测，我们推荐哑铃型投资组合策略：40%配置AI基础设施（算力、数据、模型），预期2-3倍回报；40%配置垂直AI Agent，预期5-10倍回报潜力；20%配置前沿/"登月"赌注（AGI、机器人、AI科学），潜在20-100倍回报但失败风险更高。地域多元化：60%美国，25%中国/香港，15%世界其他地区。时间跨度：核心持仓7-10年，主题轮动3-5年。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Industry Impact -->
+<section class="section" id="impact">
+  <div class="section-header animate">
+    <div class="section-tag">颠覆</div>
+    <h2 class="section-title">AI对传统行业的颠覆影响</h2>
+    <p class="section-desc">最受AI原生初创公司颠覆影响的行业及预期变革规模。</p>
+  </div>
+
+  <div class="impact-grid animate">
+    <div class="impact-card">
+      <div class="impact-icon">&#9906;</div>
+      <h4>金融服务</h4>
+      <p>AI驱动的信用评分、智能投顾、欺诈检测和算法交易。摩根大通AI预算：每年170亿美元。到2030年30%的银行岗位将受影响。</p>
+      <span class="disruption-score" style="background:rgba(255,145,0,0.1);color:var(--accent-orange);">颠覆程度：严重</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9764;</div>
+      <h4>医疗健康</h4>
+      <p>AI药物发现、诊断影像、临床文档和个性化医疗。1.5万亿美元潜在效率提升。FDA加速AI审批通道。</p>
+      <span class="disruption-score" style="background:rgba(245,0,87,0.1);color:var(--accent-pink);">颠覆程度：严重</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9776;</div>
+      <h4>法律服务</h4>
+      <p>AI合同审查、法律研究、文件发现和案件结果预测。40%的初级律师工作可自动化。大型律所开始采用AI助理。</p>
+      <span class="disruption-score" style="background:rgba(124,92,252,0.1);color:var(--accent-purple);">颠覆程度：高</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9783;</div>
+      <h4>制造业</h4>
+      <p>AI驱动的预测性维护、计算机视觉质检、自主工厂机器人和供应链优化。工业4.0+AI=3.7万亿美元价值空间。</p>
+      <span class="disruption-score" style="background:rgba(0,212,255,0.1);color:var(--accent-cyan);">颠覆程度：高</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9733;</div>
+      <h4>教育</h4>
+      <p>AI个性化辅导、自动评分、自适应学习平台和内容生成。可汗学院AI辅导显示2倍学习收益。6万亿美元全球教育支出可被变革。</p>
+      <span class="disruption-score" style="background:rgba(0,230,118,0.1);color:var(--accent-green);">颠覆程度：中高</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9786;</div>
+      <h4>媒体与娱乐</h4>
+      <p>AI生成内容（视频、音乐、写作）、个性化推荐、合成媒体和虚拟网红。Sora、Runway、Midjourney、Suno。创意劳动力市场动荡。</p>
+      <span class="disruption-score" style="background:rgba(79,140,255,0.1);color:var(--accent-blue);">颠覆程度：高</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9881;</div>
+      <h4>能源与公用事业</h4>
+      <p>AI用于电网优化、能源基础设施预测性维护、可再生能源预测和核聚变研究。AI数据中心电力需求：到2030年超过100GW。</p>
+      <span class="disruption-score" style="background:rgba(124,92,252,0.1);color:var(--accent-purple);">颠覆程度：中</span>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">&#9900;</div>
+      <h4>物流与运输</h4>
+      <p>自动驾驶卡车、无人机配送、仓库机器人、路线优化AI。1.5万亿美元全球物流市场正在转型。到2035年自主货运预计将占高速公路里程的30%。</p>
+      <span class="disruption-score" style="background:rgba(255,145,0,0.1);color:var(--accent-orange);">颠覆程度：非常高</span>
+    </div>
+  </div>
+
+  <div class="chart-container animate" style="margin-top:2rem;">
+    <div class="chart-title">各行业AI颠覆涉及的潜在经济价值</div>
+    <div class="chart-subtitle">到2035年预估潜在价值创造或成本节约（万亿美元）</div>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;padding:1.5rem 0;">
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">医疗健康</span><span style="font-size:0.9rem;font-weight:600;">$2.5T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:100%;height:100%;background:var(--gradient-3);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">金融服务</span><span style="font-size:0.9rem;font-weight:600;">$2.0T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:80%;height:100%;background:var(--gradient-1);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">制造业</span><span style="font-size:0.9rem;font-weight:600;">$1.8T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:72%;height:100%;background:var(--gradient-2);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">物流与运输</span><span style="font-size:0.9rem;font-weight:600;">$1.5T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:60%;height:100%;background:var(--gradient-4);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">零售与消费品</span><span style="font-size:0.9rem;font-weight:600;">$1.2T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:48%;height:100%;background:var(--accent-orange);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">能源</span><span style="font-size:0.9rem;font-weight:600;">$0.8T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:32%;height:100%;background:var(--accent-pink);border-radius:10px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;"><span style="font-size:0.9rem;">教育</span><span style="font-size:0.9rem;font-weight:600;">$0.6T</span></div><div style="height:10px;background:var(--bg-primary);border-radius:10px;overflow:hidden;"><div style="width:24%;height:100%;background:var(--accent-purple);border-radius:10px;"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing Thesis -->
+<section class="section" id="closing" style="padding-bottom:3rem;">
+  <div class="section-header animate">
+    <div class="section-tag">结语</div>
+    <h2 class="section-title">前沿即机遇</h2>
+    <p class="section-desc">AI投资格局需要信念、耐心和全球视野。</p>
+  </div>
+
+  <div class="animate" style="max-width:800px;margin:0 auto;text-align:center;padding:2rem;">
+    <div class="callout-number">$12T+</div>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.3rem;">到2035年AI驱动经济价值预估总额</p>
+
+    <div class="divider"></div>
+
+    <p style="color:var(--text-secondary);line-height:1.8;font-size:0.95rem;">
+      未来十年的风险投资将更多由AI定义，而非任何其他技术趋势。我们正在见证历史级别的平台变革——堪比农业革命、工业革命和信息革命的总和。那些能够在地域、行业和风险特征之间智能配置资本——同时在不可避免的市场周期中保持信念——的机构，将创造定义一代风投投资的回报。
+    </p>
+
+    <p style="color:var(--text-secondary);line-height:1.8;font-size:0.95rem;margin-top:1rem;">
+      我们的框架很简单：投资基础设施层获取规模，应用层获取利润，前沿领域获取选择权。保持对美国和中国两个生态的敞口。押注于具有深厚技术能力和工作流级领域专长的创始人。永远不要忘记，在AI领域，唯一不变的是变化的速度在加快。
+    </p>
+
+    <div class="divider"></div>
+
+    <p style="color:var(--text-muted);font-size:0.85rem;">
+      <em>本报告代表假设性顶级风投机构的投资论点。数据点和预测基于截至2026年的公开信息和市场分析。历史表现不代表未来结果。所有投资均涉及损失风险。</em>
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p><strong>AI投资浪潮: 硅谷风投视角</strong> &mdash; 2026 投资者情报报告</p>
+  <p style="margin-top:0.3rem;">由AI与前沿技术实践部门编制 &middot; 保密</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 80) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    lastScroll = currentScroll;
+  });
+
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.animate').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Animate confidence bars on scroll
+  const confidenceObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.confidence-fill');
+        bars.forEach(bar => {
+          const targetWidth = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = targetWidth;
+          }, 100);
+        });
+        confidenceObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.confidence-bar').forEach(el => {
+    const parent = el.closest('.animate') || el.parentElement;
+    if (parent) confidenceObserver.observe(parent);
+  });
+
+  // Animate bar charts
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.bar');
+        bars.forEach(bar => {
+          const h = bar.style.height;
+          bar.style.height = '2%';
+          setTimeout(() => {
+            bar.style.height = h;
+          }, 200);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.bar-chart').forEach(el => {
+    barObserver.observe(el);
+  });
+
+  // Animate progress bars in industry impact
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('div[style*="width:"][style*="height:100%"]');
+        fills.forEach(fill => {
+          fill.style.transition = 'width 1.5s ease';
+        });
+        progressObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.chart-container').forEach(el => {
+    progressObserver.observe(el);
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

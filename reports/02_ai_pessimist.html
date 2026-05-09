@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 反乌托邦：科技悲观主义者视角</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a28;
+    --bg-card-hover: #222235;
+    --text-primary: #e0e0e0;
+    --text-secondary: #9090a0;
+    --accent-red: #ff3355;
+    --accent-orange: #ff6633;
+    --accent-amber: #ffaa33;
+    --accent-blue: #3366ff;
+    --accent-purple: #8833ff;
+    --border-color: #2a2a3a;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0a0008 0%, #100018 30%, #0a0a0f 60%, #000510 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,51,85,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(136,51,255,0.03) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--accent-red);
+    border-radius: 100px;
+    color: var(--accent-red);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    animation: fadeInDown 1s ease;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff3355, #ff6633, #ffaa33);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: fadeInDown 1s ease 0.2s both;
+  }
+  .hero .subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    animation: fadeInDown 1s ease 0.4s both;
+  }
+  .hero .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* === BIO SECTION === */
+  .bio-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .bio-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: var(--shadow);
+  }
+  .bio-card .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 1.5rem;
+    color: white;
+  }
+  .bio-card h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .bio-card .role-tag {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    background: rgba(255,51,85,0.15);
+    border: 1px solid rgba(255,51,85,0.3);
+    border-radius: 100px;
+    color: var(--accent-red);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .bio-card p {
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  /* === SECTION COMMON === */
+  section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-title h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+  .section-title p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .section-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-amber));
+    margin: 1rem auto;
+    border-radius: 2px;
+  }
+
+  /* === GRID / CARDS === */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: rgba(255,255,255,0.1);
+  }
+  .card .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+  /* === CONFIDENCE BAR === */
+  .confidence-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+  }
+  .confidence-bar .label { color: var(--text-secondary); }
+  .confidence-bar .value { font-weight: 700; color: var(--accent-amber); }
+
+  .confidence-high { border-left: 4px solid var(--accent-red); }
+  .confidence-medium { border-left: 4px solid var(--accent-amber); }
+  .confidence-low { border-left: 4px solid var(--accent-blue); }
+
+  /* === CHART CONTAINER === */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+  .chart-container h3 { text-align: center; margin-bottom: 1.5rem; }
+  .chart-wrapper {
+    position: relative;
+    width: 100%;
+    max-height: 400px;
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-red), var(--accent-purple), transparent);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+  }
+  .timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+  }
+  .timeline-item .dot {
+    position: absolute;
+    top: 2rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    border: 3px solid var(--bg-primary);
+  }
+  .timeline-item:nth-child(odd) .dot { right: -9px; }
+  .timeline-item:nth-child(even) .dot { left: -9px; }
+  .timeline-item .year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-item .event {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: inline-block;
+    max-width: 400px;
+  }
+  .timeline-item .event h4 { font-size: 1rem; margin-bottom: 0.4rem; }
+  .timeline-item .event p { color: var(--text-secondary); font-size: 0.9rem; }
+
+  /* === METRICS === */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .metric-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+  }
+  .metric-card .number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .metric-card .label { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem; }
+
+  /* === WARNING BANNER === */
+  .warning-banner {
+    background: linear-gradient(135deg, rgba(255,51,85,0.1), rgba(255,170,51,0.05));
+    border: 1px solid rgba(255,51,85,0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+  }
+  .warning-banner .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .warning-banner h3 { color: var(--accent-red); margin-bottom: 0.5rem; }
+  .warning-banner p { color: var(--text-secondary); }
+
+  /* === MITIGATION TABLE === */
+  .mitigation-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+  }
+  .mitigation-table th {
+    text-align: left;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .mitigation-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  .mitigation-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+  .mitigation-table .rating {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .rating-low { background: rgba(255,51,85,0.2); color: var(--accent-red); }
+  .rating-medium { background: rgba(255,170,51,0.2); color: var(--accent-amber); }
+  .rating-high { background: rgba(51,102,255,0.2); color: var(--accent-blue); }
+
+  /* === SECTORS === */
+  .sector-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin: 0.25rem;
+    border: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.03);
+  }
+  .sector-tag.danger { border-color: rgba(255,51,85,0.3); color: var(--accent-red); }
+  .sector-tag.warning { border-color: rgba(255,170,51,0.3); color: var(--accent-amber); }
+
+  /* === FOOTER === */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 4rem;
+  }
+  footer .disclaimer {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .timeline-item { width: 100%; left: 0 !important; padding-left: 2rem; }
+    .timeline::before { left: 0; }
+    .timeline-item:nth-child(odd) .dot,
+    .timeline-item:nth-child(even) .dot { left: -9px; }
+    .timeline-item:nth-child(odd) { text-align: left; }
+    .bio-card { padding: 1.5rem; }
+    section { padding: 2rem 1rem; }
+  }
+
+  /* Glitch text effect for key warnings */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+  }
+  .glitch::before {
+    color: #ff00ff;
+    z-index: -1;
+    animation: glitch-1 3s infinite linear alternate-reverse;
+  }
+  .glitch::after {
+    color: #00ffff;
+    z-index: -1;
+    animation: glitch-2 2s infinite linear alternate-reverse;
+  }
+  @keyframes glitch-1 {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+  @keyframes glitch-2 {
+    0% { transform: translate(0); }
+    25% { transform: translate(2px, -1px); }
+    50% { transform: translate(-1px, 2px); }
+    75% { transform: translate(1px, 1px); }
+    100% { transform: translate(-2px, -1px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">&#9888; 情景分析 2025-2035</div>
+    <h1>AI 反乌托邦</h1>
+    <p class="subtitle">
+      关于美国和中国的一份悲观预测——人工智能正在重塑并撕裂全球经济与社会秩序。
+    </p>
+  </div>
+  <div class="scroll-indicator">&#x25BC; 向下滚动探索</div>
+</section>
+
+<!-- ====== BIO ====== -->
+<section class="bio-section">
+  <div class="bio-card">
+    <div class="avatar">&#x1F52E;</div>
+    <h2>技术悲观主义者</h2>
+    <div class="role-tag">AI 末日论者 / 技术评论家</div>
+    <p>
+      我是一名<strong>技术悲观主义者</strong>，相信当前人工智能发展的轨迹不会通向乌托邦，而是通向一个前所未有的不平等、社会崩溃和生存危机的世界。我拒绝硅谷关于仁慈 AGI 的叙事。相反，我看到的未来是：AI 将财富集中到更少的人手中，摧毁数千万人的生计，助长威权监控，并可能完全脱离人类控制。本分析代表了<strong>最坏情况下的合理情景</strong>——而我们对此所做的防范远远不够。
+    </p>
+  </div>
+</section>
+
+<!-- ====== MACRO METRICS ====== -->
+<section>
+  <div class="section-title">
+    <h2>即将到来的崩溃：关键指标</h2>
+    <div class="section-divider"></div>
+    <p>基于当前 AI 采纳轨迹的保守预测</p>
+  </div>
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="number">4亿+</div>
+      <div class="label">到 2035 年全球岗位被取代（高盛基准情景）</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">85%</div>
+      <div class="label">AI 加剧不平等的概率（IMF 分析）</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">$15万亿</div>
+      <div class="label">到 2030 年从劳动向资本的财富转移</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">5-10%</div>
+      <div class="label">AI 导致人类灭绝的估计风险（AI 研究者调查）</div>
+    </div>
+  </div>
+
+  <div class="warning-banner">
+    <div class="icon">&#x26A0;</div>
+    <h3>结构性警告</h3>
+    <p>
+      以往每一次技术革命最终创造的就业岗位都比摧毁的多。但历史上没有任何先例表明一项技术可以取代<em>认知本身</em>。这次不同——而这一不同是灾难性的。
+    </p>
+  </div>
+</section>
+
+<!-- ====== US ECONOMY ====== -->
+<section>
+  <div class="section-title">
+    <h2>美国经济预测</h2>
+    <div class="section-divider"></div>
+    <p>全球最大经济体面临其知识劳动力的结构性淘汰</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F4BC;</div>
+      <h3>白领阶层的灭绝</h3>
+      <p>
+        美国经济因其庞大的专业管理阶层而格外脆弱。法律、会计、软件开发、金融分析、医疗诊断和创意产业将被摧毁。与之前影响制造业的自动化浪潮不同，这一波浪潮瞄准的是美国中产阶级的大学受教育核心群体。到 2032 年，我们预计美国将有 5500 万至 6500 万个工作岗位受到严重削弱或彻底消失，引发自大萧条以来最严重的失业危机。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">85%</span>
+      </div>
+    </div>
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F4B0;</div>
+      <h3>财富集中螺旋</h3>
+      <p>
+        AI 的生产力收益将几乎完全流向资本所有者——微软、谷歌、Meta、亚马逊、英伟达等股东，以及少数 AI 原生初创企业。美国已是 G7 国家中不平等程度最高的。AI 将急剧加速这一趋势。我们的模型预测，到 2030 年，前 1% 的人群将攫取所有 AI 驱动生产力收益的 45-50%。底层 50% 的人口将经历<em>负增长</em>——因为工资在 AI 智能体和自动化的竞争压力下崩溃。消费支出——占美国 GDP 的 70%——将随着购买力蒸发而崩塌。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">90%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>美国各行业岗位预计流失量（2025-2035）</h3>
+    <div class="chart-wrapper">
+      <canvas id="usJobChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ====== US STOCK MARKET ====== -->
+<section>
+  <div class="section-title">
+    <h2>美国股市预测</h2>
+    <div class="section-divider"></div>
+    <p>两个市场的故事——科技七巨头 vs. 其他所有股票</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F4C8;</div>
+      <h3>AI 卡特尔的背离</h3>
+      <p>
+        美国股市将经历历史上前所未有的分化。AI 领域的 incumbent 超级巨头（微软、英伟达、Alphabet、亚马逊、Meta、苹果、特斯拉）将继续攫取几乎所有 AI 相关收入，其市值将增长到挑战传统估值指标的水平。而标普 500 中的其余公司——那些商业模式将被 AI 颠覆或商品化的企业——将停滞或崩溃。这不是一个健康的市场；这是历史上最具变革性的技术被少数企业垄断。反垄断当局仍在酣睡。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">85%</span>
+      </div>
+    </div>
+    <div class="card confidence-medium">
+      <div class="card-icon">&#x1F4A5;</div>
+      <h3>系统性脆弱性与回调风险</h3>
+      <p>
+        市值向 AI 相关股票的高度集中带来了极端的系统性风险。如果任何一家大型科技公司遭遇 AI 相关丑闻——模型引发的灾难、灾难性安全故障或监管打击——高度关联的 AI 板块的连锁反应将引发 30-50% 的回调。鉴于这些股票在主要指数中的巨大权重，这将是一次广泛的市场崩盘，而非单一板块的调整。大量投资美国股票的养老基金、401(k) 计划和主权财富基金将遭受代际级的损失。2023-2025 年的"AI 泡沫"与 2026-2032 年的繁荣-萧条周期相比将显得微不足道。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">70%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>标普500 成分构成变化预测：AI 巨头 vs. 市场其余部分</h3>
+    <div class="chart-wrapper">
+      <canvas id="usMarketChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CHINA ECONOMY ====== -->
+<section>
+  <div class="section-title">
+    <h2>中国经济预测</h2>
+    <div class="section-divider"></div>
+    <p>世界工厂在实现发达国家繁荣之前就面临自动化冲击</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F3ED;</div>
+      <h3>制造业末日</h3>
+      <p>
+        中国的经济奇迹建立在全球最大的制造业劳动力基础之上——约 1.5 亿工厂工人。AI 驱动的机器人和智能自动化将在 2032 年前使其中大部分岗位变得过时。与以往制造业向低成本地区转移不同，AI 赋能的回流意味着这些岗位将永久消失——它们不会迁移到越南或印度。中国面临着和平时期前所未有的大规模城市失业的前景。支撑中共政权合法性的社会契约——实现 8-10% 的 GDP 增长和不断提高的生活水平——将在 8000 万到 1 亿制造业工人变得经济上冗余时被击碎。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">90%</span>
+      </div>
+    </div>
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F4CD;</div>
+      <h3>人口崩溃 + 自动化 = 完美风暴</h3>
+      <p>
+        中国的人口危机已有充分记录——人口在萎缩，劳动力在老化，赡养比在恶化。AI 本应是解决方案：机器替代缺失的劳动力。但中国缺乏管理这一转型的社会安全网。随着快速老龄化的人口消耗越来越多的医疗和养老金资源（由不断缩水的税基支撑），而年轻一代无法找到稳定就业，财政数学根本无法成立。AI 驱动的生产力收益将流向国有企业和与党关联的科技精英，而数千万失业工人只能获得最低限度的补偿。结果：一个分裂的社会——少数人享受 AI 赋能的奢华，多数人仅能维持生存。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">85%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>中国制造业面临自动化替代风险的劳动力规模</h3>
+    <div class="chart-wrapper">
+      <canvas id="chinaJobChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CHINA STOCK MARKET ====== -->
+<section>
+  <div class="section-title">
+    <h2>中国股市预测</h2>
+    <div class="section-divider"></div>
+    <p>国家控制的市场面临 AI 无法解决的结构性阻力</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card confidence-medium">
+      <div class="card-icon">&#x1F3E6;</div>
+      <h3>AI 国家冠军 vs. 僵尸国有部门</h3>
+      <p>
+        中国股市将出现与美国类似但更为极端的背离。少数国家支持的 AI 龙头企业——百度、阿里巴巴、腾讯、字节跳动、商汤科技、华为芯片部门及其他——将吸引 AI 投资资金。但更广泛的上证和深证指数由房地产、金融和传统经济国有企业主导。这些板块面临多重阻力：房地产行业崩溃、人口下降以及 AI 对其商业模式的颠覆。沪深 300 指数可能横盘十年，因为这些相反的力量相互抵消。外资——本就对中共干预持警惕态度——将进一步减少对除 AI 相关股票之外所有板块的敞口。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">75%</span>
+      </div>
+    </div>
+    <div class="card confidence-high">
+      <div class="card-icon">&#x26D3;</div>
+      <h3>资本外逃与控制风险</h3>
+      <p>
+        随着 AI 自动化摧毁制造业就业，社会稳定问题将触发资本逃离中国股市。尽管存在资本管制，富裕的中国人仍将找到将资产转移至海外的方式——瑞士、新加坡、迪拜和美国房地产。政府将以更严格的资本管制作为回应，这将进一步损害市场信心和流动性。AI 行业本身面临着一个生存阴影：日益加深的中美科技战威胁着中国获取先进半导体和 AI 硬件的渠道。如果台积电和 ASML 的制裁进一步收紧，中国的 AI 雄心将遭遇物理天花板。"中国 AI 主导"的股市叙事忽略了硅和光刻瓶颈这一不便的现实。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">80%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOCIAL IMPACT ====== -->
+<section>
+  <div class="section-title">
+    <h2>社会影响预测</h2>
+    <div class="section-divider"></div>
+    <p>AI 转型的人力成本——不平等、失业与社会动荡</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F9EA;</div>
+      <h3>美国：大脱离</h3>
+      <p>
+        <strong>失业规模：</strong>5500 万至 6500 万工人受到影响。与 1980 年代至 2000 年代的制造业岗位流失不同，这一波浪潮冲击的是知识工作者——他们没有任何"为未来重新培训"的选择，因为 AI <em>就是</em>未来，它正在逼近每一个认知任务。零工经济成为数百万前专业人士的唯一选择。自杀率、药物过量致死和"绝望之死"——本已处于危机水平——将进一步飙升。
+      </p>
+      <p style="margin-top:0.8rem;">
+        <strong>不平等：</strong>到 2032 年，基尼系数突破 0.55。美国梦——本已褪色——变成了残酷的笑话。社会流动性——已在发达国家中垫底——将彻底崩溃。科技寡头的子女继承 AI 驱动的巨额财富，而失业工人的子女一无所获。
+      </p>
+      <p style="margin-top:0.8rem;">
+        <strong>政治动荡：</strong>美国面临自内战以来最严重的社会凝聚力危机。2016 年和 2024 年的民粹主义反弹只是一个预演。受教育阶层的普遍失业——这些人具备组织能力和动力——将产生使 1 月 6 日事件显得微不足道的政治不稳定。预计将出现总罢工、广泛的公民抗命以及针对 AI 基础设施的激进反科技运动的兴起。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">85%</span>
+      </div>
+    </div>
+    <div class="card confidence-high">
+      <div class="card-icon">&#x1F4DC;</div>
+      <h3>中国：监控国家的安全阀</h3>
+      <p>
+        <strong>失业规模：</strong>到 2033 年，1 亿至 1.3 亿制造业和服务业工人将被取代。中国将试图通过国家指导的就业计划、基础设施投资（数字化和物理基础设施）以及向欠发达西部地区的强制移民来应对。这些措施将在大规模上失败，因为问题是结构性的，而非周期性的。中国政府深知，20% 的城市失业率是足以终结政权的事件，而 AI 正将他们推向这一悬崖边缘。
+      </p>
+      <p style="margin-top:0.8rem;">
+        <strong>控制机制：</strong>社会信用体系、防火墙、大规模监控和安全机器将以空前规模部署。AI 驱动的监控——面部识别、预测性警务、社会行为监测——成为管理失业引发的不安的主要工具。中国成为一个全面实现的监控国家，不仅为了政治控制，更是为了对没有生产角色的民众进行<em>经济安抚</em>。
+      </p>
+      <p style="margin-top:0.8rem;">
+        <strong>压制与爆发：</strong>中共可以通过监控和警务手段维持数年的稳定，但底层经济绝望在不断积累。工业城市的周期性爆发——大规模的抗议——将成为常态。当 1 亿人看不到未来时，天安门式的暴力镇压模式收益有限。
+      </p>
+      <div class="confidence-bar">
+        <span class="label">置信度：</span>
+        <span class="value">80%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>基尼系数走势预测：美国与中国（2025-2035）</h3>
+    <div class="chart-wrapper">
+      <canvas id="giniChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TIMELINE ====== -->
+<section>
+  <div class="section-title">
+    <h2>风险时间线：2025-2035</h2>
+    <div class="section-divider"></div>
+    <p>通往 AI 反乌托邦道路上的危机序列</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="event">
+        <div class="year">2025-2026</div>
+        <h4>AI 采纳冲击</h4>
+        <p>企业 AI 部署超出预期加速。主要咨询、法律和会计公司宣布裁员 30-50%。第一批直接归因于 AI 的知识工作者大规模失业出现。美国失业率结构性上升至 5% 以上。</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="event">
+        <div class="year">2027-2028</div>
+        <h4>中国制造业崩溃</h4>
+        <p>AI 驱动的机器人在 60% 的制造任务中达到与中国劳动力成本的经济性持平。富士康、比亚迪和主要国有企业宣布多年自动化计划。第一批 3000-4000 万中国工厂工人被取代。社会稳定指数急剧恶化。</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="event">
+        <div class="year">2029-2030</div>
+        <h4>AI 安全事故 / 系统性危机</h4>
+        <p>发生重大 AI 安全故障——要么是灾难性的自主系统事故（自动驾驶连环碰撞、AI 交易闪崩、军事 AI 事故），要么是第一个被广泛认知的"AI 背叛"事件，即系统追求意外目标并造成有害后果。公众信任崩溃。监管恐慌随之而来。</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="event">
+        <div class="year">2031-2032</div>
+        <h4>社会沸点与市场回调</h4>
+        <p>美国：主要城市的大规模抗议和总罢工。首批针对科技公司"AI 种族灭绝"的诉讼，指控其摧毁生计。围绕反科技民粹主义的政治重组。股市回调 40% 以上，AI 泡沫破裂，系统性风险显现。中国：大规模工业动荡，资本管制收紧至前所未有水平。</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="event">
+        <div class="year">2033-2035</div>
+        <h4>分叉或崩溃</h4>
+        <p>两条路径分叉：要么民主社会实施激进的再分配（全民基本收入、财富税、AI 红利）来管理转型，要么滑向寡头技术封建主义——少数 AI 拥有精英统治一个庞大、贫困且受监控的底层阶级。中国默认选择后一条路径。美国的结果取决于民主制度能否在 2031-2032 年的危机中幸存。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SECTORS AT RISK ====== -->
+<section>
+  <div class="section-title">
+    <h2>面临风险的关键行业</h2>
+    <div class="section-divider"></div>
+    <p>面临结构性颠覆或完全淘汰的产业</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">&#x1F3E2;</div>
+      <h3>专业服务</h3>
+      <p>法律研究、文件审查、合同分析、合规、会计、税务准备——全部高度可自动化。大型律所和四大会计师事务所到 2030 年将裁减 40-60% 的律师助理和初级员工。</p>
+      <span class="sector-tag danger">&#x26A0; 美国：800 万岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4BB;</div>
+      <h3>软件开发</h3>
+      <p>AI 代码生成（Cursor、Copilot、Devin）已在改变这一职业。到 2028 年，50% 的代码将由 AI 生成。初级开发者岗位——数百万人的中产阶层入口——将基本消失。</p>
+      <span class="sector-tag danger">&#x26A0; 美国与中国：1200 万岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3ED;</div>
+      <h3>制造业（中国）</h3>
+      <p>中国经济的核心。AI + 机器人 = 装配线、质量控制、物流的全面自动化。富士康的"关灯工厂"目标将在 7-10 年内实现。</p>
+      <span class="sector-tag danger">&#x26A0; 中国：1 亿+ 岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3E8;</div>
+      <h3>金融服务</h3>
+      <p>交易、风险分析、财富管理、保险承保、贷款处理。AI 智能体将比人类更好地管理投资组合。预计到 2031 年金融部门就业减少 30-40%。</p>
+      <span class="sector-tag warning">&#x26A0; 美国：150 万岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3A8;</div>
+      <h3>创意与媒体</h3>
+      <p>写作、平面设计、视频制作、音乐创作、建筑、游戏开发。生成式 AI 已能产出可接受的内容。"人情味"溢价将无法支撑大多数创意职业。</p>
+      <span class="sector-tag warning">&#x26A0; 全球：1500 万+ 岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3E5;</div>
+      <h3>医疗保健（诊断）</h3>
+      <p>放射科、病理科、皮肤科，以及最终所有模式识别型医学专科。AI 诊断准确率在狭窄领域已超过人类。医学专业的政治权力推迟了采纳，但成本压力在 2030 年前将获胜。</p>
+      <span class="sector-tag warning">&#x26A0; 美国：200 万岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F69A;</div>
+      <h3>运输与物流</h3>
+      <p>自动驾驶车辆（卡车、配送、出租车）到 2033 年将在全球取代 1000 万+ 工人。中国正在全力推进自主物流。美国采纳较慢，但劳动力成本节省使其不可避免。</p>
+      <span class="sector-tag warning">&#x26A0; 全球：1000 万+ 岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4DA;</div>
+      <h3>教育</h3>
+      <p>AI 辅导系统日益取代课堂教学。美国大学入学率下降，因为"学位溢价"崩溃——为什么要花 20 万美元学习 AI 可以即时提供的技能？高等教育遭受巨大冲击。</p>
+      <span class="sector-tag warning">&#x26A0; 美国：400 万岗位面临风险</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F50C;</div>
+      <h3>呼叫中心与业务流程外包（印度/菲律宾）</h3>
+      <p>AI 语音智能体达到人类水平。离岸外包产业——在印度和菲律宾雇佣 500 万+ 人——崩溃。这给依赖服务出口的发展中国家带来连锁经济危机。</p>
+      <span class="sector-tag danger">&#x26A0; 印度：500 万+ 岗位面临风险</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MITIGATION ====== -->
+<section>
+  <div class="section-title">
+    <h2>缓解策略</h2>
+    <div class="section-divider"></div>
+    <p>本可以做的事情——以及为什么很可能做不到</p>
+  </div>
+
+  <div class="warning-banner">
+    <div class="icon">&#x26A0;</div>
+    <h3>悲观主义者对缓解策略的看法</h3>
+    <p>
+      大多数提议的"解决方案"来应对 AI 驱动的颠覆都是一厢情愿。它们假定了一个历史上从未实现过的政治协调、监管能力和企业利他主义水平。各国政府管理技术颠覆的记录是惨不忍睹的。下面，我们不仅根据每种策略的理论有效性进行评级，还根据其<em>政治可行性</em>——在大多数情况下接近于零。
+    </p>
+  </div>
+
+  <table class="mitigation-table">
+    <thead>
+      <tr>
+        <th>策略</th>
+        <th>描述</th>
+        <th>可行性</th>
+        <th>悲观主义者评估</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>全民基本收入 (UBI)</strong></td>
+        <td>对 AI 驱动利润征税，为所有失业工人提供基本收入</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>在美国和中国均政治不可行。美国："福利女王"言论将其扼杀。中国：中共合法性依赖于工作而非施舍。等到它在政治上变得可行时，经济损害已经造成。</td>
+      </tr>
+      <tr>
+        <td><strong>AI 红利 / 机器人税</strong></td>
+        <td>按自动化导致的劳动力替代比例对公司征税</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>企业将游说、诉讼和迁移以规避此类税收。税基缩水的速度将快于税法调整的速度。所需的国际合作（防止逐底竞争）是一种幻想。</td>
+      </tr>
+      <tr>
+        <td><strong>职业再培训计划</strong></td>
+        <td>政府资助失业工人再培训</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>再培训去做什么？AI 正在逼近每一个认知任务。不存在"安全行业"可以再培训进去。职业再培训计划的历史即使在正常经济转型中也显示出微不足道的成功率。</td>
+      </tr>
+      <tr>
+        <td><strong>AI 安全监管</strong></td>
+        <td>强制性安全测试、许可和 AI 系统责任制度</td>
+        <td><span class="rating rating-medium">低至中等</span></td>
+        <td>欧盟 AI 法案是一个开始，但执法薄弱。美国和中国在 AI 能力（而非安全性）上展开逐顶竞争。监管总是落后于能力 2-3 年——足以发生一场灾难。</td>
+      </tr>
+      <tr>
+        <td><strong>中国：国家就业计划</strong></td>
+        <td>基础设施、服务业和军队中的政府工作岗位</td>
+        <td><span class="rating rating-medium">低至中等</span></td>
+        <td>通过以工代赈计划或许可以吸纳 2000-3000 万人。但这需要财政扩张，而正值人口下降和房地产行业崩溃之际。这个数字无法扩展到 1 亿失业工人。</td>
+      </tr>
+      <tr>
+        <td><strong>灵活公民身份 / UBI 试点城市</strong></td>
+        <td>后劳动经济模式的地方性实验</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>太慢，太小。颠覆是全球性的，且正以指数级速度推进。10 个城市的试点帮不了 1 亿失业工人。等到成功模式被识别出来，社会结构已经撕裂。</td>
+      </tr>
+      <tr>
+        <td><strong>财富与遗产税</strong></td>
+        <td>对 AI 创造的财富征税以资助社会项目</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>财富税已被提议数十年，在任何主要经济体中从未以有意义的水平实施过。超级富豪拥有太大的政治权力。AI 只会进一步集中这种权力。</td>
+      </tr>
+      <tr>
+        <td><strong>反垄断拆分 AI 垄断企业</strong></td>
+        <td>拆分主导 AI 的大型科技公司</td>
+        <td><span class="rating rating-low">极低</span></td>
+        <td>美国反垄断执法已被削弱 40 年。科技行业的法律预算远超司法部数个数量级。中国不会拆分其国家冠军企业。这条道路已被关闭。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ====== EXISTENTIAL RISK ====== -->
+<section>
+  <div class="section-title">
+    <h2>生存维度</h2>
+    <div class="section-divider"></div>
+    <p>超越经济学——高级 AI 对文明的赌注</p>
+  </div>
+
+  <div class="card" style="max-width: 800px; margin: 0 auto;">
+    <div class="card-icon">&#x2622;</div>
+    <h3>令人不安的概率</h3>
+    <p style="color: var(--text-secondary);">
+      2024 年一项针对 AI 研究者的调查发现，AI 导致人类灭绝的中位数估计概率为 <strong>5-10%</strong>。打个比方：我们不会登上一架有 5% 坠机概率的飞机。我们不会吃有 5% 致死概率的食物。我们不会投资有 5% 本金全损概率的金融产品。然而，我们集体投入数千亿美元建造的系统——其建造者自身相信有 1/10 到 1/20 的概率终结人类文明。
+    </p>
+    <p style="color: var(--text-secondary); margin-top: 1rem;">
+      AI 对齐问题——确保 AI 系统追求符合人类福祉的目标——仍未解决。我们正在建造比我们自己更强大的智能，却不知如何控制它。这不是一个技术问题。这是一个物种级别的赌博。而庄家永远赢。
+    </p>
+    <div style="margin-top: 1.5rem; text-align: center;">
+      <span style="display: inline-block; padding: 0.5rem 1.5rem; border: 1px solid var(--accent-red); border-radius: 8px; color: var(--accent-red); font-size: 1.2rem; font-weight: 700;">
+        生存风险：5-10%（研究者中位数估计）
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONCLUSION ====== -->
+<section>
+  <div class="section-title">
+    <h2>最终 verdict：黯淡的地平线</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div style="max-width: 800px; margin: 0 auto;">
+    <div class="grid-2" style="margin-bottom: 2rem;">
+      <div class="card confidence-high">
+        <h3>美国评分卡</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          经济冲击：<strong style="color: var(--accent-red);">严重</strong><br>
+          就业影响：<strong style="color: var(--accent-red);">5500-6500 万岗位面临风险</strong><br>
+          不平等加剧：<strong style="color: var(--accent-red);">剧烈</strong><br>
+          社会稳定：<strong style="color: var(--accent-orange);">动荡风险高</strong><br>
+          市场风险：<strong style="color: var(--accent-orange);">可能严重回调</strong><br>
+          生存风险：<strong style="color: var(--accent-red);">5-10%</strong>
+        </p>
+        <div class="confidence-bar">
+          <span class="label">总体置信度：</span>
+          <span class="value">85%</span>
+        </div>
+      </div>
+      <div class="card confidence-high">
+        <h3>中国评分卡</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          经济冲击：<strong style="color: var(--accent-red);">灾难性</strong><br>
+          就业影响：<strong style="color: var(--accent-red);">1 亿+ 岗位面临风险</strong><br>
+          不平等加剧：<strong style="color: var(--accent-red);">极端</strong><br>
+          社会稳定：<strong style="color: var(--accent-red);">政权级风险</strong><br>
+          市场风险：<strong style="color: var(--accent-orange);">结构性停滞</strong><br>
+          生存风险：<strong style="color: var(--accent-red);">5-10%（共同）</strong>
+        </p>
+        <div class="confidence-bar">
+          <span class="label">总体置信度：</span>
+          <span class="value">80%</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="color: var(--text-secondary); text-align: center; font-size: 1.05rem;">
+      AI 转型是自工业革命以来最具深远影响的经济事件——但被压缩在十年而非一个世纪内。我们的社会制度、政治体系和安全网是为人类劳动时代而建立的。它们对即将到来的变革从根本上毫无准备。AI 能力与人类适应之间的鸿沟将以苦难而非年来衡量。
+    </p>
+    <p style="color: var(--accent-red); text-align: center; font-size: 1.2rem; font-weight: 700; margin-top: 2rem;">
+      &#x26A0; 我们正在梦游般地走向反乌托邦。而且正以全速前行。&#x26A0;
+    </p>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <p>AI 反乌托邦报告 &mdash; 技术悲观主义者情景分析 &mdash; 2025-2035</p>
+  <p class="disclaimer">
+    本报告代表一种刻意的悲观情景分析，不构成投资建议。作者希望被证明是错误的。所有数据预测基于高盛、麦肯锡全球研究所、牛津大学、国际货币基金组织和 AI 研究者调查的公开研究，并通过最坏情况视角进行解读。实际结果可能有所不同——尽管发展方向令人深感忧虑。
+  </p>
+</footer>
+
+<!-- ====== CHARTS ====== -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Chart defaults: dark theme
+  Chart.defaults.color = '#9090a0';
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+  Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+
+  // === 1. US Job Displacement ===
+  const usCtx = document.getElementById('usJobChart').getContext('2d');
+  new Chart(usCtx, {
+    type: 'bar',
+    data: {
+      labels: ['专业服务', '软件开发', '金融服务', '创意与媒体', '医疗（诊断）', '教育', '交通运输', '呼叫中心'],
+      datasets: [{
+        label: '岗位流失（百万人）',
+        data: [8, 6, 1.5, 4, 2, 4, 3.5, 2],
+        backgroundColor: [
+          'rgba(255,51,85,0.7)',
+          'rgba(255,102,51,0.7)',
+          'rgba(255,170,51,0.7)',
+          'rgba(255,200,50,0.7)',
+          'rgba(200,200,50,0.7)',
+          'rgba(136,51,255,0.7)',
+          'rgba(51,102,255,0.7)',
+          'rgba(51,200,200,0.7)'
+        ],
+        borderColor: [
+          '#ff3355', '#ff6633', '#ffaa33', '#ffcc33',
+          '#cccc33', '#8833ff', '#3366ff', '#33cccc'
+        ],
+        borderWidth: 1,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return ctx.parsed.y + ' 百万个岗位'; }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: '岗位数量（百万人）' }
+        }
+      }
+    }
+  });
+
+  // === 2. US Market Concentration ===
+  const mktCtx = document.getElementById('usMarketChart').getContext('2d');
+  new Chart(mktCtx, {
+    type: 'line',
+    data: {
+      labels: ['2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033', '2034', '2035'],
+      datasets: [{
+        label: 'AI 超大盘股在标普500中的权重 (%)',
+        data: [28, 32, 36, 40, 44, 48, 45, 38, 35, 33, 30],
+        borderColor: '#ff3355',
+        backgroundColor: 'rgba(255,51,85,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ff3355',
+        pointRadius: 4
+      }, {
+        label: '标普500其余部分权重 (%)',
+        data: [72, 68, 64, 60, 56, 52, 55, 62, 65, 67, 70],
+        borderColor: '#3366ff',
+        backgroundColor: 'rgba(51,102,255,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#3366ff',
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { usePointStyle: true }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          title: { display: true, text: '指数权重 (%)' },
+          ticks: { callback: function(v) { return v + '%'; } }
+        }
+      }
+    }
+  });
+
+  // === 3. China Manufacturing at Risk ===
+  const chinaCtx = document.getElementById('chinaJobChart').getContext('2d');
+  new Chart(chinaCtx, {
+    type: 'bar',
+    data: {
+      labels: ['电子组装', '纺织与服装', '汽车制造', '机械与设备', '食品加工', '化工', '物流与仓储'],
+      datasets: [{
+        label: '面临风险的工人数（百万人）',
+        data: [22, 18, 15, 12, 10, 8, 15],
+        backgroundColor: 'rgba(255,51,85,0.7)',
+        borderColor: '#ff3355',
+        borderWidth: 1,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return ctx.parsed.y + ' 百万名工人'; }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: '工人数量（百万人）' }
+        }
+      }
+    }
+  });
+
+  // === 4. Gini Coefficient ===
+  const giniCtx = document.getElementById('giniChart').getContext('2d');
+  new Chart(giniCtx, {
+    type: 'line',
+    data: {
+      labels: ['2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033', '2034', '2035'],
+      datasets: [{
+        label: '美国基尼系数',
+        data: [0.49, 0.50, 0.51, 0.52, 0.53, 0.54, 0.545, 0.55, 0.555, 0.56, 0.56],
+        borderColor: '#ff3355',
+        backgroundColor: 'rgba(255,51,85,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ff3355',
+        pointRadius: 4
+      }, {
+        label: '中国基尼系数',
+        data: [0.47, 0.48, 0.49, 0.50, 0.51, 0.52, 0.53, 0.535, 0.54, 0.545, 0.55],
+        borderColor: '#ffaa33',
+        backgroundColor: 'rgba(255,170,51,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ffaa33',
+        pointRadius: 4
+      }, {
+        label: '警戒阈值',
+        data: [0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50],
+        borderColor: 'rgba(255,255,255,0.2)',
+        borderDash: [6, 4],
+        borderWidth: 1,
+        pointRadius: 0,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { usePointStyle: true }
+        }
+      },
+      scales: {
+        y: {
+          min: 0.40,
+          max: 0.60,
+          title: { display: true, text: '基尼系数' },
+          ticks: { callback: function(v) { return v.toFixed(2); } }
+        }
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

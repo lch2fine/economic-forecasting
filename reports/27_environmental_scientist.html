@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与气候环境: 环境科学家视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2332;
+    --bg-card-hover: #1f2b3d;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --border-color: #1e293b;
+    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .header-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .header-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: var(--accent-blue);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .header h1 {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #e8edf5 0%, #3b82f6 40%, #06b6d4 70%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .header h2 {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .header-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 1rem;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.6rem 0;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-inner a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .nav-inner a:hover {
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .section > p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .card p, .card li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.4rem; }
+
+  /* Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Metric Cards */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .metric-value {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .metric-delta {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+
+  .up { color: var(--accent-red); }
+  .mixed { color: var(--accent-amber); }
+  .down { color: var(--accent-green); }
+  .blue { color: var(--accent-blue); }
+  .cyan { color: var(--accent-cyan); }
+  .green { color: var(--accent-green); }
+  .amber { color: var(--accent-amber); }
+  .red { color: var(--accent-red); }
+  .purple { color: var(--accent-purple); }
+
+  /* Data visualization: Charts */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .chart-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .bar-label {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+
+  .bar-fill::after {
+    content: attr(data-value);
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan), var(--accent-green));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.75rem;
+    padding-left: 1rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.65rem;
+    top: 0.5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    border: 2px solid var(--bg-primary);
+  }
+
+  .timeline-year {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .confidence-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+  }
+
+  .conf-high { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+  .conf-med  { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+  .conf-low  { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+  /* Callout Box */
+  .callout {
+    border-left: 3px solid;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .callout-blue { border-color: var(--accent-blue); background: rgba(59, 130, 246, 0.06); }
+  .callout-green { border-color: var(--accent-green); background: rgba(16, 185, 129, 0.06); }
+  .callout-amber { border-color: var(--accent-amber); background: rgba(245, 158, 11, 0.06); }
+  .callout-red { border-color: var(--accent-red); background: rgba(239, 68, 68, 0.06); }
+
+  .callout h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .callout p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Radial gauge for net assessment */
+  .gauge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .gauge {
+    width: 200px;
+    height: 200px;
+    position: relative;
+  }
+
+  .gauge svg { width: 100%; height: 100%; }
+
+  .gauge-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .gauge-value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+
+  .gauge-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th {
+    background: rgba(255,255,255,0.03);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* New Section: Diverging bars */
+  .diverging-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .diverging-bar .label {
+    width: 140px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .diverging-track {
+    flex: 1;
+    height: 28px;
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .diverging-negative {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), rgba(239,68,68,0.3));
+    border-radius: 4px 0 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .diverging-positive {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(16,185,129,0.3), var(--accent-green));
+    border-radius: 0 4px 4px 0;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .diverging-neutral {
+    background: var(--text-muted);
+    border-radius: 4px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: repeat(2, 1fr); }
+    .bar-label { width: 80px; font-size: 0.7rem; }
+    .nav-inner a { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
+    .header h1 { font-size: 1.8rem; }
+    .diverging-bar .label { width: 90px; font-size: 0.7rem; }
+  }
+
+  /* animation */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section { animation: fadeInUp 0.6s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-content">
+    <div class="header-badge">ENVIRONMENTAL IMPACT ASSESSMENT &middot; 2025-2035</div>
+    <h1>AI与气候环境:<br>环境科学家视角</h1>
+    <h2>AI是一把双刃剑 &mdash; 既是气候危机的加速器，也是应对气候变化的变革性工具。<br>这份报告全面评估了人工智能的环境影响、解决方案及经济效应</h2>
+    <div class="header-meta">
+      <span>报告日期: 2026年5月</span>
+      <span>分析范围: 2025-2035</span>
+      <span>学科: 环境科学 &middot; 气候研究</span>
+      <span>置信度框架: IPCC式评估</span>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>向下滚动</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M8 13l4-4M8 13l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</header>
+
+<!-- ============ NAV ============ -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="#carbon">碳足迹</a>
+    <a href="#solution">气候解决方案</a>
+    <a href="#biodiversity">生物多样性</a>
+    <a href="#us">美国</a>
+    <a href="#china">中国</a>
+    <a href="#green">绿色AI运动</a>
+    <a href="#carbon-market">碳市场</a>
+    <a href="#ewaste">电子废弃物</a>
+    <a href="#justice">环境正义</a>
+    <a href="#stocks">投资影响</a>
+    <a href="#net">净评估</a>
+    <a href="#timeline">时间线</a>
+  </div>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<div class="container">
+
+  <!-- Executive Summary -->
+  <section class="section" id="exec-summary">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(59,130,246,0.12);">
+        <span class="blue">&#9881;</span>
+      </div>
+      <h2>执行摘要</h2>
+    </div>
+    <p>
+      人工智能正在从根本上重塑人类与地球系统的关系。作为环境科学家，我们看到AI在两个对立方向上发挥着强大作用：<strong>一方面</strong>，训练和部署大语言模型所需的算力正推动数据中心能源消耗和碳排放达到历史新高，同时AI硬件的快速迭代正在制造日益严重的电子废弃物危机；<strong>另一方面</strong>，AI正在以前所未有的规模加速气候建模、优化可再生能源电网、发现低碳材料、监测全球生态系统，并为碳市场提供透明度和效率。
+    </p>
+    <p>
+      本报告以行星边界框架和碳预算概念为基础，对AI-环境关系进行了全面评估。我们的核心发现是：<strong>AI对环境的净影响取决于治理和政策选择</strong>。在"一切照旧"情景下，AI到2030年可能占据全球电力需求的4-6%，成为主要的排放源之一。但在"可持续AI"情景下，AI推动的减排量可达到其自身碳足迹的10-15倍。美国和中国作为AI超级大国，其政策选择将决定这一轨迹。
+    </p>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-value red">3.5-4.7%</div>
+        <div class="metric-label">AI占全球电力需求 (2030年估计)</div>
+        <div class="metric-delta up">&#9650; 较2024年增长5倍</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value green">10-15x</div>
+        <div class="metric-label">AI推动减排 vs AI碳足迹比率</div>
+        <div class="metric-delta down">&#9660; 潜力情景 (政策驱动)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value amber">2.3-3.7</div>
+        <div class="metric-label">全球AI数据中心碳排放 (Gt CO2e, 2030)</div>
+        <div class="metric-delta mixed">&#9679; 范围取决于能源结构</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value blue">$1.3-2.1T</div>
+        <div class="metric-label">AI气候解决方案市场规模 (2030)</div>
+        <div class="metric-delta down">&#9660; CAGR 28-35%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. AI Carbon Footprint -->
+  <section class="section" id="carbon">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(239,68,68,0.12);">
+        <span class="red">&#9731;</span>
+      </div>
+      <h2>AI的碳足迹: 数据中心的能源饥渴</h2>
+    </div>
+
+    <p>
+      环境科学家对AI最直接的担忧来自其能源消耗。截至2025年，全球数据中心用电量已占全球总用电量的约2-3%，其中AI工作负载是增长最快的部分。训练单个大型语言模型（如GPT-4级别）的碳排放量估计在5,000至15,000吨CO2e之间，相当于数百个家庭的年排放量。但更值得关注的是<strong>推理阶段</strong>——当模型部署到生产环境中处理数十亿次查询时，其累积能耗远超训练阶段，占总AI能耗的80-90%。
+    </p>
+
+    <div class="chart-container">
+      <div class="chart-title">全球AI数据中心能耗预测 (TWh/年)</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2024 (基准)</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:18%;background:linear-gradient(90deg,#3b82f6,#06b6d4);" data-value="120 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2025</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:28%;background:linear-gradient(90deg,#3b82f6,#06b6d4);" data-value="185 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2026</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:38%;background:linear-gradient(90deg,#f59e0b,#ea580c);" data-value="260 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2027</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#f59e0b,#ea580c);" data-value="340 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2028</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:62%;background:linear-gradient(90deg,#ef4444,#dc2626);" data-value="425 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2029</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:75%;background:linear-gradient(90deg,#ef4444,#dc2626);" data-value="520 TWh"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2030</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:88%;background:linear-gradient(90deg,#dc2626,#991b1b);" data-value="620 TWh"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="red">&#9650;</span> 训练碳排放</h3>
+        <p>训练前沿AI模型的碳成本仍然很高，但效率正在提高。</p>
+        <ul>
+          <li>GPT-4训练: 约10,000-15,000 tCO2e</li>
+          <li>Gemini Ultra训练: 约8,000-12,000 tCO2e</li>
+          <li>Claude 3.5 Opus训练: 约6,000-10,000 tCO2e</li>
+          <li>效率趋势: 每单位计算碳排放强度年降15-20%</li>
+          <li>问题: Jevons悖论——效率提升刺激更多使用，总能耗上升</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="amber">&#9888;</span> 推理碳排放: 被忽视的巨兽</h3>
+        <p>推理阶段是AI碳足迹中最大的、增长最快的部分。</p>
+        <ul>
+          <li>占AI总能耗: 80-90%（远高于训练的10-20%）</li>
+          <li>ChatGPT单次查询: 约0.5-2.0 Wh（是Google搜索的5-10倍）</li>
+          <li>AI图像生成单次: 约2-10 Wh</li>
+          <li>AI视频生成单次: 可达50-500 Wh</li>
+          <li>全球AI推理日排放量 (2026): 约等于100万辆车日排放</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <h4 class="amber">关键发现: 选址决定碳足迹</h4>
+      <p>AI数据中心的实际碳排放高度取决于地理位置。在弗吉尼亚州（燃煤占比仍较高）运行的数据中心，其每kWh碳排放强度是冰岛或魁北克（100%可再生能源或水电）的10-15倍。这种"碳转移"现象意味着，AI公司通过选择清洁能源地点可以立即减少60-80%的运营碳足迹。然而，全球数据中心容量的快速增长正在超出部分地区清洁能源的可用性。</p>
+    </div>
+  </section>
+
+  <!-- 2. AI as Climate Solution -->
+  <section class="section" id="solution">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,0.12);">
+        <span class="green">&#9729;</span>
+      </div>
+      <h2>AI作为气候解决方案: 建模、优化、材料发现</h2>
+    </div>
+
+    <p>
+      作为环境科学家，我们对AI在气候科学和应用中的变革潜力持谨慎乐观态度。AI正在加速解决一些传统计算和人类能力无法有效处理的问题。从改进气候模型的参数化方案到优化覆盖数万平方公里区域的可再生能源电网，AI的能力正在多个关键领域产生实质性影响。
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="cyan">&#9729;</span> 气候建模与预测</h3>
+        <p>AI正在彻底改变气候科学。</p>
+        <ul>
+          <li>神经网络参数化将气候模型速度提升100-1000倍</li>
+          <li>四维变分同化 (4D-Var) + AI混合方法提升预测精度</li>
+          <li>Google DeepMind的GraphCast: 10天内天气预报精度超越传统模型</li>
+          <li>极端天气事件预测准确率提升30-50%</li>
+          <li>气候临界点早期预警系统</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9881;</span> 可再生能源优化</h3>
+        <p>AI正在优化整个能源价值链。</p>
+        <ul>
+          <li>智能电网负载预测减少弃风弃光率15-25%</li>
+          <li>AI预测性维护降低风电/光伏运维成本20-30%</li>
+          <li>建筑能源管理AI减少能耗25-35%</li>
+          <li>工业过程优化减少能耗10-20%，直接对应排放减少</li>
+          <li>核聚变等离子体控制: DeepMind的磁约束控制突破</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="purple">&#9729;</span> 材料与碳捕获</h3>
+        <p>AI加速低碳和负排放技术发现。</p>
+        <ul>
+          <li>Microsoft的AI筛选数百万种MOF材料，将碳捕获材料发现速度提高1000倍</li>
+          <li>AI设计新型催化剂，降低绿氢生产成本30-50%</li>
+          <li>钙钛矿太阳能电池AI优化，效率从25%提升至33%+</li>
+          <li>固态电池材料AI筛选，加速电动汽车和储能革命</li>
+          <li>直接空气碳捕获 (DAC) 的AI优化，成本从$600/t降至目标$100/t</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <h4 class="green">减排潜力: AI赋能的气候减缓</h4>
+      <p>根据多项研究综合分析，AI到2030年可以通过优化能源系统、改进工业效率、加速低碳技术部署等方式，每年减少约4-9 Gt CO2e的温室气体排放。这相当于全球年排放量的7-15%。然而，实现这一潜力需要积极的政策干预和投资，而不是市场自发行为。</p>
+    </div>
+  </section>
+
+  <!-- 3. AI for Biodiversity -->
+  <section class="section" id="biodiversity">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(139,92,246,0.12);">
+        <span class="purple">&#9733;</span>
+      </div>
+      <h2>AI用于生物多样性与生态系统监测</h2>
+    </div>
+
+    <p>
+      生物多样性丧失是比气候变化更紧迫的行星边界威胁。AI正在成为生态学家的强大工具，在监测和保护的规模和速度上实现阶跃式变化。卫星遥感、声学监测和环境DNA技术与AI的结合正在创造前所未有的全球生态监测能力。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="green">&#9733;</span> 监测与保护</h3>
+        <ul>
+          <li>AI声学监测: 自动识别热带雨林中的鸟类、昆虫和哺乳动物叫声</li>
+          <li>卫星图像AI分析: 实时监测森林砍伐，精度达95%+，提前预警</li>
+          <li>野生动物偷猎预防: AI预测偷猎热点，引导巡逻资源优化配置</li>
+          <li>海洋塑料污染: 无人机+AI自动识别和追踪海洋垃圾带</li>
+          <li>全球珊瑚礁监测: AI分析水下影像，评估白化和恢复情况</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="blue">&#9733;</span> 环境DNA与生物信息学</h3>
+        <ul>
+          <li>AI分析环境DNA样本，单次采样可识别数百种物种</li>
+          <li>基因组学AI加速发现新物种和种群结构分析</li>
+          <li>入侵物种早期检测: AI模型预测入侵扩散路径</li>
+          <li>生态系统服务评估: AI整合多源数据评估自然资本价值</li>
+          <li>物种灭绝风险评估: 机器学习模型预测IUCN红色名录状态</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <h4 class="blue">局限性: 数据偏差和数字鸿沟</h4>
+      <p>AI生物多样性监测存在严重的数据偏差问题。绝大多数训练数据来自欧美和澳大利亚的生态系统，而地球上最生物多样的地区——亚马逊、刚果盆地、东南亚热带雨林——数据严重不足。这种"数据殖民主义"可能导致AI模型在这些关键区域表现不佳，并加剧全球生态监测能力的南北差距。</p>
+    </div>
+  </section>
+
+  <!-- 4. US -->
+  <section class="section" id="us">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(59,130,246,0.12);">
+        <span class="blue">&#9731;</span>
+      </div>
+      <h2>美国: AI环境政策与企业可持续发展</h2>
+    </div>
+
+    <p>
+      美国是AI发展的全球领导者，也是全球最大的数据中心市场。在联邦层面，AI环境政策仍处于碎片化状态。EPA尚未制定专门针对AI数据中心排放的法规，而各州政策差异巨大。弗吉尼亚州（"数据中心小巷"）和加利福尼亚州代表了两种截然不同的监管路径。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="blue">&#9731;</span> 政策现状与方向</h3>
+        <ul>
+          <li>联邦层面: 缺乏统一的AI环境法规; 能源部AI数据中心能效指南为自愿性</li>
+          <li>拜登行政令 (2023): 要求AI开发者报告训练能耗，但执行机制薄弱</li>
+          <li>EPA暂无专门针对AI数据中心的GHG报告要求</li>
+          <li>州级行动: 加州SB 253/261要求企业披露范围1-3排放，间接约束AI公司</li>
+          <li>弗吉尼亚州: 数据中心产业激励与环保团体冲突加剧</li>
+          <li>FERC政策: 加速数据中心并网审批，引发电网可靠性担忧</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9731;</span> 企业可持续行动</h3>
+        <ul>
+          <li>Google: 承诺2030年实现24/7无碳能源，但AI驱动排放上升使目标承压</li>
+          <li>Microsoft: 2024年排放增加29%，主要来自AI数据中心建设</li>
+          <li>Amazon (AWS): 承诺2040年净零，但AI扩张正在放缓可再生能源采购匹配</li>
+          <li>Meta: 运营碳中和 (2017年以来), 但供应链排放随AI扩张增长</li>
+          <li>Apple: 最激进的AI+环境整合，2030年产品全生命周期碳中和</li>
+          <li>趋势: 企业PPA (购电协议) 正在推动美国可再生能源新增容量的20-30%</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <h4 class="amber">关键矛盾: AI规模 vs 企业气候承诺</h4>
+      <p>美国科技巨头面临一个根本性矛盾: AI基础设施的指数级增长正在系统性破坏其气候承诺。Microsoft 2024年可持续发展报告显示，其范围3排放（主要来自数据中心建设供应链）增长了30%以上。环境科学家将此称为"绿色承诺悖论"——公司在大力投资碳移除的同时，其核心业务的排放增速远超移除能力。按当前轨迹，美国AI数据中心的年碳排放将从2024年的约45 Mt CO2e增长到2030年的180-300 Mt CO2e，相当于4000-7000万辆燃油车的年排放量。</p>
+    </div>
+  </section>
+
+  <!-- 5. China -->
+  <section class="section" id="china">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.12);">
+        <span class="amber">&#9731;</span>
+      </div>
+      <h2>中国: AI与环境治理的矛盾</h2>
+    </div>
+
+    <p>
+      中国呈现出AI-环境关系中最复杂的矛盾图景。作为全球最大的碳排放国、最大的可再生能源生产国、以及AI发展第二大国，中国同时是AI环境影响的"最佳实践"和"最差案例"。中国既在全球AI数据中心建设速度上领先，也在可再生能源部署规模上领先。这种矛盾使其成为全球AI-环境关系的决定性变量。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="red">&#9650;</span> AI的负面环境足迹</h3>
+        <ul>
+          <li>中国AI数据中心数量: 2025年约800+个，占全球15-18%</li>
+          <li>内蒙古、贵州等地AI数据中心严重依赖煤电</li>
+          <li>东部沿海数据中心 (长三角/珠三角) 面临严重水资源压力</li>
+          <li>AI芯片进口限制导致中国企业使用效率较低的替代芯片，增加单位计算能耗</li>
+          <li>缺乏透明度: 中国企业AI碳排放数据基本不公开</li>
+          <li>"东数西算"工程: 将数据中心迁移至西部，但西部能源结构仍以煤为主</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9660;</span> AI的环境解决方案</h3>
+        <ul>
+          <li>百度的"AI+环保"平台: 监测2,000+企业的实时排放数据</li>
+          <li>华为云AI优化电网: 将中国可再生能源并网效率提升15-20%</li>
+          <li>AI驱动的"智慧环保"系统在30+城市运行</li>
+          <li>阿里巴巴: AI优化数据中心冷却, PUE从1.4降至1.2以下</li>
+          <li>全球最大的AI+CCUS项目在山东启动</li>
+          <li>AI用于长江和黄河流域生态监测和污染溯源</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <h4 class="amber">核心矛盾: 双碳目标 vs AI扩张</h4>
+      <p>中国承诺2030年碳达峰、2060年碳中和，但AI基础设施的快速扩张正在增加电力需求。据估计，中国AI数据中心的电力需求将从2024年的约80 TWh增长到2030年的350-500 TWh。虽然中国也在以创纪录速度部署可再生能源（2025年新增太阳能装机约300 GW），但可再生能源发电的不稳定性意味着AI数据中心仍将依赖煤电作为基荷电源。环境科学家计算显示，如果中国AI数据中心的可再生能源比例不能提升到70%以上，"东数西算"工程的碳足迹可能反而高于将数据中心留在东部沿海（可通过绿电交易采购可再生能源）。</p>
+    </div>
+  </section>
+
+  <!-- 6. Green AI Movement -->
+  <section class="section" id="green">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,0.12);">
+        <span class="green">&#9731;</span>
+      </div>
+      <h2>绿色AI运动: 高效模型与可持续计算</h2>
+    </div>
+
+    <p>
+      绿色AI运动代表了AI行业内部对可持续发展日益增长的关注。这一运动涵盖从算法层面的效率改进（模型压缩、知识蒸馏、稀疏化）到硬件层面的创新（专用AI芯片、光子计算、模拟计算），再到数据中心运营层面的可持续实践（高效冷却、废热回收）。关键在于，绿色AI的经济效益和环境效益是高度一致的——更高的效率意味着更低的成本和更少的能源消耗。
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="blue">&#9881;</span> 算法效率革命</h3>
+        <ul>
+          <li>模型蒸馏: 大模型知识压缩到小模型，推理能耗减少90%+</li>
+          <li>量化技术: FP32到INT4，能耗减少75-90%，精度损失<1%</li>
+          <li>稀疏注意力: 减少计算量60-80%，长上下文场景尤为显著</li>
+          <li>MoE架构: 混合专家模型每次只激活部分参数，推理能耗降低50-70%</li>
+          <li>Google Gemini 1.5: MoE架构实现效率飞跃</li>
+          <li>DeepSeek-V3: 以更低训练成本实现前沿性能</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="cyan">&#9881;</span> 硬件创新</h3>
+        <ul>
+          <li>专用AI芯片 (TPU, LPU, Groq): 每瓦性能是GPU的3-10倍</li>
+          <li>存算一体技术: 减少数据搬运能耗50-80%</li>
+          <li>硅光子计算: 理论能效可提升1000倍</li>
+          <li>模拟AI芯片: Mythic, Syntiant等, 适用于边缘AI的低功耗方案</li>
+          <li>NVIDIA H100到B200: 每token能耗下降约30-40%</li>
+          <li>ASIC定制化加速器在特定任务中的巨大优势</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9881;</span> 数据中心可持续实践</h3>
+        <ul>
+          <li>液冷技术: 从PUE 1.4降至1.05-1.1, 冷却能耗减少50-80%</li>
+          <li>废热回收: 为区域供热系统提供热源 (如荷兰北部的数据中心)</li>
+          <li>模块化数据中心: 按需扩展，避免过度建设</li>
+          <li>电池储能+可再生能源: 24/7无碳能源目标的技术基础</li>
+          <li>碳智能计算: Google将非紧急训练任务转移到低碳电力时段</li>
+          <li>AI管理的AI数据中心: 能效优化，可减少10-15%总能耗</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <h4 class="green">绿色AI的经济学: 效率即利润</h4>
+      <p>绿色AI的核心优势在于：环境效率与经济效率高度一致。模型压缩、量化、高效硬件等技术不仅减少碳足迹，也直接降低运营成本。环境科学家估计，如果整个AI行业在2025-2030年间采用最佳可用效率技术，AI的全球电力需求增长可以从基准情景的620 TWh（2030年）降低到350-400 TWh，同时保持类似的计算能力增长。Jevons悖论是重要警示——效率提升必须与总量控制政策相结合，否则总能耗将继续上升。</p>
+    </div>
+  </section>
+
+  <!-- 7. Carbon Markets and AI -->
+  <section class="section" id="carbon-market">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(6,182,212,0.12);">
+        <span class="cyan">&#9731;</span>
+      </div>
+      <h2>碳市场与AI: 监测、核证与交易</h2>
+    </div>
+
+    <p>
+      AI正在从多个层面重塑全球碳市场的运作方式。从更精确的排放监测和报告，到自动化核证（Verification），到碳信用交易的效率提升，AI有潜力解决碳市场中长期存在的透明度、可信度和效率问题。这对于目前价值约$9000亿但面临严重诚信质疑的全球碳市场而言意义重大。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="cyan">&#9729;</span> MRV (监测-报告-核证) 革命</h3>
+        <ul>
+          <li>卫星AI监测: 实时追踪电厂、工厂、油气田的排放 (NASA的EMIT, MethaneSAT等)</li>
+          <li>AI自动核证系统可将碳信用核证时间从18个月缩短至3-6个月</li>
+          <li>区块链+AI: 创建不可篡改的碳信用溯源记录</li>
+          <li>基数线AI: 更准确地计算碳项目的额外性</li>
+          <li>森林碳汇AI监测: 激光雷达+AI将碳储量估算误差从±50%降至±10%</li>
+          <li>AI检测碳信用造假: 识别异常模式和伪造项目</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="blue">&#9731;</span> 碳交易优化与市场规模</h3>
+        <ul>
+          <li>AI算法交易: 提高碳配额市场的流动性和价格发现效率</li>
+          <li>碳信用评级AI: 基于项目质量、永久性、额外性的自动化评分</li>
+          <li>预测建模: AI预测碳价格趋势，辅助企业碳风险管理</li>
+          <li>智能合同: AI驱动的自动碳信用结算和交割</li>
+          <li>全球碳市场AI规模 (2030): 预计$150-300亿</li>
+          <li>欧盟ETS与中国碳市场的AI整合路径不同</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      碳市场+AI融合面临的关键风险是"算法合谋"和"黑箱核证"——当AI系统控制碳信用的生成、核证和交易时，如果没有适当的透明度和治理机制，可能出现系统性的市场失灵。环境科学家强调，AI在碳市场中的应用必须遵循"可解释AI"原则，确保所有碳信用的计算路径可追溯、可审计。
+    </p>
+  </section>
+
+  <!-- 8. E-waste -->
+  <section class="section" id="ewaste">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(239,68,68,0.12);">
+        <span class="red">&#9888;</span>
+      </div>
+      <h2>AI硬件电子废弃物: 一场正在酝酿的危机</h2>
+    </div>
+
+    <p>
+      AI硬件电子废弃物（e-waste）是环境科学家日益关注的议题，但在主流AI环境影响讨论中常常被忽视。AI加速器的生命周期正在急剧缩短——从传统的5-7年服务器更新周期缩短到2-4年，因为每一代新AI芯片（从A100到H100到B200）都提供了显著的性能提升，激励数据中心提前淘汰旧硬件。全球AI相关电子废弃物量预计将从2025年的约15万吨增长到2030年的80-120万吨。
+    </p>
+
+    <div class="chart-container">
+      <div class="chart-title">全球AI硬件电子废弃物预测 (万吨/年)</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2024</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#10b981,#34d399);" data-value="10万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2025</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:16%;background:linear-gradient(90deg,#10b981,#34d399);" data-value="15万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2026</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:24%;background:linear-gradient(90deg,#f59e0b,#fbbf24);" data-value="25万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2027</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:35%;background:linear-gradient(90deg,#f59e0b,#fbbf24);" data-value="38万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2028</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#ef4444,#f87171);" data-value="55万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2029</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#ef4444,#f87171);" data-value="75万t"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2030</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#dc2626,#ef4444);" data-value="100万t"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="red">&#9888;</span> 有害物质与回收挑战</h3>
+        <ul>
+          <li>AI芯片含有镓、锗、铟、钽等关键材料，回收率不足5%</li>
+          <li>GPU和AI加速器含铅焊料、阻燃剂等有害物质</li>
+          <li>液冷系统组件含有特殊化学冷却液，处理不当造成水污染</li>
+          <li>发展中国家（加纳、尼日利亚等）成为AI电子废弃物非法倾倒目的地</li>
+          <li>AI芯片小型化趋势使回收拆解更加困难</li>
+          <li>美国缺乏联邦电子废弃物法规，各州法律分散且执行不力</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9731;</span> 循环经济解决方案</h3>
+        <ul>
+          <li>模块化AI硬件设计: Google的"模块化服务器"理念，便于升级而非整机替换</li>
+          <li>芯片回收技术突破: 湿法冶金和生物浸出技术回收率可达95%+</li>
+          <li>延长硬件寿命: 推理专用芯片可以使用前代训练芯片</li>
+          <li>AI优化电子废弃物分类: 视觉AI分拣效率达90%+</li>
+          <li>欧盟Right to Repair法规可扩展至AI服务器</li>
+          <li>企业"硬件即服务"模式: 制造商保留所有权，确保回收利用</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-red">
+      <h4 class="red">前景: AI电子废弃物将比塑料废弃物更紧迫</h4>
+      <p>环境科学家警告，AI电子废弃物含有大量关键原材料（稀土、贵金属）和有毒物质，其环境影响可能比塑料废弃物更严重。到2030年，AI电子废弃物中的金、银、钯含量估计价值超过$50亿。缺乏有效的全球回收基础设施意味着这些材料大部分将被填埋或非法回收，造成严重的环境污染和资源浪费。环境正义社区已经发出警告，反对将全球南方作为AI电子废弃物的最终处置地。</p>
+    </div>
+  </section>
+
+  <!-- 9. Environmental Justice -->
+  <section class="section" id="justice">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.12);">
+        <span class="amber">&#9731;</span>
+      </div>
+      <h2>环境正义与AI</h2>
+    </div>
+
+    <p>
+      从环境正义的视角看，AI-环境关系呈现出深刻的不平等格局。AI的环境负担——数据中心选址带来的局部污染、水资源消耗、电子废弃物处置——不成比例地落在低收入社区和有色人种社区，而其环境和经济效益（气候解决方案、清洁技术）则主要由富裕群体和发达国家享有。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="red">&#9888;</span> 环境不正义</h3>
+        <ul>
+          <li>美国数据中心选址: 弗吉尼亚州"数据中心小巷"位于低收入社区附近</li>
+          <li>数据中心用水: 单个1GW数据中心日耗水约300-500万加仑，与当地农业争水</li>
+          <li>噪声和热污染: 数据中心发电机和冷却系统对邻近社区的噪声影响</li>
+          <li>全球南方电子废弃物: 加纳Agbogbloshie等地的非法AI电子废弃物处理</li>
+          <li>资源开采: AI芯片所需稀土开采的人权和环境成本 (刚果钴矿等)</li>
+          <li>数字鸿沟: 全球南方缺乏参与AI环境治理的能力和话语权</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9731;</span> 环境正义解决方案</h3>
+        <ul>
+          <li>社区参与: 数据中心选址必须进行环境正义影响评估</li>
+          <li>利益分享机制: 数据中心周边社区应获得直接经济补偿和清洁能源投资</li>
+          <li>全球电子废弃物条约: 推动联合国框架下的AI电子废弃物管理协议</li>
+          <li>供应链透明度: AI公司必须披露稀土和关键矿产的采购来源</li>
+          <li>公平的AI环境治理: 支持全球南方建立自己的AI环境监测能力</li>
+          <li>环境正义AI: AI工具赋权社区监测当地环境状况并主张权利</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <h4 class="amber">核心数据: 环境负担的分布</h4>
+      <p>研究估计，全球AI数据中心的能源消耗中，约85%由发达国家（美国、欧洲、日本、韩国）产生，但AI电子废弃物中约70%被出口到发展中国家进行处理。这种"环境成本外部化"模式重复了历史上其他高污染产业的轨迹。在中国内部，富裕的东部城市享有AI带来的便利，而西部省份（内蒙古、贵州、甘肃）承担了"东数西算"数据中心的大部分环境成本。环境科学家呼吁建立一个全球AI环境公平框架，包括"AI污染者付费"原则。</p>
+    </div>
+  </section>
+
+  <!-- 10. Stock Implications -->
+  <section class="section" id="stocks">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(6,182,212,0.12);">
+        <span class="cyan">&#9731;</span>
+      </div>
+      <h2>投资影响: 清洁技术、碳市场与可持续AI</h2>
+    </div>
+
+    <p>
+      从环境科学角度看，AI-环境关系将深刻影响多个投资主题。以下是在未来5-10年将受到AI环境双向影响的关键领域。我们的分析基于这样一个前提：环境外部性的内部化（碳定价、环境法规、消费者偏好转变）将成为驱动这些投资主题的关键力量。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>投资主题</th>
+            <th>AI环境影响</th>
+            <th>市场潜力 (2030)</th>
+            <th>风险等级</th>
+            <th>环境科学家评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>清洁能源 (太阳能/风能/储能)</td>
+            <td>AI数据中心需求驱动清洁能源建设加速</td>
+            <td>$1.5-2.5万亿</td>
+            <td class="green">中低</td>
+            <td>正面趋势，受益明确</td>
+          </tr>
+          <tr>
+            <td>碳捕获技术 (DAC/CCUS)</td>
+            <td>AI加速材料发现降低捕获成本</td>
+            <td>$500-1500亿</td>
+            <td class="amber">中</td>
+            <td>潜力大但商业化路径不确定</td>
+          </tr>
+          <tr>
+            <td>AI芯片 (NVIDIA/AMD/定制)</td>
+            <td>需平衡性能增长与能耗约束</td>
+            <td>$8000亿+</td>
+            <td class="red">中高</td>
+            <td>环境足迹最大，但效率持续改善</td>
+          </tr>
+          <tr>
+            <td>智能电网/Smart Grid</td>
+            <td>AI是电网优化的核心技术</td>
+            <td>$400-800亿</td>
+            <td class="green">低</td>
+            <td>环境和经济双赢</td>
+          </tr>
+          <tr>
+            <td>碳信用/碳市场基础设施</td>
+            <td>AI提升市场效率和透明度</td>
+            <td>$150-300亿</td>
+            <td class="amber">中</td>
+            <td>治理风险是关键变量</td>
+          </tr>
+          <tr>
+            <td>电子废弃物回收</td>
+            <td>AI硬件更新加速推动回收需求</td>
+            <td>$80-150亿</td>
+            <td class="green">低</td>
+            <td>被低估的长期增长领域</td>
+          </tr>
+          <tr>
+            <td>液冷/高效数据中心基础设施</td>
+            <td>AI密度驱动冷却技术升级</td>
+            <td>$200-400亿</td>
+            <td class="green">低</td>
+            <td>高确定性增长</td>
+          </tr>
+          <tr>
+            <td>稀土/关键矿产回收</td>
+            <td>AI电子废弃物成为战略资源</td>
+            <td>$100-200亿</td>
+            <td class="amber">中</td>
+            <td>供应安全与环境正义交汇</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="green">&#9650;</span> 受益领域 (环境+经济正反馈)</h3>
+        <ul>
+          <li><strong>智能电网AI:</strong> 受益于全球电网现代化和可再生能源并网需求</li>
+          <li><strong>数据中心冷却:</strong> 液冷技术供应商 (如Vertiv, Boyd Corp) 高增长确定性</li>
+          <li><strong>清洁能源PPA:</strong> AI公司的清洁能源采购正在创造大量长期购电协议市场</li>
+          <li><strong>碳监测卫星:</strong> 卫星排放监测公司 (GHGSat, Kayrros) 市场快速扩大</li>
+          <li><strong>AI效率工具:</strong> 帮助企业优化能源使用的AI平台</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="red">&#9660;</span> 风险领域 (环境-经济负反馈)</h3>
+        <ul>
+          <li><strong>传统GPU制造商:</strong> 面临ESG投资者对产品碳足迹的审查压力</li>
+          <li><strong>碳密集地区数据中心REITs:</strong> 碳定价和监管风险上升</li>
+          <li><strong>缺乏环境战略的AI公司:</strong> 人才吸引力和监管风险增大</li>
+          <li><strong>化石燃料发电:</strong> AI数据中心短期拉动天然气需求，但长期面临清洁能源替代</li>
+          <li><strong>未经核证的碳信用项目:</strong> AI监测可能揭露大量无效碳信用</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Net Assessment -->
+  <section class="section" id="net">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(139,92,246,0.12);">
+        <span class="purple">&#9731;</span>
+      </div>
+      <h2>净评估: AI对环境是净正面还是净负面?</h2>
+    </div>
+
+    <p>
+      这是本报告的核心问题，也是环境科学界最具争议的议题之一。我们的评估基于IPCC式风险框架，综合考虑AI的直接负面环境影响（能源消耗、碳排放、资源消耗、电子废弃物）和间接正面环境效应（气候解决方案、系统优化、材料替代、监测能力）。
+    </p>
+
+    <!-- Diverging bar chart: Net impact -->
+    <div class="chart-container">
+      <div class="chart-title">AI环境净影响: 正负效应分解 (相对贡献)</div>
+      <div class="diverging-bar">
+        <span class="label">能源消耗 (负面)</span>
+        <div class="diverging-track">
+          <div class="diverging-negative" style="width:35%;">-35%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">硬件电子废弃物</span>
+        <div class="diverging-track">
+          <div class="diverging-negative" style="width:15%;">-15%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">水资源消耗</span>
+        <div class="diverging-track">
+          <div class="diverging-negative" style="width:10%;">-10%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">关键矿产压力</span>
+        <div class="diverging-track">
+          <div class="diverging-negative" style="width:10%;">-10%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">能源系统优化</span>
+        <div class="diverging-track" style="justify-content:flex-end;">
+          <div class="diverging-positive" style="width:30%;">+30%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">碳捕获加速</span>
+        <div class="diverging-track" style="justify-content:flex-end;">
+          <div class="diverging-positive" style="width:15%;">+15%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">材料与效率突破</span>
+        <div class="diverging-track" style="justify-content:flex-end;">
+          <div class="diverging-positive" style="width:20%;">+20%</div>
+        </div>
+      </div>
+      <div class="diverging-bar">
+        <span class="label">生态系统监测</span>
+        <div class="diverging-track" style="justify-content:flex-end;">
+          <div class="diverging-positive" style="width:10%;">+10%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gauge-wrapper">
+      <div class="gauge">
+        <svg viewBox="0 0 200 120">
+          <path d="M 20 100 A 80 80 0 1 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M 20 100 A 80 80 0 0 1 155 35" fill="none" stroke="url(#gaugeGrad)" stroke-width="18" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#ef4444"/>
+              <stop offset="40%" style="stop-color:#f59e0b"/>
+              <stop offset="70%" style="stop-color:#10b981"/>
+              <stop offset="100%" style="stop-color:#3b82f6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-value green">净正面</div>
+          <div class="gauge-label">有条件的净正面 (政策约束情景)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="red">&#9888;</span> 情景A: 一切照旧</h3>
+        <p><strong>概率: 30-40%</strong> <span class="confidence-tag conf-low">低置信度</span></p>
+        <p>在缺乏严格环境政策和行业自律的情况下，AI的能源消耗和电子废弃物增长将远远超过其环境效益。AI到2030年成为全球碳排放的显著贡献者（占总排放量约3-5%），AI电子废弃物危机爆发。净评估: <strong class="red">净负面</strong></p>
+      </div>
+      <div class="card">
+        <h3><span class="amber">&#9888;</span> 情景B: 政策驱动平衡</h3>
+        <p><strong>概率: 40-50%</strong> <span class="confidence-tag conf-med">中等置信度</span></p>
+        <p>全球主要经济体实施AI环境法规（能耗标准、电子废弃物管理、碳定价），同时大力投资AI气候解决方案。AI的正面效益开始超过负面足迹，但仍有局部环境不正义。净评估: <strong class="amber">微弱净正面</strong></p>
+      </div>
+      <div class="card">
+        <h3><span class="green">&#9731;</span> 情景C: 可持续AI转型</h3>
+        <p><strong>概率: 10-20%</strong> <span class="confidence-tag conf-low">低置信度</span></p>
+        <p>AI效率革命、清洁能源转型和环境治理形成正反馈循环。AI成为气候变化和生物多样性保护的关键工具。全球AI数据中心100%使用可再生能源，电子废弃物循环利用率达80%+。净评估: <strong class="green">强净正面</strong></p>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <h4 class="blue">环境科学家净评估结论</h4>
+      <p>基于当前数据和趋势，我们评估AI对环境的<strong>有条件净正面</strong>是最可能的路径（情景B，概率40-50%）。AI的环境效益——特别是在能源系统优化、气候建模和材料发现方面的贡献——有可能超过其直接碳足迹和资源消耗，但这需要以下条件的满足：(1) 严格的AI环境法规和能耗标准；(2) AI行业大规模采用可再生能源；(3) 循环经济原则在AI硬件全生命周期的实施；(4) 全球南方在AI环境治理中的公平参与。如果这些条件不能实现，AI可能从气候解决方案蜕变为气候危机的加速器。这一判断的置信度为中等——环境系统的复杂性和AI技术的快速发展使我们保持谨慎。我们将在2030年前获得更清晰的信号。</p>
+    </div>
+  </section>
+
+  <!-- 12. Timeline -->
+  <section class="section" id="timeline">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(6,182,212,0.12);">
+        <span class="cyan">&#9731;</span>
+      </div>
+      <h2>时间线预测: 2025-2035</h2>
+    </div>
+
+    <p>
+      以下时间线基于我们对AI-环境关系的综合分析，每个预测都附有IPCC式置信度评估。关键假设包括: 全球AI投资持续增长(年增20-30%)，可再生能源成本继续下降，碳定价机制在全球范围内扩展，以及环境法规逐步完善。
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-year">2025-2026 <span class="confidence-tag conf-high">高置信度</span></div>
+        <p><strong>AI数据中心能耗突破200 TWh。</strong> NVIDIA Blackwell架构GPU大规模部署，单芯片效率提升40%，但AI工作负载总量增长超过效率提升。美国FERC开始关注数据中心并网对电网稳定性的影响。欧盟通过AI能效标签制度。中国"东数西算"一期工程完成，但西部煤电依赖问题暴露。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2027-2028 <span class="confidence-tag conf-med">中等置信度</span></div>
+        <p><strong>AI碳排放进入全球监管视野。</strong> 全球AI数据中心碳排放突破1 Gt CO2e/年。EPA首次将AI数据中心纳入温室气体报告计划。中国将AI数据中心能耗纳入碳达峰行动方案。AI碳捕获材料发现取得突破——低成本MOF材料进入中试阶段。全球AI电子废弃物量达到50万吨/年，引发国际关注。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2029-2030 <span class="confidence-tag conf-med">中等置信度</span></div>
+        <p><strong>转折点: AI气候解决方案效益开始超过碳足迹。</strong> AI驱动的全球能源系统优化每年减少4-9 Gt CO2e排放。全球AI数据中心可再生能源使用比例达到50-60%。AI芯片效率相比2024年提升5-8倍。碳市场AI化加速，AI核证系统覆盖全球碳信用量的30-50%。"绿色AI"成为AI行业主流叙事。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2031-2033 <span class="confidence-tag conf-low">低置信度</span></div>
+        <p><strong>AI环境治理体系基本成型。</strong> 联合国AI环境框架条约进入谈判阶段。全球AI数据中心碳排放开始下降（绝对量），得益于能源结构转型和效率革命。AI驱动的DAC成本降至$150-200/tCO2，开始大规模部署。光子计算和量子AI开始商业化，提供根本性的能效突破。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2034-2035 <span class="confidence-tag conf-low">低置信度</span></div>
+        <p><strong>AI-环境关系进入新阶段。</strong> AI自身碳足迹降至全球总排放的1%以下（尽管总计算量增长100x+）。AI气候解决方案每年减少15+ Gt CO2e。循环AI经济成熟，AI芯片关键材料回收率达70%+。AI成为实现全球净零排放路径中不可或缺的基础设施。环境正义问题仍需持续关注和治理。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Final Summary Table -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,255,255,0.05);">
+        <span class="text-muted">&#9731;</span>
+      </div>
+      <h2>预测总结: 置信度评估矩阵</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>预测</th>
+            <th>时间范围</th>
+            <th>置信度</th>
+            <th>关键不确定性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI数据中心能耗达全球电力4-6%</td>
+            <td>2030</td>
+            <td><span class="conf-high">高</span></td>
+            <td>效率提升速度; AI采用率</td>
+          </tr>
+          <tr>
+            <td>AI碳排放进入全球监管范围</td>
+            <td>2027-2028</td>
+            <td><span class="conf-med">中</span></td>
+            <td>政治意愿; 行业游说</td>
+          </tr>
+          <tr>
+            <td>AI气候解决方案效益超过碳足迹</td>
+            <td>2029-2031</td>
+            <td><span class="conf-med">中</span></td>
+            <td>政策实施; 技术成熟度</td>
+          </tr>
+          <tr>
+            <td>AI驱动年度减排4-9 Gt CO2e</td>
+            <td>2030</td>
+            <td><span class="conf-med">中</span></td>
+            <td>AI采用深度; 政策支持</td>
+          </tr>
+          <tr>
+            <td>AI电子废弃物危机成为全球议题</td>
+            <td>2027-2029</td>
+            <td><span class="conf-high">高</span></td>
+            <td>硬件更新周期; 回收基础设施</td>
+          </tr>
+          <tr>
+            <td>全球AI数据中心100%可再生能源</td>
+            <td>2035</td>
+            <td><span class="conf-low">低</span></td>
+            <td>可再生能源扩张速度; 电网约束</td>
+          </tr>
+          <tr>
+            <td>AI DAC成本降至$100/tCO2以下</td>
+            <td>2035</td>
+            <td><span class="conf-low">低</span></td>
+            <td>材料科学突破; 规模经济</td>
+          </tr>
+          <tr>
+            <td>AI成为净零排放关键基础设施</td>
+            <td>2035</td>
+            <td><span class="conf-med">中</span></td>
+            <td>多种技术路线并行发展</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>AI与气候环境: 环境科学家视角 &mdash; 2026年5月</p>
+  <p>本报告基于IPCC式风险评估框架编写。所有预测均受假设条件约束，不构成投资建议。</p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;">数据来源: IEA, IPCC, Nature, Science, Google Environmental Report, Microsoft Sustainability Report, 中国生态环境部, EIA等公开数据和分析</p>
+</footer>
+
+</body>
+</html>

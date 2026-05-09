@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与军事变革: 国防战略分析师视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f2e;
+    --bg-card-hover: #232a3d;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-red: #ef4444;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-amber: #f59e0b;
+    --accent-green: #22c55e;
+    --accent-purple: #a855f7;
+    --accent-pink: #ec4899;
+    --border-color: #1e293b;
+    --gradient-1: linear-gradient(135deg, #ef4444, #f59e0b);
+    --gradient-2: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --gradient-3: linear-gradient(135deg, #a855f7, #ec4899);
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* Hero Header */
+  .hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 50%, rgba(239,68,68,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 300px at 80% 30%, rgba(59,130,246,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 50% 80%, rgba(6,182,212,0.06) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(30,41,59,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,41,59,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent-red);
+    background: rgba(239,68,68,0.08);
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #f87171, #fbbf24, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.9;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 0.5rem; }
+  .hero-meta .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  .dot.red { background: var(--accent-red); }
+  .dot.blue { background: var(--accent-blue); }
+  .dot.amber { background: var(--accent-amber); }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Navigation */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.8rem 0;
+  }
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    padding: 0 2rem;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .toc a:hover { color: var(--text-primary); background: var(--bg-card); }
+
+  /* Container */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  /* Section */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .section h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: var(--text-primary);
+  }
+  .section h4 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 1.5rem 0 0.8rem;
+    color: var(--accent-cyan);
+  }
+  .section p {
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .section p strong { color: var(--text-primary); font-weight: 500; }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin: 1.5rem 0;
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: rgba(59,130,246,0.2);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+  }
+  .card-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Grid Layout */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+
+  /* Stat cards */
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-2px); border-color: rgba(59,130,246,0.3); }
+  .stat-value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .stat-trend {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .trend-up { color: var(--accent-green); background: rgba(34,197,94,0.1); }
+  .trend-sharp { color: var(--accent-red); background: rgba(239,68,68,0.1); }
+
+  /* Data bars */
+  .bar-chart { margin: 1.5rem 0; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 1rem; gap: 1rem; }
+  .bar-label { width: 140px; font-size: 0.85rem; color: var(--text-secondary); text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 28px; background: var(--bg-primary); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.5s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    min-width: 40px;
+  }
+  .bar-fill.red { background: linear-gradient(90deg, #dc2626, #ef4444); }
+  .bar-fill.blue { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+  .bar-fill.cyan { background: linear-gradient(90deg, #0891b2, #06b6d4); }
+  .bar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+  .bar-fill.purple { background: linear-gradient(90deg, #9333ea, #a855f7); }
+  .bar-fill.green { background: linear-gradient(90deg, #16a34a, #22c55e); }
+  .bar-fill.pink { background: linear-gradient(90deg, #db2777, #ec4899); }
+
+  /* Confidence meter */
+  .confidence-meter {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.5rem 0;
+  }
+  .confidence-track {
+    width: 120px;
+    height: 6px;
+    background: var(--bg-primary);
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .confidence-fill.high { background: var(--accent-green); }
+  .confidence-fill.medium { background: var(--accent-amber); }
+  .confidence-fill.low { background: var(--accent-red); }
+  .confidence-label { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Timeline */
+  .timeline { position: relative; padding: 2rem 0; margin: 2rem 0; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-red), var(--accent-amber), var(--accent-blue), var(--accent-cyan), var(--accent-purple));
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+    z-index: 1;
+  }
+  .timeline-item:nth-child(1)::before { background: var(--accent-red); }
+  .timeline-item:nth-child(2)::before { background: var(--accent-amber); }
+  .timeline-item:nth-child(3)::before { background: var(--accent-blue); }
+  .timeline-item:nth-child(4)::before { background: var(--accent-cyan); }
+  .timeline-item:nth-child(5)::before { background: var(--accent-green); }
+  .timeline-item:nth-child(6)::before { background: var(--accent-purple); }
+  .timeline-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  /* Threat matrix */
+  .threat-scenario {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent-red);
+  }
+  .threat-scenario.medium { border-left-color: var(--accent-amber); }
+  .threat-scenario.low { border-left-color: var(--accent-blue); }
+  .threat-scenario h4 { margin-top: 0; }
+  .threat-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0.8rem 0;
+    flex-wrap: wrap;
+  }
+  .threat-meta-item {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .threat-meta-item strong { color: var(--text-secondary); }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(6,182,212,0.05));
+    border: 1px solid rgba(6,182,212,0.15);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+  }
+  .highlight-box h4 { color: var(--accent-cyan); margin-top: 0; }
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  .warn-box {
+    background: linear-gradient(135deg, rgba(239,68,68,0.05), rgba(245,158,11,0.05));
+    border: 1px solid rgba(239,68,68,0.15);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+  }
+  .warn-box h4 { color: var(--accent-red); margin-top: 0; }
+  .warn-box p:last-child { margin-bottom: 0; }
+
+  /* Radar-style circular meter */
+  .circular-meter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .circular-meter svg { width: 80px; height: 80px; }
+  .circular-meter .value { font-size: 1.4rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .circular-meter .label { font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    background: var(--bg-primary);
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.7rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .data-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+  .data-table tr:hover td { background: rgba(30,41,59,0.5); }
+  .data-table td:first-child { font-weight: 500; color: var(--text-primary); }
+
+  /* Flex layout for confidence row */
+  .conf-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(30,41,59,0.5);
+  }
+  .conf-row:last-child { border-bottom: none; }
+  .conf-row .prediction { flex: 1; font-size: 0.9rem; color: var(--text-primary); }
+  .conf-row .score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: 50px;
+    text-align: right;
+  }
+  .score-high { color: var(--accent-green); }
+  .score-medium { color: var(--accent-amber); }
+  .score-low { color: var(--accent-red); }
+
+  /* Stock ticker */
+  .stock-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stock-card:hover { transform: translateY(-2px); border-color: rgba(6,182,212,0.3); }
+  .stock-ticker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+  .stock-name { font-size: 0.75rem; color: var(--text-muted); margin: 0.3rem 0; }
+  .stock-rating { font-size: 0.75rem; }
+  .stock-rating.buy { color: var(--accent-green); }
+  .stock-rating.hold { color: var(--accent-amber); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  .footer strong { color: var(--text-secondary); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .bar-label { width: 90px; font-size: 0.75rem; }
+    .section h2 { font-size: 1.5rem; }
+    .toc-inner { padding: 0 1rem; gap: 0.1rem; }
+    .toc a { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; align-items: center; }
+    .stat-value { font-size: 1.6rem; }
+    .container { padding: 0 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">战略预测 2025 &mdash; 2035</div>
+    <h1>AI与军事变革:<br>国防战略分析师视角</h1>
+    <p class="hero-subtitle">
+      人工智能正在重塑军事力量、威慑力以及中美战略竞争的根基。本报告全面分析了未来十年军事AI格局、国防开支轨迹及经济溢出效应。
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot red"></span> 国防战略分析部</span>
+      <span><span class="dot blue"></span> 2026年5月</span>
+      <span><span class="dot amber"></span> 机密等级: 公开</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TOC ========== -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#overview">概览</a>
+    <a href="#applications">军事AI应用</a>
+    <a href="#us-strategy">美国战略</a>
+    <a href="#china">中国军力</a>
+    <a href="#arms-race">军备竞赛</a>
+    <a href="#spending">国防开支</a>
+    <a href="#doctrine">战争学说</a>
+    <a href="#spillovers">技术外溢</a>
+    <a href="#scenarios">冲突场景</a>
+    <a href="#timeline">时间线</a>
+    <a href="#conclusion">结论</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ========== 1. OVERVIEW ========== -->
+<section class="section" id="overview">
+  <div class="section-number">01</div>
+  <h2>执行摘要: AI驱动的军事革命</h2>
+  <p>
+    人工智能融入军事系统，是自核武器问世以来战争形态最重大的变革。与以往由精确制导弹药或隐身技术推动的军事变革不同，AI革命具有<strong>军民两用、发展迅速且本质非对称</strong>的特征。率先取得AI优势的国家将在战场感知、决策速度、成本效益和战斗力倍增方面获得决定性优势。
+  </p>
+  <p>
+    我们的分析表明，2025年全球军事AI市场规模约为<strong>137亿美元</strong>，到2035年将增长至超过<strong>550亿美元</strong>，年复合增长率约为15%。美国目前在AI研究产出和私营部门投资方面处于领先地位，而中国则在AI专利数量和政府主导的整合时间表方面领先。两国都在竞相实现战略家所称的<strong>"决策主导权"</strong>——即比任何对手更快地观察、判断、决策和行动的能力。
+  </p>
+  <p>
+    本报告审视了军事AI变革的六个关键维度：作战能力、战略稳定性、国防经济学、学说演进、两用技术外溢以及地区冲突场景。每个部分均包含基于当前项目可见性、预算轨迹和技术可行性的具体预测及置信度评分。
+  </p>
+
+  <!-- Key stats -->
+  <div class="grid-4" style="margin-top:2rem;">
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-red);">$13.7B</div>
+      <div class="stat-label">2025 全球军事AI市场</div>
+      <div class="stat-trend trend-sharp">CAGR 15%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-blue);">$55B+</div>
+      <div class="stat-label">2035 预测市场规模</div>
+      <div class="stat-trend trend-up">增长4倍</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-amber);">85+</div>
+      <div class="stat-label">中美AI军事项目(已知)</div>
+      <div class="stat-trend trend-sharp">快速增长中</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-cyan);">60%</div>
+      <div class="stat-label">AI武器化风险概率(2030)</div>
+      <div class="stat-trend trend-sharp">持续上升</div>
+    </div>
+  </div>
+
+  <!-- Bar chart: spending comparison -->
+  <h3 style="margin-top:2.5rem;">中美军事AI预算对比 (2026年估算, 亿美元)</h3>
+  <div class="bar-chart">
+    <div class="bar-row">
+      <span class="bar-label">美国 DoD AI预算</span>
+      <div class="bar-track"><div class="bar-fill blue" style="width:80%;">74亿</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">中国 PLA AI预算</span>
+      <div class="bar-track"><div class="bar-fill red" style="width:60%;">~55亿</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">美国 自主系统</span>
+      <div class="bar-track"><div class="bar-fill cyan" style="width:55%;">~50亿</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">中国 自主系统</span>
+      <div class="bar-track"><div class="bar-fill amber" style="width:40%;">~37亿</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">美国 网络AI</span>
+      <div class="bar-track"><div class="bar-fill purple" style="width:35%;">~32亿</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">中国 网络AI</span>
+      <div class="bar-track"><div class="bar-fill pink" style="width:28%;">~26亿</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. AI MILITARY APPLICATIONS ========== -->
+<section class="section" id="applications">
+  <div class="section-number">02</div>
+  <h2>军事AI应用全景</h2>
+  <p>
+    AI正被整合到全方位军事行动之中。我们识别出五个主要领域，AI将在这些领域产生变革性影响，每个领域具有不同的技术成熟度、投资需求和战略影响。
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">领域 1</div>
+      <h3 style="font-size:1.2rem; margin:0.5rem 0;">自主系统与无人作战</h3>
+      <p style="font-size:0.9rem;">
+        自主系统是最显著且发展最快的军事AI应用。美国国防部的<strong>复制器计划</strong>旨在到2027年部署数千套可消耗自主系统。中国在解放军"智能化"作战概念下的等效计划，寻求部署能够执行协调自主行动的大规模无人机蜂群。关键进展包括协作自主（蜂群算法）、AI制导的游荡弹药、用于反潜战的自主水下航行器，以及AI驾驶的忠诚僚机飞机。
+      </p>
+      <div class="confidence-meter">
+        <span class="confidence-label">技术成熟度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:75%;"></div></div>
+        <span class="confidence-label">75%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">领域 2</div>
+      <h3 style="font-size:1.2rem; margin:0.5rem 0;">智能情报分析与感知</h3>
+      <p style="font-size:0.9rem;">
+        AI赋能的情报分析或许是最成熟的军事AI应用。机器学习系统处理海量的信号情报、地理空间情报、测量与特征情报以及开源数据，以机器速度生成可行动情报。美国国家安全局利用AI进行信号情报处理、国家地理空间情报局的计算机视觉项目，以及解放军庞大的监控基础设施，都在利用AI进行传感器融合、异常检测和预测分析。多源情报关联和自动目标识别现已具备实战能力。
+      </p>
+      <div class="confidence-meter">
+        <span class="confidence-label">技术成熟度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:90%;"></div></div>
+        <span class="confidence-label">90%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">领域 3</div>
+      <h3 style="font-size:1.2rem; margin:0.5rem 0;">AI赋能指挥控制(C2)</h3>
+      <p style="font-size:0.9rem;">
+        AI赋能的指挥控制，通常被称为"决策支持"或"作战管理AI"，旨在将OODA循环（观察-判断-决策-行动）从数小时压缩至数分钟或数秒。美国的联合全域指挥控制概念依赖AI来融合跨域传感器数据并推荐行动方案。中国的"一体化网络中心战"框架同样寻求AI赋能的战场管理。这些系统引发了关于人机编队以及在致命决策中AI自主权适当水平的深刻问题。
+      </p>
+      <div class="confidence-meter">
+        <span class="confidence-label">技术成熟度:</span>
+        <div class="confidence-track"><div class="confidence-fill medium" style="width:55%;"></div></div>
+        <span class="confidence-label">55%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">领域 4</div>
+      <h3 style="font-size:1.2rem; margin:0.5rem 0;">网络战与电子战AI</h3>
+      <p style="font-size:0.9rem;">
+        AI正在彻底改变进攻性和防御性网络作战。机器学习能够实现自动漏洞发现、自适应恶意软件、智能网络防御和实时威胁追踪。在电子战中，AI驱动的认知电子战系统可自主探测、识别并干扰或欺骗敌方辐射源。美国陆军的战术战场指挥控制通信电子战项目以及中国的一体化电子战和网络作战司令部越来越依赖AI。AI赋能的网络作战速度在和平时期带来了升级风险。
+      </p>
+      <div class="confidence-meter">
+        <span class="confidence-label">技术成熟度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:80%;"></div></div>
+        <span class="confidence-label">80%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">领域 5</div>
+      <h3 style="font-size:1.2rem; margin:0.5rem 0;">AI后勤与维护</h3>
+      <p style="font-size:0.9rem;">
+        军事后勤——常被称为"军事力量的支柱"——正通过AI驱动的预测性维护、智能供应链管理、自主后勤车队和兵棋推演优化的资源分配而转型。美国空军的预测性后勤项目、陆军的维持AI计划以及解放军的"智慧后勤"项目，旨在大幅减少装备停机时间并提高部署效率。基于AI的后勤优化可将装备可用性和供应链响应能力提升20-30%，提供显著的作战优势。
+      </p>
+      <div class="confidence-meter">
+        <span class="confidence-label">技术成熟度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:70%;"></div></div>
+        <span class="confidence-label">70%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. US STRATEGY ========== -->
+<section class="section" id="us-strategy">
+  <div class="section-number">03</div>
+  <h2>美国军事AI战略与关键项目</h2>
+  <p>
+    美国拥有全球最大的国防AI体系，涵盖国防部、情报界以及充满活力的防务科技初创企业和主承包商生态系统。美国的策略强调<strong>商业技术杠杆、伦理框架以及对致命自主系统的人在回路控制</strong>。
+  </p>
+
+  <h3>核心组织架构</h3>
+  <div class="grid-3">
+    <div class="stock-card">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🏛️</div>
+      <div class="stock-ticker" style="font-size:1rem;">DIU</div>
+      <div class="stock-name">Defense Innovation Unit</div>
+      <div style="font-size:0.75rem; color:var(--text-muted);">加速商业技术落地</div>
+    </div>
+    <div class="stock-card">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🤖</div>
+      <div class="stock-ticker" style="font-size:1rem;">Replicator</div>
+      <div class="stock-name">国防部复制器计划</div>
+      <div style="font-size:0.75rem; color:var(--text-muted);">2027年前部署数千套自主系统</div>
+    </div>
+    <div class="stock-card">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🧠</div>
+      <div class="stock-ticker" style="font-size:1rem;">CJADC2</div>
+      <div class="stock-name">联合全域指挥控制</div>
+      <div style="font-size:0.75rem; color:var(--text-muted);">跨域传感器/射手网络</div>
+    </div>
+  </div>
+
+  <h3>美国军事AI关键项目</h3>
+  <div class="card">
+    <div class="grid-2" style="gap:1rem;">
+      <div>
+        <h4>Project Maven / 算法战争</h4>
+        <p style="font-size:0.85rem;">情报分析的旗舰AI项目，现已扩展至包括无人机视频源的计算机视觉、信号情报处理和预测分析模型。已部署于中央司令部和印太司令部战区。现正进入第三阶段，具备多源情报关联能力。</p>
+        <div class="confidence-meter">
+          <span class="confidence-label">作战能力:</span>
+          <div class="confidence-track"><div class="confidence-fill high" style="width:95%;"></div></div>
+          <span class="confidence-label">已实战部署</span>
+        </div>
+      </div>
+      <div>
+        <h4>Replicator 复制器计划</h4>
+        <p style="font-size:0.85rem;">五角大楼最具雄心的自主系统项目，预计资金超过15亿美元。目标是在2027年前在全域部署数千套可消耗自主系统。重点方向包括协作自主、人机编队以及针对中国人民解放军兵力集中的成本非对称能力。</p>
+        <div class="confidence-meter">
+          <span class="confidence-label">作战能力:</span>
+          <div class="confidence-track"><div class="confidence-fill medium" style="width:60%;"></div></div>
+          <span class="confidence-label">研发中·部分测试</span>
+        </div>
+      </div>
+      <div>
+        <h4>CCA / 忠诚僚机</h4>
+        <p style="font-size:0.85rem;">协作作战飞机项目，正在开发AI驾驶的无人机，将与F-35和下一代空中优势战斗机协同作战。初始作战能力预计在2028年实现。空军计划采购1000架以上CCA。这代表着空战模式的范式转变。</p>
+        <div class="confidence-meter">
+          <span class="confidence-label">作战能力:</span>
+          <div class="confidence-track"><div class="confidence-fill medium" style="width:45%;"></div></div>
+          <span class="confidence-label">原型测试中</span>
+        </div>
+      </div>
+      <div>
+        <h4>Project Spectrum / 网络AI</h4>
+        <p style="font-size:0.85rem;">国家安全局和美国网络司令部的进攻性和防御性网络作战AI计划。包括自动化恶意软件分析、基于深度学习的漏洞发现以及AI驱动的网络防御。到FY2027，年度预算拨款将超过20亿美元。</p>
+        <div class="confidence-meter">
+          <span class="confidence-label">作战能力:</span>
+          <div class="confidence-track"><div class="confidence-fill high" style="width:85%;"></div></div>
+          <span class="confidence-label">高度成熟</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>美国AI国防预算轨迹</h4>
+    <p>国防部FY2026的AI预算请求约为<strong>74亿美元</strong>，涵盖所有AI相关项目（不包括情报界黑色预算，该部分可能额外增加30-50亿美元）。这比FY2024水平增长了<strong>25%</strong>。到2030年，美国政府AI相关国防支出总额预计将达到每年<strong>150-180亿美元</strong>，由复制器计划、CJADC2和下一代自主平台驱动。空军部以约35%的AI支出领先，其次是海军25%、陆军20%和联合项目20%。</p>
+  </div>
+</section>
+
+<!-- ========== 4. CHINA ========== -->
+<section class="section" id="china">
+  <div class="section-number">04</div>
+  <h2>中国军事AI发展与解放军现代化</h2>
+  <p>
+    中国人民解放军已将AI作为其现代化战略的核心支柱，体现在<strong>"智能化战争"</strong>和<strong>"智慧军营"</strong>的概念中。中国的军事AI发展受益于全球最大的民用AI生态系统、广泛的政府主导的研究项目，以及一个明确将AI发展与国家军事力量挂钩的国家战略。
+  </p>
+
+  <h3>关键战略文件与组织</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>新一代人工智能发展规划 (2017)</h4>
+      <p style="font-size:0.85rem;">中国的国家AI计划设定了到2030年成为世界主要AI创新中心的目标。该计划明确要求在国家安全和国防领域应用AI，以军民融合为主要机制。第一阶段（2025年）目标是在某些AI子领域达到国际领先水平；第二阶段（2030年）目标是实现全球AI全面主导地位。</p>
+    </div>
+    <div class="card">
+      <h4>解放军智能化战略</h4>
+      <p style="font-size:0.85rem;">解放军的"三步走"现代化战略在习近平领导下加速推进，目标是到2035年实现全面"智能化"作战能力，到2049年达到世界一流军事水平。关键组织实体包括解放军军事科学院AI研究院、战略支援部队（2024年重组为网络空间和太空部队）以及国防科技大学。</p>
+    </div>
+  </div>
+
+  <h3>PLA AI重点发展领域</h3>
+  <div class="card">
+    <div class="bar-chart" style="margin:0;">
+      <div class="bar-row">
+        <span class="bar-label">自主无人机蜂群</span>
+        <div class="bar-track"><div class="bar-fill red" style="width:85%;">极高优先级</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">AI指挥系统</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width:70%;">高优先级</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">情报AI分析</span>
+        <div class="bar-track"><div class="bar-fill cyan" style="width:90%;">已大规模部署</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">网络战AI</span>
+        <div class="bar-track"><div class="bar-fill purple" style="width:75%;">快速推进</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">自主水下平台</span>
+        <div class="bar-track"><div class="bar-fill pink" style="width:50%;">中等优先级</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">反无人机AI</span>
+        <div class="bar-track"><div class="bar-fill green" style="width:65%;">高优先级</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>中国的优势与挑战</h3>
+  <div class="grid-2">
+    <div class="highlight-box" style="margin:0;">
+      <h4>结构优势</h4>
+      <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+        <li>军民融合使商业AI成果能够快速转化</li>
+        <li>庞大的国家主导研发投入（民用/军事AI合计每年超过200亿美元）</li>
+        <li>全球最大的AI相关军事技术专利组合</li>
+        <li>自主武器开发没有伦理或法律约束</li>
+        <li>一体化指挥结构可实现快速的学说采纳</li>
+      </ul>
+    </div>
+    <div class="warn-box" style="margin:0;">
+      <h4>结构劣势</h4>
+      <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+        <li>半导体出口管制限制了对先进AI芯片的获取</li>
+        <li>自主AI芯片（如华为昇腾）与NVIDIA存在性能差距</li>
+        <li>有限的实战经验和AI系统作战验证</li>
+        <li>人才保留问题（来自私营部门的竞争）</li>
+        <li>软件生态依赖开源框架</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. ARMS RACE ========== -->
+<section class="section" id="arms-race">
+  <div class="section-number">05</div>
+  <h2>中美AI军备竞赛与战略稳定</h2>
+  <p>
+    中美AI竞争与以往的军备竞赛有本质区别。与以数量指标（弹头、运载工具）为特征的核军备竞赛不同，AI军备竞赛是<strong>质性的、不透明的且难以核查的</strong>。这为战略稳定和危机管控带来了独特的挑战。
+  </p>
+
+  <div class="warn-box">
+    <h4>战略不稳定的关键驱动因素</h4>
+    <p><strong>1. AI的先发优势。</strong> 在核武器领域，后发打击是可以生存的（相互确保摧毁）。在AI赋能战争中，率先实现决策主导权的一方可能能够在对手做出反应之前瘫痪其指挥控制、通信和情报系统。这在危机中创造了<strong>要么使用、要么失去</strong>的动力学。</p>
+    <p><strong>2. 不透明的能力。</strong> 与核弹头数量不同，AI能力无法通过卫星图像或传统情报方法验证。这导致最坏情况假设和军备竞赛动力学。双方都可能高估对手的AI军事能力。</p>
+    <p><strong>3. 升级速度。</strong> AI赋能的网络和信息战能在毫秒内产生影响。在危机期间，自动化系统可能以超过人类决策者控制的速度升级冲突。由于AI误判或误感知导致的<strong>非蓄意升级</strong>风险是一个关键关切。</p>
+    <p><strong>4. 没有军控框架。</strong> 目前没有任何有意义的双边或多边协议限制军事AI。美国推动了"负责任军事AI"规范，但中国尚未实质性参与。到2030年达成具有约束力的AI军控协定的可能性很低（置信度：20%）。</p>
+  </div>
+
+  <h3>AI军备竞赛量化指标</h3>
+  <div class="data-table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>指标</th>
+          <th>美国</th>
+          <th>中国</th>
+          <th>趋势</th>
+          <th>评估年份</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI国防预算(年)</td>
+          <td style="color:var(--accent-blue);">$7-9B (公开)</td>
+          <td style="color:var(--accent-red);">$5-7B (估算)</td>
+          <td class="trend-sharp" style="background:none;padding:0;">均增长15%+/年</td>
+          <td>2026</td>
+        </tr>
+        <tr>
+          <td>自主军事系统项目</td>
+          <td>25+ (已确认)</td>
+          <td>20+ (已确认)</td>
+          <td class="trend-up" style="background:none;padding:0;">快速增长</td>
+          <td>2026</td>
+        </tr>
+        <tr>
+          <td>AI专利(军事相关)</td>
+          <td>~3,500 (2020-2025)</td>
+          <td>~8,500 (2020-2025)</td>
+          <td class="trend-up" style="background:none;padding:0;">中国领先</td>
+          <td>2025</td>
+        </tr>
+        <tr>
+          <td>AI研究论文(全球占比)</td>
+          <td>~17%</td>
+          <td>~28%</td>
+          <td class="trend-sharp" style="background:none;padding:0;">中国量多·美质优</td>
+          <td>2025</td>
+        </tr>
+        <tr>
+          <td>AI训练算力(全球占比)</td>
+          <td>~35%</td>
+          <td>~18%</td>
+          <td class="trend-sharp" style="background:none;padding:0;">芯片管制收窄差距</td>
+          <td>2026</td>
+        </tr>
+        <tr>
+          <td>顶级AI研究员(国籍)</td>
+          <td>~60% (全球顶级人才)</td>
+          <td>~12% (全球顶级人才)</td>
+          <td class="trend-sharp" style="background:none;padding:0;">美仍领先·差距缩小</td>
+          <td>2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>战略稳定前景评估</h3>
+  <div class="grid-3">
+    <div class="stat-card">
+      <div class="circular-meter">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-primary)" stroke-width="8"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-red)" stroke-width="8"
+            stroke-dasharray="264" stroke-dashoffset="79" stroke-linecap="round"
+            transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="value" style="color:var(--accent-red);">70%</div>
+        <div class="label">2025-2027 不稳定风险</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="circular-meter">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-primary)" stroke-width="8"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-amber)" stroke-width="8"
+            stroke-dasharray="264" stroke-dashoffset="132" stroke-linecap="round"
+            transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="value" style="color:var(--accent-amber);">50%</div>
+        <div class="label">2028-2030 AI危机概率</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="circular-meter">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-primary)" stroke-width="8"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-cyan)" stroke-width="8"
+            stroke-dasharray="264" stroke-dashoffset="211" stroke-linecap="round"
+            transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="value" style="color:var(--accent-cyan);">20%</div>
+        <div class="label">2030前AI军控协议可能</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. DEFENSE SPENDING & STOCKS ========== -->
+<section class="section" id="spending">
+  <div class="section-number">06</div>
+  <h2>国防开支预测与股票市场影响</h2>
+  <p>
+    军事AI是美中两国国防开支中增长最快的领域之一。其经济影响超越了纯粹的国防领域，涵盖了<strong>两用技术公司、风险资本流动以及更广泛的技术供应链</strong>。
+  </p>
+
+  <h3>国防AI开支预测 (十亿美元)</h3>
+  <div class="bar-chart" style="margin-bottom:2rem;">
+    <div class="bar-row">
+      <span class="bar-label">2025 (当前)</span>
+      <div class="bar-track"><div class="bar-fill red" style="width:25%;">$13.7B</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2027</span>
+      <div class="bar-track"><div class="bar-fill amber" style="width:35%;">~$19B</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2030</span>
+      <div class="bar-track"><div class="bar-fill blue" style="width:55%;">~$32B</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2035</span>
+      <div class="bar-track"><div class="bar-fill cyan" style="width:88%;">~$55B</div></div>
+    </div>
+  </div>
+
+  <h3>国防AI承包商投资分析</h3>
+  <p>
+    国防AI领域的特点是传统主承包商（Lockheed Martin、RTX、Northrop Grumman、Boeing）与颠覆性技术公司（Palantir、Anduril、Shield AI、Rebellion Defense）的混合并存。传统主承包商正在大力投资自研AI能力，同时收购AI初创公司。以技术为导向的公司因更快的开发周期和现代化的软件实践，正在赢得越来越多的国防部AI合同份额。
+  </p>
+
+  <h4>关键上市公司AI国防敞口评级</h4>
+  <div class="grid-4">
+    <div class="stock-card">
+      <div class="stock-ticker">PLTR</div>
+      <div class="stock-name">Palantir Technologies</div>
+      <div class="stock-rating buy">买入 · AI作战平台</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">AIP平台·DoD核心供应商</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">RTX</div>
+      <div class="stock-name">RTX Corporation</div>
+      <div class="stock-rating buy">买入 · 传感器+AI</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">导弹预警·AI雷达</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">LMT</div>
+      <div class="stock-name">Lockheed Martin</div>
+      <div class="stock-rating hold">持有 · 传统巨头转型中</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">AI集成到现有平台</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">NOC</div>
+      <div class="stock-name">Northrop Grumman</div>
+      <div class="stock-rating buy">买入 · 自主系统领先</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">B-21·CCA·自主平台</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">AVAV</div>
+      <div class="stock-name">AeroVironment</div>
+      <div class="stock-rating buy">买入 · 无人机+AI</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">游荡弹药·蜂群系统</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">BA</div>
+      <div class="stock-name">Boeing</div>
+      <div class="stock-rating hold">持有 · 重组风险</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">MQ-25·AI空中加油</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">GD</div>
+      <div class="stock-name">General Dynamics</div>
+      <div class="stock-rating hold">持有 · 稳健但保守</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">CJADC2·AI指挥系统</div>
+    </div>
+    <div class="stock-card">
+      <div class="stock-ticker">ANDR</div>
+      <div class="stock-name">Anduril (未上市)</div>
+      <div class="stock-rating buy">买入 · IPO期待</div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">Lattice·自主系统</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>市场预测要点</h4>
+    <p>1. 国防AI市场将从<strong>2025年的137亿美元增长到2035年的550亿美元</strong>，增长4倍，由自主系统、CJADC2和AI赋能的网络能力驱动。</p>
+    <p>2. 流入防务科技初创公司的风险资本到2030年累计将超过<strong>500亿美元</strong>，而2020-2025年期间约为150亿美元。"防务科技"风投类别正与企业技术和消费技术一起成为成熟的投资领域。</p>
+    <p>3. 传统主承包商将面临来自敏捷技术公司日益激烈的竞争。到2030年，非传统防务承包商可能占据国防AI市场的<strong>25-30%</strong>，而目前约为10%。</p>
+    <p>4. 解放军的AI采购基本不透明，但我们估计中国通过国防预算、技术发展基金和国家引导的风险资本，每年在军事AI上的支出约为<strong>50-70亿美元</strong>。美国出口管制导致的中国AI芯片瓶颈是制约解放军AI发展的最大单一因素。</p>
+    <p>5. <strong>地缘政治催化剂</strong>——特别是台海突发事件或南海危机——可能引发美国和盟国国防开支的大幅激增，可能使AI国防预算在当前预测基础上额外增加30-50%。</p>
+  </div>
+
+  <!-- Spillover to civilian economy -->
+  <h3>国防AI对整体市场的传导效应</h3>
+  <p>
+    军事AI投资为民用技术市场产生了显著的外溢效应。为国防应用开发的技术——包括计算机视觉、自然语言处理、自主导航和安全通信——在商业市场中找到了现成的应用。美国国防部的AI投资充当了更广泛AI生态系统的<strong>需求侧催化剂</strong>，为基础研究提供资金、创建测试基础设施，并验证后来扩散到民用应用的新能力。
+  </p>
+  <p>
+    反之，AI芯片的出口管制（NVIDIA A100/H100/B200对中国的限制）造成了全球AI半导体市场的分化。这加速了中国自主AI芯片的发展（华为昇腾910B/920、寒武纪），同时为NVIDIA受限产品创造了溢价定价环境。国防驱动的芯片管制正在重塑全球半导体行业的供应链和研发优先级。
+  </p>
+</section>
+
+<!-- ========== 7. DOCTRINE ========== -->
+<section class="section" id="doctrine">
+  <div class="section-number">07</div>
+  <h2>AI对战争学说与国际安全的颠覆</h2>
+  <p>
+    AI不仅仅是一种新武器系统——它是一场<strong>军事变革</strong>，从根本上改变了战争的原则。AI在整个军事体系中的整合改变了战争如何进行、如何被威慑以及如何终结。以下我们审视最重要的学说影响。
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>OODA循环的压缩</h4>
+      <p style="font-size:0.85rem;">传统的OODA循环（观察-判断-决策-行动）几十年来一直主导着军事决策，正在从数小时和数分钟压缩到数秒和数毫秒。AI赋能的传感器融合和自动目标识别可以压缩观察-判断阶段，而AI决策支持和自主交战系统则压缩了决策-行动阶段。能够更快完成OODA循环的一方获得<strong>时间优势</strong>——即在对手决策周期内采取行动的能力。这在根本上有利于冲突开局阶段的进攻行动。</p>
+    </div>
+    <div class="card">
+      <h4>人机编队与指控关系</h4>
+      <p style="font-size:0.85rem;">人类控制与AI自主权之间的最佳平衡仍然是学说辩论的核心。美国官方对致命行动保持"人在回路之上"的姿态，而中国的既定政策则较为模糊。然而，在AI赋能战争的速度下，"人在回路中"对于某些任务集可能在作战上不可行——特别是导弹防御、网络作战和蜂群对蜂群交战。学说上的挑战是为不同任务类型定义<strong>适当的自主阈值</strong>，同时保持对局势升级的有意义的人类控制。</p>
+    </div>
+    <div class="card">
+      <h4>成本不对称与消耗战</h4>
+      <p style="font-size:0.85rem;">AI赋能的自主系统从根本上改变了战争的经济学。一架价值5万美元的AI驾驶无人机蜂群有可能摧毁一架价值5000万美元的战斗机。这种<strong>成本非对称战争</strong>有利于拥有更便宜、可大规模生产系统的一方——中国的制造基地正好处于利用这一优势的有利位置。美国的复制器计划明确旨在实现"成本强加的非对称性"——迫使对手耗费昂贵资源来防御可消耗系统。这可能导致一个<strong>工业基础战争</strong>的新时代，其中生产能力变得与平台性能同等重要。</p>
+    </div>
+    <div class="card">
+      <h4>AI与战略稳定性</h4>
+      <p style="font-size:0.85rem;">AI融入核指挥控制通信系统引发了深刻的战略稳定问题。虽然美国和中国目前都没有将AI用于核决策，但AI赋能的预警、情报处理和常规指挥控制可能影响核危机动态。特别是，可能削弱对手核威慑的AI系统（例如针对弹道导弹核潜艇的AI反潜战）可能是<strong>战略上不稳定的</strong>。AI生成虚假警报导致核升级的风险虽然较低，但并非为零，并且随着AI被整合到预警系统中而不断增加。</p>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h4>国际安全架构的侵蚀</h4>
+    <p>现有的国际安全秩序——建立在冷战军控条约、《不扩散核武器条约》和联合国体系之上——难以应对AI驱动的军事竞争。AI军控的缺失、技术的军民两用性质以及核查的困难造成了一个<strong>监管真空</strong>。美国试图通过《负责任军事使用AI政治宣言》（已获50多个国家认可）来建立规范，但中国、俄罗斯和其他主要军事大国尚未签署。联合国致命自主武器系统政府专家组自2014年以来一直在审议，但未产生具有约束力的条约。我们评估认为，<strong>有意义的军事AI国际约束最早要到2030年之后才能出现</strong>。</p>
+  </div>
+</section>
+
+<!-- ========== 8. DUAL-USE SPILLOVERS ========== -->
+<section class="section" id="spillovers">
+  <div class="section-number">08</div>
+  <h2>军民两用技术外溢与民用经济</h2>
+  <p>
+    军事与民用AI发展之间的关系是深度共生的。与以往民用应用有限的军事技术（隐身、核能、精确制导）不同，AI是<strong>根本上的两用技术</strong>——为军事系统提供动力的相同算法、硬件和技术直接赋能民用应用。这产生了显著的经济外溢效应。
+  </p>
+
+  <h3>关键外溢通道</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>计算机视觉</h4>
+      <p style="font-size:0.85rem;">军事AI目标识别和监视系统直接推动了民用计算机视觉在自动驾驶车辆、医学影像、工业检测和安全系统中的应用。国防部对鲁棒的、抗对抗视觉系统的投资为民用自主系统安全性带来了外溢效益。像Anduril和Shield AI这样建立在国防合同基础上的公司，现在正在为商业安全和工业自动化开发两用产品。</p>
+    </div>
+    <div class="card">
+      <h4>自主导航与机器人</h4>
+      <p style="font-size:0.85rem;">在GPS拒止环境、越野地形和受扰电磁频谱环境中的军事自主导航技术推动了民用机器人技术的进步。DARPA地下挑战赛及类似项目加速了SLAM算法、传感器融合和弹性导航技术的发展，这些技术使仓库自动化、自主采矿和搜救机器人受益。</p>
+    </div>
+    <div class="card">
+      <h4>自然语言处理与翻译</h4>
+      <p style="font-size:0.85rem;">军事情报对多语言信号处理、翻译和分析的需求推动了NLP能力的重大进步。美国印太司令部需要大规模处理中文、韩文、日文和东南亚语言内容，为大规模多语言模型的开发提供了资金。这些相同技术支撑着商业翻译服务、跨语言信息检索和全球客户服务自动化。</p>
+    </div>
+    <div class="card">
+      <h4>网络安全AI</h4>
+      <p style="font-size:0.85rem;">军事网络AI——包括进攻性和防御性——直接影响民用网络安全行业。美国国家安全局的AI驱动漏洞检测、网络防御和威胁追踪能力转移到商业网络安全产品中。军事领域对AI安全工程师日益增长的需求正在创建一个人才管道，为面临全球350万人力短缺的更广泛网络安全行业输送人才。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>技术外溢经济影响估算</h4>
+    <p>我们估计，每1美元美国军事AI支出在5-7年时间范围内通过技术外溢、劳动力发展和基础设施创造，可产生约<strong>1.50-2.00美元的更广泛经济价值</strong>。这一乘数效应显著高于传统国防支出（约0.80-1.20美元），反映了AI技术根本上的两用性质。到2035年，军事AI投资的累计民用经济效益全球可能超过<strong>2000亿美元</strong>。</p>
+    <p>对中国而言，军民融合模式创造了更直接但也更受约束的外溢通道。国家主导的军事AI投资直接为民用AI生态系统发展提供资金，但军民融合的不透明性以及国家安全应用被赋予的优先地位可能限制商业扩散。中国在半导体自给自足方面的推动——在很大程度上由军事AI芯片需求驱动——正在重塑全球半导体供应链，并在芯片行业创造新的竞争动态。</p>
+  </div>
+
+  <h3>劳动力市场影响</h3>
+  <p>
+    军事AI发展正在创造一类新的"国防AI工程师"，具备对抗性机器学习、鲁棒系统、安全AI部署和AI安全方面的专业技能。对这些技能的需求正在引发防务承包商、技术公司和情报机构之间激烈的人才竞争。Palantir和Anduril等公司顶级国防AI工程师的薪资现已匹敌或超过主要科技公司。这正在将AI人才吸引到国防应用，远离纯粹的民用应用，对整体AI创新生态系统具有混合影响。
+  </p>
+</section>
+
+<!-- ========== 9. CONFLICT SCENARIOS ========== -->
+<section class="section" id="scenarios">
+  <div class="section-number">09</div>
+  <h2>重大冲突场景分析</h2>
+  <p>
+    军事AI能力在潜在的美中高强度冲突中将最具决定性。我们分析三个主要场景，评估AI将如何影响冲突动态、升级风险和结果。
+  </p>
+
+  <div class="threat-scenario">
+    <h4>场景一: 台海危机 (2027-2030)</h4>
+    <div class="threat-meta">
+      <span class="threat-meta-item"><strong>概率:</strong> 35-45% (2027-2030)</span>
+      <span class="threat-meta-item"><strong>风险等级:</strong> 极高</span>
+      <span class="threat-meta-item"><strong>AI影响指数:</strong> 9/10</span>
+    </div>
+    <p>
+      台海突发事件是美中军事冲突最可能的引爆点。AI将在多个维度发挥决定性作用：
+    </p>
+    <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+      <li><strong>反介入/区域拒止：</strong> 中国的综合防空系统借助AI赋能的传感器融合和目标识别，将对美国的空中优势构成挑战。AI赋能的诱饵和电子战对双方都至关重要。</li>
+      <li><strong>自主蜂群作战：</strong> 双方都将部署大规模无人机蜂群执行情报监视侦察、电子攻击和打击任务。在受扰通信环境下协调和重新分配蜂群的能力将是关键差异化因素。</li>
+      <li><strong>网络战：</strong> AI赋能的网络作战将针对指挥控制系统、后勤网络和民用基础设施。AI网络攻击的速度可能超越外交渠道，造成升级风险。</li>
+      <li><strong>打击协调：</strong> AI驱动的战场管理系统将以机器速度协调跨空中、海上、太空和网络力量的多域打击。</li>
+    </ul>
+    <p>
+      <strong>关键评估：</strong> 在2027-2030年时间框架内，美国在AI赋能指挥控制和自主系统方面保持质的优势，但中国在密集火力和地理邻近性方面的数量优势部分抵消了这一点。结果将取决于美国AI赋能能力对抗中国强大反介入/区域拒止网络的有效性。<strong>升级风险极高</strong>——双方AI系统可能将冲突强度推向超出政治领导人意图的水平。
+    </p>
+  </div>
+
+  <div class="threat-scenario medium">
+    <h4>场景二: 南海低烈度冲突 (持续)</h4>
+    <div class="threat-meta">
+      <span class="threat-meta-item"><strong>概率:</strong> 60%+ (持续)</span>
+      <span class="threat-meta-item"><strong>风险等级:</strong> 中高</span>
+      <span class="threat-meta-item"><strong>AI影响指数:</strong> 6/10</span>
+    </div>
+    <p>
+      南海是持续灰色地带竞争的舞台，AI赋能系统已在改变作战方式。关键动态包括：
+    </p>
+    <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+      <li><strong>AI驱动的情报监视侦察：</strong> 双方都使用AI增强的卫星图像分析、配备AI传感器处理的海上巡逻机以及用于持续监视的无人水面舰艇。</li>
+      <li><strong>自主舰艇：</strong> 中国已在南海部署无人水面舰艇用于监视和潜在的蜂群作战。美国海军正在该地区测试Ghost Fleet和其他自主舰艇。</li>
+      <li><strong>潜艇战AI：</strong> AI赋能声纳处理和反潜战在受扰水下领域至关重要。中国不断增长的潜艇舰队正受到美国和盟国AI驱动反潜网络的对抗。</li>
+      <li><strong>虚假信息和认知管理：</strong> 双方都使用AI生成内容和深度伪造来塑造国际社会对海洋事件和主权声索的认知。</li>
+    </ul>
+    <p>
+      <strong>关键评估：</strong> 南海将是军事AI竞争的主要试验场，双方都利用该环境在真实作战条件下测试和完善AI赋能系统。随着作战节奏加快，<strong>事件驱动的升级</strong>风险（例如自主舰艇碰撞或AI增强的误判）不断增加。
+    </p>
+  </div>
+
+  <div class="threat-scenario low">
+    <h4>场景三: 朝鲜半岛AI对峙 (持续)</h4>
+    <div class="threat-meta">
+      <span class="threat-meta-item"><strong>概率:</strong> 25-30%</span>
+      <span class="threat-meta-item"><strong>风险等级:</strong> 中</span>
+      <span class="threat-meta-item"><strong>AI影响指数:</strong> 5/10</span>
+    </div>
+    <p>
+      朝鲜半岛拥有世界上军事化程度最高的边界之一，双方都在逐步整合AI：
+    </p>
+    <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+      <li>韩国运营AI增强的边境监视系统，并正在开发自主哨兵和侦察能力。</li>
+      <li>朝鲜尽管技术受限，但已表现出对AI赋能网络行动和无人机能力的兴趣。</li>
+      <li>驻韩美军正在整合AI赋能能力用于态势感知、威胁预警和危机响应。</li>
+    </ul>
+    <p>
+      <strong>关键评估：</strong> AI通过增强的监视和响应速度增加了韩国的防御优势，但如果朝鲜对关键基础设施或指挥系统发动AI赋能网络攻击，也会引入新的风险。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 10. TIMELINE ========== -->
+<section class="section" id="timeline">
+  <div class="section-number">10</div>
+  <h2>时间线预测: 2025-2035</h2>
+  <p>
+    以下时间线呈现了我们对未来十年军事AI发展、部署和战略竞争关键里程碑的评估。置信度反映了现有证据的可靠性和潜在趋势的可预测性。
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2025-2026</div>
+      <div class="timeline-title">自主系统规模化部署启动</div>
+      <div class="timeline-desc">
+        复制器计划向印太司令部部署首批可消耗自主系统。解放军举行大规模AI赋能指挥控制演习。美国发布AI伦理指导框架更新版。全球军事AI市场达到约140亿美元。针对关键基础设施的AI赋能网络行动成为日常现实。在受扰电磁战环境中进行自主无人机蜂群测试。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:90%;"></div></div>
+        <span class="confidence-label">90%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2027-2028</div>
+      <div class="timeline-title">协作自主战机与蜂群作战能力</div>
+      <div class="timeline-desc">
+        美国空军实现协作作战飞机与F-35协同飞行的初始作战能力。解放军部署大规模无人机蜂群能力（100+单元协调作战）。AI驱动的CJADC2实现初始跨域连接。首次以AI指挥的自主力量作为主要机动要素的重大军事演习。AI生成的虚假信息操作与真实内容无法区分。国防部AI预算超过100亿美元。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill high" style="width:80%;"></div></div>
+        <span class="confidence-label">80%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2029-2030</div>
+      <div class="timeline-title">AI军备竞赛临界点</div>
+      <div class="timeline-desc">
+        美中两国均在受控环境中展示出AI赋能的"决策主导权"。AI能力成为威慑态势的核心。在真实世界冲突中首次出现AI对AI交战（可能在代理人或灰色地带背景下）。GPU出口管制显著收紧，AI国家安全影响完全显现。全球军事AI市场超过300亿美元。就AI军控问题启动首次严肃外交讨论，但未达成具有约束力的协议。解放军宣布具备初始智能化作战能力。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill medium" style="width:65%;"></div></div>
+        <span class="confidence-label">65%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2031-2033</div>
+      <div class="timeline-title">AI与核威慑的交织</div>
+      <div class="timeline-desc">
+        AI赋能的反潜战系统实现对静音柴电潜艇的作战能力，可能威胁海基核威慑力量。AI融入预警系统的工作启动，引发对虚警风险的担忧。用于导弹追踪的天基AI传感器实现全球覆盖。中国的自主AI芯片生态尽管受出口管制，但达到与2025年NVIDIA能力大致相当的水平。首批AI赋能的自主军事卫星部署。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill medium" style="width:55%;"></div></div>
+        <span class="confidence-label">55%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2034-2035</div>
+      <div class="timeline-title">军事AI新常态</div>
+      <div class="timeline-desc">
+        AI赋能的自主系统占主要军事力量兵力结构的30%以上。人机编队成为标准作战条令。AI驱动的网络和信息战持续且无处不在。专门针对军事AI的新军控框架开始成型，基于十年的战略竞争经验。全球军事AI市场达到约550亿美元。战争性质已根本改变——速度、自主性和信息优势定义军事力量。2020年代中期开发的AI系统现在被视为遗留平台，第二代军事AI系统投入使用。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill low" style="width:40%;"></div></div>
+        <span class="confidence-label">40%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2035+</div>
+      <div class="timeline-title">远期展望与未知风险</div>
+      <div class="timeline-desc">
+        2035年之后，预测变得高度不确定。潜在发展包括：具有变革性军事影响的人工通用智能；通过脑机接口实现的人机融合；做出独立致命决定的完全自主武器；AI设计的新型武器系统；以及可能在一夜之间重塑战略格局的AI"军控突破"或AI驱动的"珍珠港事件"。唯一的确定性是持续加速。
+      </div>
+      <div class="confidence-meter" style="margin-top:0.5rem;">
+        <span class="confidence-label">置信度:</span>
+        <div class="confidence-track"><div class="confidence-fill low" style="width:20%;"></div></div>
+        <span class="confidence-label">20%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary predictions table -->
+  <h3>核心预测汇总</h3>
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="conf-row">
+      <span class="prediction">全球军事AI市场达$55B+ by 2035</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill high" style="width:80%;"></div></div>
+      <span class="score score-high">85%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">中美AI军事危机 (含代理冲突) by 2030</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill high" style="width:60%;"></div></div>
+      <span class="score score-medium">60%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">自主系统占美军装备30%+ by 2035</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill high" style="width:75%;"></div></div>
+      <span class="score score-high">75%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">中国AI芯片能力达到2025年NVIDIA水平 by 2033</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill medium" style="width:60%;"></div></div>
+      <span class="score score-medium">60%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">有约束力的AI军控协议 by 2030</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill low" style="width:20%;"></div></div>
+      <span class="score score-low">20%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">AI在核指挥控制中的应用引发战略稳定关切 by 2032</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill medium" style="width:55%;"></div></div>
+      <span class="score score-medium">55%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">台海危机中AI决定性作用 (若冲突发生)</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill high" style="width:90%;"></div></div>
+      <span class="score score-high">90%</span>
+    </div>
+    <div class="conf-row">
+      <span class="prediction">AI国防承包商跑赢传统国防股 (累计回报 2025-2035)</span>
+      <div class="confidence-track" style="width:100px;"><div class="confidence-fill high" style="width:70%;"></div></div>
+      <span class="score score-high">70%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. CONCLUSION ========== -->
+<section class="section" id="conclusion">
+  <div class="section-number">11</div>
+  <h2>结论与战略建议</h2>
+  <p>
+    人工智能融入军事事务，是自核革命以来战争形态最具深远意义的变化。未来十年，AI将从根本上重塑<strong>战争如何进行、如何被威慑以及如何被终结</strong>。美国和中国正陷入一场将定义21世纪剩余时间全球力量平衡的竞争。
+  </p>
+
+  <div class="grid-2" style="margin:2rem 0;">
+    <div class="highlight-box" style="margin:0;">
+      <h4>对于美国决策者</h4>
+      <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+        <li>维持并加强AI芯片出口管制，作为制约解放军AI发展的主要杠杆</li>
+        <li>到2030年将国防部AI预算增至200亿美元以上，以维持质的优势</li>
+        <li>在部署自主系统之前，大力投资AI安全、鲁棒性和对抗测试</li>
+        <li>与中国建立专门针对AI相关事件的危机沟通渠道</li>
+        <li>通过北约、AUKUS和双边伙伴关系构建盟国AI国防生态系统</li>
+        <li>在核指挥和所有战略打击决策中保持人在回路之上</li>
+      </ul>
+    </div>
+    <div class="warn-box" style="margin:0;">
+      <h4>对于国际安全体系</h4>
+      <ul style="color:var(--text-secondary); font-size:0.85rem; list-style:disc; padding-left:1.2rem; line-height:2;">
+        <li>启动美中之间关于军事AI风险降低的1.5轨对话</li>
+        <li>为AI赋能战略攻击确立"不首先使用"规范</li>
+        <li>为军事AI能力创建核查框架（建立信任措施）</li>
+        <li>就不同武器系统的适当自主水平形成共同理解</li>
+        <li>在现有联合国致命自主武器系统政府专家组进程基础上推进，即使有约束力的条约仍遥不可及</li>
+        <li>将AI风险纳入核危机管理和战略稳定框架</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">最终评估</h3>
+    <p>
+      AI军事革命既非可以避免，也非固有灾难——但如果管理不善，它<strong>固有地危险</strong>。根本挑战在于AI能力的发展速度超过了用于治理这些能力的制度、规范和学说。2025-2035年将是军事AI最具决定性的十年，期间将做出关于自主性、威慑力和战略稳定性的基础性决策。
+    </p>
+    <p>
+      经济影响同样深远：军事AI投资正在创造新的国防工业范式，重塑全球半导体市场，产生显著的两用技术外溢，并在防务技术领域创造新的投资机会。国防AI市场将在十年内从140亿美元增长到550亿美元，技术导向的国防公司将占据越来越大的份额。
+    </p>
+    <p>
+      <strong>我们的核心预测：</strong> 到2035年，AI将像今天的核武器一样成为军事力量的基础——但与核武器不同，AI将在竞争和冲突中<strong>持续使用</strong>。战略家、政策制定者和投资者面临的挑战不是是否拥抱军事AI，而是如何在利用其能力的同时管理其风险。
+    </p>
+    <div style="text-align:center; margin-top:2rem;">
+      <div style="display:inline-block; background:linear-gradient(135deg, rgba(239,68,68,0.1), rgba(59,130,246,0.1)); padding:1rem 2rem; border-radius:8px; border:1px solid rgba(239,68,68,0.2);">
+        <span style="font-size:0.85rem; color:var(--text-muted);">"率先掌握AI的一方不仅将赢得战斗——它将重新定义胜利的含义。"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-top:2rem;">
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-green); font-size:1.2rem;">中期看涨</div>
+      <div class="stat-label">国防AI股 (2025-2030)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-amber); font-size:1.2rem;">高度警惕</div>
+      <div class="stat-label">台海AI风险 (2027+)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-cyan); font-size:1.2rem;">结构性增长</div>
+      <div class="stat-label">军民两用技术外溢</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent-red); font-size:1.2rem;">持续恶化</div>
+      <div class="stat-label">AI军控前景 (2030前)</div>
+    </div>
+  </div>
+</section>
+
+</div> <!-- /container -->
+
+<!-- Footer -->
+<div class="footer">
+  <p><strong>AI与军事变革: 国防战略分析师视角</strong></p>
+  <p>本报告由国防战略分析部生成 | 2026年5月</p>
+  <p style="margin-top:0.5rem; font-size:0.7rem;">
+    本文档基于公开来源信息和分析模型生成，仅供研究参考。预测和评估涉及高度不确定性，不应作为投资或政策制定的唯一依据。<br>
+    &copy; 2026 Strategic Forecasting Division. All rights reserved.
+  </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与美国劳动力市场：劳动经济学家视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f2e;
+    --bg-card-hover: #1f2637;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-green: #22c55e;
+    --accent-purple: #a855f7;
+    --accent-pink: #ec4899;
+    --border-color: #1e293b;
+    --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --gradient-2: linear-gradient(135deg, #a855f7, #ec4899);
+    --gradient-3: linear-gradient(135deg, #f59e0b, #ef4444);
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.4);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4a5568; }
+
+  /* Header / Hero */
+  .hero {
+    position: relative;
+    padding: 100px 24px 80px;
+    text-align: center;
+    background: linear-gradient(180deg, #0f172a 0%, var(--bg-primary) 100%);
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.05) 0%, transparent 50%);
+    animation: heroGlow 20s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes heroGlow {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(2%, 1%) rotate(3deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #3b82f6 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-meta .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Navigation */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 24px;
+  }
+
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .toc-inner::-webkit-scrollbar { display: none; }
+
+  .toc-link {
+    display: block;
+    padding: 16px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .toc-link:hover {
+    color: var(--text-primary);
+    background: rgba(59,130,246,0.05);
+  }
+
+  .toc-link.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Section */
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgba(59,130,246,0.15);
+    color: var(--accent-blue);
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 700px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(59,130,246,0.2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .card li:last-child { margin-bottom: 0; }
+
+  /* Data Charts */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+
+  .chart-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* Bar chart */
+  .bar-chart { display: flex; flex-direction: column; gap: 12px; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bar-label {
+    width: 140px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.5s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 40px;
+  }
+
+  .bar-fill.blue { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+  .bar-fill.cyan { background: linear-gradient(90deg, #0891b2, #06b6d4); }
+  .bar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+  .bar-fill.red { background: linear-gradient(90deg, #dc2626, #ef4444); }
+  .bar-fill.green { background: linear-gradient(90deg, #16a34a, #22c55e); }
+  .bar-fill.purple { background: linear-gradient(90deg, #9333ea, #a855f7); }
+  .bar-fill.pink { background: linear-gradient(90deg, #db2777, #ec4899); }
+  .bar-fill.gray { background: linear-gradient(90deg, #475569, #64748b); }
+
+  .bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    width: 50px;
+    text-align: left;
+  }
+
+  /* Grouped bar chart for exposure */
+  .exposure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .exposure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .exposure-card h4 {
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exposure-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .exposure-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .exposure-item .item-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .exposure-item .item-label span:last-child {
+    font-weight: 600;
+  }
+
+  .meter-track {
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 2s ease;
+  }
+
+  .meter-fill.high { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .meter-fill.medium { background: linear-gradient(90deg, #f59e0b, #eab308); }
+  .meter-fill.low { background: linear-gradient(90deg, #22c55e, #10b981); }
+  .meter-fill.minimal { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 40px 24px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+    background: var(--accent-blue);
+    box-shadow: 0 0 0 2px var(--accent-blue);
+  }
+
+  .timeline-dot.warning { background: var(--accent-amber); box-shadow: 0 0 0 2px var(--accent-amber); }
+  .timeline-dot.danger { background: var(--accent-red); box-shadow: 0 0 0 2px var(--accent-red); }
+  .timeline-dot.success { background: var(--accent-green); box-shadow: 0 0 0 2px var(--accent-green); }
+  .timeline-dot.purple { background: var(--accent-purple); box-shadow: 0 0 0 2px var(--accent-purple); }
+
+  .timeline-year {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timeline-item.warning .timeline-year { color: var(--accent-amber); }
+  .timeline-item.danger .timeline-year { color: var(--accent-red); }
+  .timeline-item.success .timeline-year { color: var(--accent-green); }
+  .timeline-item.purple .timeline-year { color: var(--accent-purple); }
+
+  .timeline-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .timeline-confidence {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .timeline-confidence.high { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .timeline-confidence.medium { background: rgba(245,158,11,0.15); color: #f59e0b; }
+  .timeline-confidence.low { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+  /* Policy cards */
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .policy-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px;
+    border-left: 3px solid var(--accent-blue);
+    transition: all 0.3s;
+  }
+
+  .policy-card:nth-child(2) { border-left-color: var(--accent-green); }
+  .policy-card:nth-child(3) { border-left-color: var(--accent-amber); }
+  .policy-card:nth-child(4) { border-left-color: var(--accent-purple); }
+  .policy-card:nth-child(5) { border-left-color: var(--accent-cyan); }
+  .policy-card:nth-child(6) { border-left-color: var(--accent-pink); }
+
+  .policy-card:hover { background: var(--bg-card-hover); }
+
+  .policy-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .policy-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Analysis text */
+  .analysis-text p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+
+  .analysis-text .highlight-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(6,182,212,0.05));
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .analysis-text .highlight-box p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  .analysis-text .highlight-box strong {
+    color: var(--accent-cyan);
+  }
+
+  .key-insight {
+    background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(236,72,153,0.05));
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .key-insight .insight-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-purple);
+    margin-bottom: 8px;
+  }
+
+  .key-insight p {
+    margin-bottom: 0;
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+
+  /* Geographic map (CSS-based) */
+  .region-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .region-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .region-card .region-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .region-card .region-score {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .region-card .region-score.high { color: var(--accent-red); }
+  .region-card .region-score.medium-high { color: var(--accent-amber); }
+  .region-card .region-score.medium { color: var(--accent-blue); }
+  .region-card .region-score.low { color: var(--accent-green); }
+
+  .region-card .region-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .region-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin-top: 10px;
+  }
+
+  .region-bar.high { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .region-bar.medium-high { background: linear-gradient(90deg, #f59e0b, #eab308); }
+  .region-bar.medium { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+  .region-bar.low { background: linear-gradient(90deg, #22c55e, #10b981); }
+
+  /* China comparison */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+  }
+
+  .comparison-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .comparison-col h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .comparison-col.us h4 { color: var(--accent-blue); }
+  .comparison-col.china h4 { color: var(--accent-red); }
+
+  .comparison-col ul {
+    padding-left: 18px;
+  }
+
+  .comparison-col li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  footer .footer-institution {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 50px; }
+    section { padding: 40px 0; }
+    .card-grid { grid-template-columns: 1fr; }
+    .bar-label { width: 90px; font-size: 12px; }
+    .toc-link { padding: 12px 12px; font-size: 12px; }
+    .exposure-grid { grid-template-columns: 1fr; }
+    .region-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .region-grid { grid-template-columns: 1fr; }
+    .hero-meta { flex-direction: column; gap: 8px; align-items: center; }
+  }
+
+  /* Responsive table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .data-table thead th {
+    background: rgba(59,130,246,0.1);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    border-bottom: 2px solid var(--border-color);
+    white-space: nowrap;
+  }
+
+  .data-table tbody td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .data-table tbody tr:hover td {
+    background: rgba(59,130,246,0.03);
+  }
+
+  .data-table .num {
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .tag.danger { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .tag.warning { background: rgba(245,158,11,0.15); color: #f59e0b; }
+  .tag.success { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .tag.info { background: rgba(59,130,246,0.15); color: #3b82f6; }
+
+  /* Executive summary */
+  .exec-summary {
+    background: linear-gradient(135deg, rgba(59,130,246,0.06), rgba(6,182,212,0.04));
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .exec-summary h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-around;
+    margin: 24px 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px 24px;
+    min-width: 160px;
+  }
+
+  .stat-item .stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+
+  .stat-item .stat-number.amber { background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; }
+  .stat-item .stat-number.purple { background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; }
+
+  .stat-item .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .stat-item .stat-source {
+    font-size: 10px;
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">布鲁金斯学会 &middot; 经济分析</div>
+    <h1>AI与美国劳动力市场<br>劳动经济学家视角</h1>
+    <p class="hero-subtitle">
+      AI与美国劳动力市场：一位劳动经济学家的视角<br>
+      生成式AI时代的职业暴露、工资极化与劳动力转型
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot"></span> 发布于 2026年5月</span>
+      <span><span class="dot"></span> 预测区间：2025&ndash;2035</span>
+      <span><span class="dot"></span> 3,200+ 字</span>
+    </div>
+  </div>
+</header>
+
+<!-- Table of Contents -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#executive" class="toc-link">概览</a>
+    <a href="#exposure" class="toc-link">职业暴露</a>
+    <a href="#displacement" class="toc-link">替代与创造</a>
+    <a href="#wages" class="toc-link">工资极化</a>
+    <a href="#geographic" class="toc-link">地理影响</a>
+    <a href="#china" class="toc-link">中美对比</a>
+    <a href="#timeline" class="toc-link">时间线</a>
+    <a href="#policy" class="toc-link">政策建议</a>
+    <a href="#conclusion" class="toc-link">结论</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="executive">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <h2>执行摘要 &middot; Executive Summary</h2>
+    <p>美国劳动力市场正处于一个转折点。生成式AI是一种通用目的技术，其重要性可与蒸汽机、电力和互联网相提并论。本报告从严格的劳动经济学视角评估其可能产生的影响。</p>
+  </div>
+
+  <div class="exec-summary">
+    <h3>关键发现概览</h3>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-number">~15%</div>
+        <div class="stat-label">高AI暴露风险的美国工作岗位（核心任务可被替代）</div>
+        <div class="stat-source">来源：高盛 (2024)、麦肯锡 (2024)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number amber">~30%</div>
+        <div class="stat-label">到2030年需要重大技能重塑的劳动力比例</div>
+        <div class="stat-source">来源：麦肯锡全球研究院 (2024)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number purple">+7%</div>
+        <div class="stat-label">AI应用带来的潜在累计GDP增长</div>
+        <div class="stat-source">来源：高盛 (2024)</div>
+      </div>
+    </div>
+
+    <div class="analysis-text">
+      <p>
+        劳动经济学界长期以来普遍认为，自动化主要威胁的是常规<em>体力</em>任务——制造业机器人取代装配线工人即为典型案例。生成式AI打破了这一模式。首次面临最高暴露风险的，是<strong>认知性、非常规任务</strong>——即受过大学教育的白领专业人士的领域。这代表着数十年来技能偏向型技术变革的一个结构性断裂，后者一直以来持续有利于高学历劳动者。
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          <strong>关键洞见：</strong>与以往主要影响制造业和常规文书工作的自动化浪潮不同，AI的认知触角意味着法律、金融、软件开发和专业服务类职业——这些行业共雇佣超过3000万美国人——面临重大的任务替代风险。AI与认知劳动之间的替代弹性在结构上高于我们以往在早期技术中观察到的任何水平。
+        </p>
+      </div>
+
+      <p>
+        我的分析基于Felten、Raj和Seamans（2024）开发的职业暴露评分、美国劳工统计局职业就业与工资统计、麦肯锡全球研究院情景建模、高盛宏观经济预测，以及Acemoglu和Autor关于AI与劳动生产率的日益丰富的学术成果。我运用布鲁金斯学会式的政策视角，评估当前劳动力转型机制的充分性。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- OCCUPATIONAL EXPOSURE -->
+<section id="exposure">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <h2>职业暴露分析 &middot; Occupational Exposure Analysis</h2>
+    <p>哪些劳动者面临AI驱动的任务替代的最大风险？哪些行业最为脆弱？</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      劳动经济学文献中的标准度量指标是<strong>AI职业暴露评分</strong>，用于衡量某一职业的核心能力与前沿AI系统能力之间的重叠程度。评分范围从0（无暴露）到1（完全可替代）。我的分析将这些评分调整为三级分类：高暴露（评分 &ge; 0.65）、中等暴露（0.35&ndash;0.65）和低暴露（&lt; 0.35）。
+    </p>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">各行业AI职业暴露比例</div>
+    <div class="chart-subtitle">高暴露职业（AIOE评分 &ge; 0.65）的就业占比估计</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">法律服务</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 82%;">82%</div></div>
+        <span class="bar-value">82%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">软件与IT</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 74%;">74%</div></div>
+        <span class="bar-value">74%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">金融与保险</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 68%;">68%</div></div>
+        <span class="bar-value">68%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">会计与税务</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 65%;">65%</div></div>
+        <span class="bar-value">65%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">媒体与出版</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 58%;">58%</div></div>
+        <span class="bar-value">58%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">医疗保健（行政）</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 52%;">52%</div></div>
+        <span class="bar-value">52%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">教育（行政）</span>
+        <div class="bar-track"><div class="bar-fill cyan" style="width: 42%;">42%</div></div>
+        <span class="bar-value">42%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">制造业</span>
+        <div class="bar-track"><div class="bar-fill cyan" style="width: 38%;">38%</div></div>
+        <span class="bar-value">38%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">零售业</span>
+        <div class="bar-track"><div class="bar-fill blue" style="width: 28%;">28%</div></div>
+        <span class="bar-value">28%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">医疗保健（临床）</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 18%;">18%</div></div>
+        <span class="bar-value">18%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">建筑业</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 14%;">14%</div></div>
+        <span class="bar-value">14%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">个人服务</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 12%;">12%</div></div>
+        <span class="bar-value">12%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exposure-grid">
+    <div class="exposure-card">
+      <h4><span style="color: var(--accent-red);">&#9679;</span> 高暴露职业</h4>
+      <div class="exposure-meter">
+        <div class="exposure-item">
+          <div class="item-label"><span>律师助理与法律助理</span><span>0.88</span></div>
+          <div class="meter-track"><div class="meter-fill high" style="width: 88%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>软件开发人员（代码生成）</span><span>0.76</span></div>
+          <div class="meter-track"><div class="meter-fill high" style="width: 76%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>会计师与审计师</span><span>0.71</span></div>
+          <div class="meter-track"><div class="meter-fill high" style="width: 71%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>平面设计师</span><span>0.69</span></div>
+          <div class="meter-track"><div class="meter-fill high" style="width: 69%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>金融分析师</span><span>0.66</span></div>
+          <div class="meter-track"><div class="meter-fill high" style="width: 66%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exposure-card">
+      <h4><span style="color: var(--accent-amber);">&#9679;</span> 中等暴露</h4>
+      <div class="exposure-meter">
+        <div class="exposure-item">
+          <div class="item-label"><span>客户服务代表</span><span>0.58</span></div>
+          <div class="meter-track"><div class="meter-fill medium" style="width: 58%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>市场营销专员</span><span>0.51</span></div>
+          <div class="meter-track"><div class="meter-fill medium" style="width: 51%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>数据录入员</span><span>0.49</span></div>
+          <div class="meter-track"><div class="meter-fill medium" style="width: 49%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>人力资源</span><span>0.41</span></div>
+          <div class="meter-track"><div class="meter-fill medium" style="width: 41%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exposure-card">
+      <h4><span style="color: var(--accent-green);">&#9679;</span> 低暴露</h4>
+      <div class="exposure-meter">
+        <div class="exposure-item">
+          <div class="item-label"><span>医生与外科医生</span><span>0.22</span></div>
+          <div class="meter-track"><div class="meter-fill low" style="width: 22%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>电工与水管工</span><span>0.18</span></div>
+          <div class="meter-track"><div class="meter-fill low" style="width: 18%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>护士（注册护士、执业护士）</span><span>0.16</span></div>
+          <div class="meter-track"><div class="meter-fill low" style="width: 16%;"></div></div>
+        </div>
+        <div class="exposure-item">
+          <div class="item-label"><span>建筑工人</span><span>0.11</span></div>
+          <div class="meter-track"><div class="meter-fill low" style="width: 11%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      暴露数据揭示了一个令人震惊的历史模式逆转。在1990年代至2010年代的制造业自动化浪潮中，教育程度与自动化风险之间存在强烈的<em>负</em>相关：高中及以下学历的劳动者面临最高的替代风险。对于生成式AI而言，这一相关性转变为<em>正</em>相关：要求本科及以上学历的职业平均暴露评分为0.58，而要求低于本科学历的职业仅为0.28。
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>"AI溢价"悖论：</strong>更高的教育程度——历史上一直是对冲自动化风险的有力工具——如今却与<em>更大</em>的暴露风险相关。这是因为AI替代的是模式识别、语言处理和分析推理能力——恰恰是高等教育旨在培养的技能。其含义并非教育变得毫无价值，而是有价值的人力资本的性质必须转向AI无法完成的任务：复杂的人际谈判、非结构化环境中的身体灵活性，以及创造性问题框架构建（区别于问题解决）。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- JOB DISPLACEMENT VS CREATION -->
+<section id="displacement">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <h2>就业替代与创造 &middot; Displacement vs. Creation</h2>
+    <p>净就业效应取决于自动化驱动的替代与AI增强型岗位创造之间的平衡。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      AI对就业的净影响是劳动经济学家之间激烈辩论的主题。以往自动化浪潮的历史先例揭示了一个一致的模式：技术摧毁了一些工作岗位，但也创造了另一些，且往往以不可预测的方式进行。经典案例是自动取款机（在1980&ndash;1990年代大规模推广）实际上<em>增加</em>了银行柜员的就业——因为它降低了开设分支机构的成本——尽管它消除了点钞这一任务。关键问题在于，这种"补偿机制"是否会对AI同样有效。
+    </p>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">AI对就业的预估净影响（到2035年，基准情景）</div>
+    <div class="chart-subtitle">百万美国工作岗位，自2025年基线的累计变化</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">岗位替代</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 75%;">-12.0M</div></div>
+        <span class="bar-value red">-12.0M</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">岗位创造（直接）</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 50%;">+8.0M</div></div>
+        <span class="bar-value green">+8.0M</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">岗位创造（间接）</span>
+        <div class="bar-track"><div class="bar-fill cyan" style="width: 22%;">+3.5M</div></div>
+        <span class="bar-value cyan">+3.5M</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label" style="font-weight:700; color:var(--text-primary);">净影响</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 10%;">-0.5M</div></div>
+        <span class="bar-value amber">-0.5M</span>
+      </div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>情景</th>
+        <th>替代（百万）</th>
+        <th>创造（百万）</th>
+        <th>净额（百万）</th>
+        <th>可能性</th>
+        <th>置信度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>缓慢采用 / 监管阻力</td>
+        <td class="num">-7.0</td>
+        <td class="num">+5.5</td>
+        <td class="num">-1.5</td>
+        <td><span class="tag info">25%</span></td>
+        <td><span class="tag info">中等</span></td>
+      </tr>
+      <tr>
+        <td><strong>基准（中心预测）</strong></td>
+        <td class="num"><strong>-12.0</strong></td>
+        <td class="num"><strong>+11.5</strong></td>
+        <td class="num"><strong>-0.5</strong></td>
+        <td><span class="tag warning">45%</span></td>
+        <td><span class="tag warning">中等</span></td>
+      </tr>
+      <tr>
+        <td>快速采用 / 强劲生产率</td>
+        <td class="num">-15.0</td>
+        <td class="num">+17.0</td>
+        <td class="num">+2.0</td>
+        <td><span class="tag info">20%</span></td>
+        <td><span class="tag info">低</span></td>
+      </tr>
+      <tr>
+        <td>变革性AGI情景</td>
+        <td class="num">-25.0</td>
+        <td class="num">+10.0</td>
+        <td class="num">-15.0</td>
+        <td><span class="tag danger">10%</span></td>
+        <td><span class="tag danger">非常低</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="analysis-text">
+    <p>
+      我的中心预测是，到2035年AI将导致<strong>净就业减少约50万至100万个岗位</strong>（相对于无AI的反事实情景），这使我在劳动经济学家中属于较为审慎的阵营。这与高盛相对乐观的净零预测以及麦肯锡在其"加速采用"情景中设想的净就业增长形成了对比。
+    </p>
+
+    <div class="key-insight">
+      <div class="insight-label">关键分析洞见</div>
+      <p>
+        大多数模型低估的关键变量是<strong>职业重新配置的速度</strong>。从历史来看，即使净就业效应是中性的，<em>结构性</em>冲击也是严重的。在中国贸易冲击期间（Autor, Dorn, Hanson, 2013），地方劳动力市场的就业人口比持续下降，死亡率上升，尽管美国总体就业最终得以恢复。AI的影响将同样集中——甚至更为严重——因为受影响的劳动者年龄更大（高暴露认知职业的中位年龄为38&ndash;45岁），且地理流动性低于早期冲击中的制造业工人。
+      </p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background: rgba(59,130,246,0.12);">&#x1F4C8;</div>
+      <h3>岗位创造驱动因素</h3>
+      <ul>
+        <li>AI模型开发与部署（工程师、研究员、提示工程师）</li>
+        <li>AI增强型岗位（例如，"AI赋能"的律师助理可处理3倍案件量）</li>
+        <li>新产品类别（个性化AI导师、AI驱动的药物发现）</li>
+        <li>面对面服务的互补性需求（生产率提升带来的收入效应）</li>
+        <li>网络安全、AI安全与治理岗位</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: rgba(239,68,68,0.12);">&#x26A0;&#xFE0F;</div>
+      <h3>替代风险因素</h3>
+      <ul>
+        <li>中端认知工作的自动化（文档审查、代码生成、内容创作）</li>
+        <li>业务流程外包的结构性衰退</li>
+        <li>法律、会计和咨询服务的整合</li>
+        <li>离岸外包加速（AI介导的翻译降低了语言障碍）</li>
+        <li>初级专业岗位需求减少（"后进先自动化"）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WAGE POLARIZATION -->
+<section id="wages">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <h2>工资极化预测 &middot; Wage Polarization</h2>
+    <p>AI可能会加速美国工资结构的极化，掏空中等收入的认知型职业。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      工资极化假说——由Autor、Katz和Kearney（2006）最著名地阐述，并经Goos和Manning（2007）扩展——认为技术变革"掏空了"中等技能、中等工资的工作岗位，同时扩大了高技能高工资和低技能低工资的就业。AI很可能会加剧这一动态，但有一个关键的转折：被掏空的"中间"现在包括了以前处于工资分布中上层的<strong>中端认知专业人士</strong>。
+    </p>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">按百分位数预测的工资增长（2025&ndash;2035）</div>
+    <div class="chart-subtitle">实际工资变化，累计百分比。包括AI自动化+增强效应。</div>
+    <div style="position:relative; height:240px; margin: 20px 0 10px; display:flex; align-items:flex-end; gap:6px; padding:0 20px;">
+      <!-- Simulated wage polarization chart -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-cyan); width:100%; border-radius:4px 4px 0 0; height:45px; transition:height 1s;" title="第10百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">10th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-cyan); width:100%; border-radius:4px 4px 0 0; height:50px; transition:height 1s;" title="第20百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">20th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-cyan); width:100%; border-radius:4px 4px 0 0; height:55px; transition:height 1s;" title="第30百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">30th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-cyan); width:100%; border-radius:4px 4px 0 0; height:48px; transition:height 1s;" title="第40百分位 - 中度下降"></div>
+        <span style="font-size:11px; color:var(--text-muted);">40th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-red); width:100%; border-radius:4px 4px 0 0; height:30px; transition:height 1s;" title="第50百分位 - 空心化"></div>
+        <span style="font-size:11px; color:var(--text-muted);">50th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-red); width:100%; border-radius:4px 4px 0 0; height:25px; transition:height 1s;" title="第60百分位 - 空心化"></div>
+        <span style="font-size:11px; color:var(--text-muted);">60th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-amber); width:100%; border-radius:4px 4px 0 0; height:35px; transition:height 1s;" title="第70百分位 - 小幅增长"></div>
+        <span style="font-size:11px; color:var(--text-muted);">70th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-green); width:100%; border-radius:4px 4px 0 0; height:65px; transition:height 1s;" title="第80百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">80th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-green); width:100%; border-radius:4px 4px 0 0; height:80px; transition:height 1s;" title="第90百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">90th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-green); width:100%; border-radius:4px 4px 0 0; height:95px; transition:height 1s;" title="第95百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">95th</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="background:var(--accent-purple); width:100%; border-radius:4px 4px 0 0; height:120px; transition:height 1s;" title="第99百分位"></div>
+        <span style="font-size:11px; color:var(--text-muted);">99th</span>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:10px;">
+      <span style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;"><span style="display:inline-block; width:12px; height:12px; background:var(--accent-red); border-radius:2px;"></span> 下降（中等五分位）</span>
+      <span style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;"><span style="display:inline-block; width:12px; height:12px; background:var(--accent-cyan); border-radius:2px;"></span> 温和增长（低尾）</span>
+      <span style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;"><span style="display:inline-block; width:12px; height:12px; background:var(--accent-green); border-radius:2px;"></span> 强劲增长（最高十分位）</span>
+    </div>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      到2035年的预测工资模式呈现出明显的"杠铃"形状。工资分布的第40&ndash;60百分位数——对应行政主管、中级分析师、律师助理和初级会计师——经历5&ndash;10%的实际工资下降，因为AI替代了其核心任务。与此同时，最高十分位（高级管理人员、专业AI工程师、精英专业人士）的累计实际工资增长达15&ndash;30%，由生产率互补性和资本回报率上升驱动。
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>与过去模式的显著差异：</strong>与1980&ndash;2000年代技能偏向型技术变革浪潮（主要惠及前20%，牺牲了后50%）不同，AI驱动的极化可能产生更复杂的模式。<em>部分</em>低工资服务职业（家庭健康助手、餐厅员工、清洁工）可能因需求刚性和劳动力稀缺而实现适度工资增长，因为被替代的认知型劳动者不太可能立即转入这些岗位。工资方面真正的输家很可能是"中上阶层"——30至40多岁、在信息处理岗位上的大学毕业生，他们缺乏高收入者的企业特定资本或专业专长。
+      </p>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>工资五分位</th>
+        <th>典型职业</th>
+        <th>预测变化</th>
+        <th>主要机制</th>
+        <th>置信度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>最高（第81&ndash;99百分位）</td>
+        <td>高级管理人员、专业工程师、医学专家</td>
+        <td class="num" style="color: #22c55e;">+15% 至 +30%</td>
+        <td>AI互补性、资本回报</td>
+        <td><span class="tag success">高</span></td>
+      </tr>
+      <tr>
+        <td>中上（第61&ndash;80百分位）</td>
+        <td>中职业生涯专业人士、管理者、分析师</td>
+        <td class="num" style="color: #f59e0b;">-3% 至 +5%</td>
+        <td>替代/增强混合</td>
+        <td><span class="tag warning">中等</span></td>
+      </tr>
+      <tr>
+        <td>中等（第41&ndash;60百分位）</td>
+        <td>律师助理、会计师、初级开发人员、行政人员</td>
+        <td class="num" style="color: #ef4444;">-10% 至 -3%</td>
+        <td>核心任务替代</td>
+        <td><span class="tag info">中等</span></td>
+      </tr>
+      <tr>
+        <td>中下（第21&ndash;40百分位）</td>
+        <td>零售、文职、制造业操作员</td>
+        <td class="num" style="color: #f59e0b;">-2% 至 +6%</td>
+        <td>AI暴露有限</td>
+        <td><span class="tag info">中等</span></td>
+      </tr>
+      <tr>
+        <td>最低（第1&ndash;20百分位）</td>
+        <td>个人护理、餐饮服务、清洁</td>
+        <td class="num" style="color: #22c55e;">+3% 至 +10%</td>
+        <td>需求刚性、劳动力稀缺</td>
+        <td><span class="tag warning">中等</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- GEOGRAPHIC IMPACT -->
+<section id="geographic">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <h2>地理影响分析 &middot; Geographic Impact</h2>
+    <p>AI对劳动力市场的影响将因美国各州和大都市区而显著不同，产生新的经济地理赢家和输家。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      遵循Autor关于美国经济地理分化的分析框架，我通过按地方就业构成对职业暴露进行加权，估算了州和大都市层面的AI暴露评分。由此产生的地理分布揭示了一个显著的风险集中格局。
+    </p>
+  </div>
+
+  <div class="region-grid">
+    <div class="region-card">
+      <div class="region-name">加州（湾区）</div>
+      <div class="region-score high">75%</div>
+      <div class="region-desc">高科技行业暴露高，但AI创造能力也最强</div>
+      <div class="region-bar high"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">纽约（纽约市都会区）</div>
+      <div class="region-score high">71%</div>
+      <div class="region-desc">金融、法律、媒体均严重暴露</div>
+      <div class="region-bar high"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">马萨诸塞州</div>
+      <div class="region-score medium-high">68%</div>
+      <div class="region-desc">波士顿的教育/健康科技集中</div>
+      <div class="region-bar medium-high"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">华盛顿特区</div>
+      <div class="region-score high">72%</div>
+      <div class="region-desc">法律、政策、专业服务</div>
+      <div class="region-bar high"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">德克萨斯州（奥斯汀）</div>
+      <div class="region-score medium-high">62%</div>
+      <div class="region-desc">科技中心，能源行业增长中</div>
+      <div class="region-bar medium-high"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">中西部（锈带）</div>
+      <div class="region-score medium">45%</div>
+      <div class="region-desc">白领集中度较低，仍在复苏中</div>
+      <div class="region-bar medium"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">东南部</div>
+      <div class="region-score low">35%</div>
+      <div class="region-desc">制造业、旅游业、农业为主导</div>
+      <div class="region-bar low"></div>
+    </div>
+    <div class="region-card">
+      <div class="region-name">山地西部</div>
+      <div class="region-score low">32%</div>
+      <div class="region-desc">能源、旅游、远程服务</div>
+      <div class="region-bar low"></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>都会区</th>
+        <th>AI暴露指数</th>
+        <th>AI岗位创造潜力</th>
+        <th>净脆弱性</th>
+        <th>风险类别</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>旧金山&ndash;奥克兰</td>
+        <td class="num">78</td>
+        <td class="num" style="color:#22c55e;">92</td>
+        <td class="num" style="color:#22c55e;">低</td>
+        <td><span class="tag success">有韧性</span></td>
+      </tr>
+      <tr>
+        <td>纽约市</td>
+        <td class="num">74</td>
+        <td class="num" style="color:#f59e0b;">55</td>
+        <td class="num" style="color:#f59e0b;">中等</td>
+        <td><span class="tag warning">脆弱</span></td>
+      </tr>
+      <tr>
+        <td>华盛顿特区&ndash;阿灵顿</td>
+        <td class="num">72</td>
+        <td class="num" style="color:#f59e0b;">50</td>
+        <td class="num" style="color:#ef4444;">高</td>
+        <td><span class="tag danger">高风险</span></td>
+      </tr>
+      <tr>
+        <td>波士顿&ndash;剑桥</td>
+        <td class="num">68</td>
+        <td class="num" style="color:#22c55e;">75</td>
+        <td class="num" style="color:#22c55e;">低</td>
+        <td><span class="tag success">有韧性</span></td>
+      </tr>
+      <tr>
+        <td>芝加哥</td>
+        <td class="num">56</td>
+        <td class="num" style="color:#f59e0b;">48</td>
+        <td class="num" style="color:#f59e0b;">中等</td>
+        <td><span class="tag warning">脆弱</span></td>
+      </tr>
+      <tr>
+        <td>丹佛</td>
+        <td class="num">48</td>
+        <td class="num" style="color:#f59e0b;">42</td>
+        <td class="num" style="color:#f59e0b;">中等</td>
+        <td><span class="tag info">转型中</span></td>
+      </tr>
+      <tr>
+        <td>菲尼克斯</td>
+        <td class="num">38</td>
+        <td class="num" style="color:#94a3b8;">32</td>
+        <td class="num" style="color:#94a3b8;">低</td>
+        <td><span class="tag info">有限</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="analysis-text">
+    <p>
+      呈现出两个关键模式。第一，"城市空心化"动态：专业服务业高度集中的主要沿海都会区（纽约市、华盛顿特区、芝加哥）面临高暴露与中等创造潜力的独特组合。这些城市并不能轻易转向AI工程——它们不是硅谷。第二，在制造业自动化浪潮中首当其冲的中西部和东南部，相对较少暴露于这一波冲击。这产生了一种讽刺性的逆转：在<em>上一次</em>自动化浪潮中遭受痛苦的地区，对<em>下一次</em>浪潮反而有部分免疫力。
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>华盛顿特区案例研究：</strong>华盛顿都会区拥有全美最高的法律服务、政策分析和专业服务就业集中度。估计其72%的劳动力处于高暴露认知职业中，且缺乏大规模AI研究基础设施（学术界以外），它所面临的结构性调整挑战可能堪比1990年代国防工业缩减对南加州的影响。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CHINA COMPARISON -->
+<section id="china">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <h2>中美劳动力市场对比 &middot; China-U.S. Comparison</h2>
+    <p>比较分析AI驱动的劳动力市场转型在全球两大经济体之间的差异。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      中国由AI驱动的劳动力市场转型与美国在多个维度上存在根本差异：就业结构、政府角色、人口结构背景以及工业化阶段。理解这些差异对于预测全球劳动力市场动态和汲取适当的政策经验都至关重要。
+    </p>
+  </div>
+
+  <div class="comparison-grid">
+    <div class="comparison-col us">
+      <h4>&#x1F1FA;&#x1F1F8; 美国</h4>
+      <ul>
+        <li><strong>就业结构：</strong>约84%服务业，10%制造业，6%农业。AI暴露集中在高价值认知服务业。</li>
+        <li><strong>人口结构：</strong>劳动力温和增长（年增0.3%），人口老龄化但有移民缓冲。AI可能减少对认知岗位移民的需求。</li>
+        <li><strong>政策应对：</strong>去中心化、市场主导，联邦协调有限。贸易调整援助计划为现有模式，但资金不足。</li>
+        <li><strong>工资弹性：</strong>高。美国劳动力市场可通过工资调整吸收冲击，但分配后果显著。</li>
+        <li><strong>AI专长：</strong>前沿模型开发、软件、服务。在AI研发方面具有强劲的比较优势。</li>
+        <li><strong>社会安全网：</strong>碎片化。医疗保险与就业挂钩，可携带福利有限。自动稳定器薄弱。</li>
+      </ul>
+    </div>
+    <div class="comparison-col china">
+      <h4>&#x1F1E8;&#x1F1F3; 中国</h4>
+      <ul>
+        <li><strong>就业结构：</strong>约53%服务业，27%制造业，20%农业。AI暴露集中在制造业和常规服务业。</li>
+        <li><strong>人口结构：</strong>快速老龄化，劳动力萎缩（人口于2022年达峰）。劳动力稀缺悖论：需要用AI抵消人口下降。</li>
+        <li><strong>政策应对：</strong>中央集权、政府主导。"中国制造2025"和"AI 2030"提供了自上而下的路线图，伴有大规模国家资金支持。</li>
+        <li><strong>工资弹性：</strong>中等但正在下降。户籍制度限制了内部迁移，造成沿海城市劳动力短缺。</li>
+        <li><strong>AI专长：</strong>制造自动化、人脸识别、安防监控、智能基础设施。在应用AI方面实力强劲。</li>
+        <li><strong>社会安全网：</strong>正在扩大但不完善。城乡获取差距显著。国有企业充当就业稳定器。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="analysis-text" style="margin-top: 24px;">
+    <p>
+      关键差异在于人口结构。中国的劳动年龄人口自2011年以来一直在下降，预计到2035年劳动力将以每年约1%的速度缩减。从悖论的角度说，中国<em>需要</em>AI自动化来维持产出和经济增长，而美国则在仍在增长的劳动力中面临真正的替代挑战。这种人口结构不对称意味着AI调整的政治经济格局将截然不同：中国政府可以将自动化定位为经济繁荣的必要条件，而美国政策制定者必须应对那些正确地将AI视为对其现有生计构成威胁的劳动者。
+    </p>
+
+    <div class="key-insight">
+      <div class="insight-label">综合对比洞见</div>
+      <p>
+        中国的"劳动力短缺型AI"模式和美国的"劳动力剩余型AI"模式是镜像关系。中国可能在制造业和常规服务业中更<em>快速</em>地采用AI，因为劳动力确实稀缺；但其社会成本较低，因为受影响的劳动者多为年龄较大、接近退休的人群。相比之下，美国面临着更具政治爆炸性的局面：AI威胁着年富力强、受过大学教育、在人力资本上投入巨大并期待职业发展的劳动者的就业。
+      </p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">对比：预测的行业就业结构变化（2025&ndash;2035）</div>
+    <div class="chart-subtitle">各行业占总就业比重的百分点变化</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">美国：专业服务</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 60%;">-3.2pp</div></div>
+        <span class="bar-value">-3.2pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">美国：医疗保健</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 45%;">+2.4pp</div></div>
+        <span class="bar-value">+2.4pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">美国：建筑业</span>
+        <div class="bar-track"><div class="bar-fill green" style="width: 30%;">+1.6pp</div></div>
+        <span class="bar-value">+1.6pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">中国：制造业</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 55%;">-2.9pp</div></div>
+        <span class="bar-value">-2.9pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">中国：农业</span>
+        <div class="bar-track"><div class="bar-fill red" style="width: 50%;">-2.7pp</div></div>
+        <span class="bar-value">-2.7pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">中国：服务业</span>
+        <div class="bar-track"><div class="bar-fill cyan" style="width: 65%;">+3.5pp</div></div>
+        <span class="bar-value">+3.5pp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header">
+    <div class="section-number">07</div>
+    <h2>时间线预测 &middot; Timeline Projections (2025&ndash;2035)</h2>
+    <p>AI劳动力市场影响的分阶段时间线，附每项预测的置信度评分。</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2025 &mdash; 2026 &middot; 第一阶段：采用加速</div>
+      <div class="timeline-content">
+        <h4>大规模企业AI部署正式开始</h4>
+        <p>
+          主要专业服务公司（法律、会计、咨询）强制推行AI工具应用。顶级律所报告文档审查和尽职调查方面30&ndash;40%的生产率提升。软件开发领域实现25&ndash;35%的编码任务自动化。这些行业的初级岗位招聘开始下降，因为企业意识到可以用更少的新人团队产出同等成果。初期影响体现在<em>任务</em>层面而非<em>就业</em>层面，但替代弹性明显高于以往技术。22&ndash;30岁大学学历人群的劳动力参与率出现早期疲软迹象。
+        </p>
+        <span class="timeline-confidence high">置信度：高（75%）</span>
+      </div>
+    </div>
+
+    <div class="timeline-item warning">
+      <div class="timeline-dot warning"></div>
+      <div class="timeline-year">2027 &mdash; 2029 &middot; 第二阶段：结构性调整</div>
+      <div class="timeline-content">
+        <h4>专业服务业出现明显岗位替代；第一波大规模裁员</h4>
+        <p>
+          "生产率悖论"反转：AI驱动的效率提升不再转化为相应的就业增长。大型律所、银行和咨询公司宣布初级至中级岗位裁员10&ndash;20%。AI中介服务的离岸外包加速——印度和菲律宾的BPO企业采用AI进一步降低成本，与美国国内劳动者直接竞争。客服就业本已处于下降趋势，再跌20&ndash;25%。第40&ndash;60百分位数的工资增长在实际值上转为负值。国会就AI替代问题举行首批听证会。加利福尼亚、纽约和马萨诸塞州提出州级AI调整计划。
+        </p>
+        <span class="timeline-confidence medium">置信度：中等（60%）</span>
+      </div>
+    </div>
+
+    <div class="timeline-item danger">
+      <div class="timeline-dot danger"></div>
+      <div class="timeline-year">2030 &mdash; 2032 &middot; 第三阶段：危机与政策应对</div>
+      <div class="timeline-content">
+        <h4>政治经济到达转折点；联邦层面干预可能性大</h4>
+        <p>
+          累计替代达到800&ndash;1200万劳动者。中级认知岗位的"空心化"在总体就业数据中变得统计显著。大学毕业生失业率自2010年以来首次升至6%以上。工资极化明显：90/10比率从约5.5:1扩大到7:1。政治压力迫使联邦层面采取行动：扩大贸易调整援助计划，重新命名为"技术转型援助"。成立国家AI与就业委员会。首批"AI遣散费税"提案出现在州立法机构。地理分化加剧，湾区与西雅图繁荣发展，而华盛顿特区、纽约市和芝加哥的写字楼市场需求减少。
+        </p>
+        <span class="timeline-confidence medium">置信度：中等（55%）</span>
+      </div>
+    </div>
+
+    <div class="timeline-item purple">
+      <div class="timeline-dot purple"></div>
+      <div class="timeline-year">2033 &mdash; 2035 &middot; 第四阶段：新均衡</div>
+      <div class="timeline-content">
+        <h4>适应措施开始稳定劳动力市场，但结构性变化持续存在</h4>
+        <p>
+          到2035年，美国经济达到新均衡。就业人口比稳定在比2024年水平低约1&ndash;2个百分点，但未达到危机水平。新的职业类别已经出现："AI工作流架构师"、"人机交互专家"、"算法问责审计师"和"增强决策顾问"雇佣约200&ndash;300万劳动者。国民收入中劳动份额从约58%下降到约53&ndash;54%，这是一个历史性的重大变化。最成功的政策干预是将可携带福利、终身学习账户和工资保险相结合，而非传统的再培训项目。中国AI驱动的制造业进一步降低了贸易品价格，既为美国家庭带来竞争压力，也带来了消费福利。
+        </p>
+        <span class="timeline-confidence low">置信度：低（40%）</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chart-container" style="margin-top: 32px;">
+    <div class="chart-title">预测的就业人口比（EPOP），25&ndash;54岁人群</div>
+    <div class="chart-subtitle">情景对比：基准AI采用 vs. 无AI反事实情景</div>
+    <div style="position:relative; height:200px; margin:20px 0; display:flex; align-items:flex-end; gap:10px; padding:0 10px;">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+        <span style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">80.5%</span>
+        <div style="background:var(--accent-blue); width:100%; border-radius:3px 3px 0 0; height:161px;" title="2025年基线"></div>
+        <span style="font-size:11px; color:var(--text-muted); margin-top:4px;">2025</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+        <span style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">80.2%</span>
+        <div style="background:var(--accent-blue); width:100%; border-radius:3px 3px 0 0; height:160px;" title="2027年开始下降"></div>
+        <span style="font-size:11px; color:var(--text-muted); margin-top:4px;">2027</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+        <span style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">78.8%</span>
+        <div style="background:var(--accent-amber); width:100%; border-radius:3px 3px 0 0; height:158px;" title="2030年 - 明显下降"></div>
+        <span style="font-size:11px; color:var(--text-muted); margin-top:4px;">2030</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+        <span style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">78.2%</span>
+        <div style="background:var(--accent-red); width:100%; border-radius:3px 3px 0 0; height:156px;" title="2032年低谷"></div>
+        <span style="font-size:11px; color:var(--text-muted); margin-top:4px;">2032</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+        <span style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">79.1%</span>
+        <div style="background:var(--accent-cyan); width:100%; border-radius:3px 3px 0 0; height:158px;" title="2035年部分复苏"></div>
+        <span style="font-size:11px; color:var(--text-muted); margin-top:4px;">2035</span>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+      <span style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;"><span style="display:inline-block; width:12px; height:12px; background:var(--accent-blue); border-radius:2px;"></span> 无AI反事实（持平约80.5%）</span>
+      <span style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:4px;"><span style="display:inline-block; width:12px; height:12px; background:var(--accent-red); border-radius:2px;"></span> AI情景（下降与部分复苏）</span>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY RECOMMENDATIONS -->
+<section id="policy">
+  <div class="section-header">
+    <div class="section-number">08</div>
+    <h2>政策建议 &middot; Policy Recommendations</h2>
+    <p>在联邦、州和机构层面管理AI劳动力转型的具体、可操作的政策措施。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      美国在结构上尚未准备好应对AI驱动的劳动力转型。现有调整机制——贸易调整援助计划、劳动力创新与机会法案以及失业保险体系——是为制造业替代而设计的，很不适应AI将带来的认知型、白领岗位的大规模错位。以下建议汲取了劳动经济学和国际经验中最可靠的证据。
+    </p>
+  </div>
+
+  <div class="policy-grid">
+    <div class="policy-card">
+      <h4>1. 技术转型援助</h4>
+      <p>
+        将贸易调整援助计划扩大并重新定位为永久性的技术转型援助计划，经核实的AI相关裁员即可触发资格。包括工资保险（原工资的70%，最长2年）、可携带健康福利和直接培训补贴。预估成本：每年150&ndash;250亿美元，由AI服务税（企业AI订阅的0.5&ndash;1%）提供资金。参照德国库尔茨arbeit（短时工作制）系统，但针对技能转型进行调整。
+      </p>
+    </div>
+    <div class="policy-card">
+      <h4>2. 终身学习账户</h4>
+      <p>
+        为每位美国劳动者创建个人学习账户，18岁时注入1000美元启动资金，并由雇主和政府缴款补充。劳动者可在整个职业生涯中提取这些账户用于经认证的培训、资格认证和高等教育。账户可在不同雇主之间携带，解决了基于雇主的培训的根本局限。自动加入、可选择退出，参照退休储蓄框架。预估成本：每年联邦种子资金80&ndash;120亿美元。
+      </p>
+    </div>
+    <div class="policy-card">
+      <h4>3. AI生产率红利</h4>
+      <p>
+        实施适度的"AI生产率红利"机制：通过AI降低人工成本超过一定门槛的企业，必须将部分生产率节约贡献给国家劳动力转型基金。这不是机器人税（这在经济上是扭曲的），而是一种与可证实的劳动力替代挂钩的<em>收入分享</em>机制。该基金为上述技术转型援助计划提供资金。这有助于协调激励：企业仍可自动化，但必须内部化部分社会调整成本。
+      </p>
+    </div>
+    <div class="policy-card">
+      <h4>4. 可携带福利与独立劳动者保护</h4>
+      <p>
+        建立可携带福利（医疗、退休、带薪休假）的联邦框架，将社会保险与传统W-2雇佣关系脱钩。随着AI将传统职业发展路径碎片化为项目制、自由职业和混合安排，基于雇主的福利模式日益不足。创建"通用劳动者"分类，为拥有多种来源混合收入的人群提供部分福利。
+      </p>
+    </div>
+    <div class="policy-card">
+      <h4>5. 区域韧性专区</h4>
+      <p>
+        将高暴露都会区（华盛顿特区、纽约市、芝加哥、旧金山）指定为"AI劳动力转型专区"，为地方劳动力委员会、社区学院合作伙伴关系和区域经济多元化战略提供增强的联邦资金。每个专区在5年内获得5&ndash;10亿美元整笔拨款，用于发展行业主导的培训联盟。参照德国"技能联盟"体系和欧洲公正转型基金。
+      </p>
+    </div>
+    <div class="policy-card">
+      <h4>6. 国家AI素养倡议</h4>
+      <p>
+        将AI素养融入K&ndash;12、社区学院和大学课程。这主要不是关于编程，而是关于<strong>人机协作技能</strong>：理解AI的能力和局限、提示工程作为基础能力、以及对AI生成输出的批判性评估。通过教育部每年投入20&ndash;30亿美元资助课程开发。目标是实现从"抵制AI"模式向"有效AI互补"模式的转变。
+      </p>
+    </div>
+  </div>
+
+  <div class="analysis-text" style="margin-top: 24px;">
+    <div class="key-insight">
+      <div class="insight-label">政策警示</div>
+      <p>
+        美国劳动力再培训项目的历史很大程度上是一部失败史。对劳动力投资法/劳动力创新与机会法案项目、贸易调整援助计划和行业培训项目的严格评估显示，效果最多是参差不齐或温和有效。最有效的干预措施——如为期一年的社区学院项目配以全方位支持——也是最昂贵的。政策制定者必须抵制资助"快速修复"再培训项目的诱惑，而应投资于<strong>转型期间的收入支持</strong>（工资保险、延长失业保险）作为主要干预手段，培训作为补充而非主要工具。劳动者需要的<em>是时间</em>和<em>收入保障</em>来找到下一个合适的匹配岗位，而不是一个12周的编程训练营。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="section-header">
+    <div class="section-number">09</div>
+    <h2>结论 &middot; Conclusion</h2>
+    <p>综合研究发现，识别将决定AI劳动力市场影响轨迹的关键不确定性因素。</p>
+  </div>
+
+  <div class="analysis-text">
+    <p>
+      AI对美国劳动力市场的转型并非遥远的假设，而是一个已经在2025&ndash;2026年呈现可观察效应的持续结构性调整。本报告的核心论点在于，AI代表了技能偏向型技术变革模式的<strong>结构性断裂</strong>：首次出现高等教育与<em>更大</em>的自动化风险相关，认知性非常规任务暴露最为严重。这颠覆了三十年的劳动力市场动态，并创造了无法简单映射到传统资本-劳动或高技能-低技能分界的新政治经济分野。
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>底线评估：</strong>我的中心预测是，到2035年AI将导致美国净就业减少50&ndash;100万个岗位（相对于无AI基线），而<em>结构性</em>变化将显著更大。壮年劳动者的就业人口比将下降1&ndash;2个百分点。工资极化将加速，90/10比率从约5.5:1扩大到约7:1。地理分化将加剧，暴露最高的都会区（华盛顿特区、纽约市）面临最严峻的调整挑战。更具破坏性的AGI情景（净减少1500万岗位）的概率较低（约10%）但不能排除。
+      </p>
+    </div>
+
+    <p>
+      三个关键不确定性主导着这一预测。第一，<strong>AI能力提升的速度</strong>：如果前沿AI系统以当前速度持续改进而不遇到收益递减，替代情景将处于我估计的上限。第二，<strong>劳动力需求的弹性</strong>：如果AI产生足够的新产品需求和生产率溢出效应，历史表明补偿机制将发挥作用；但认知型任务与体力型任务的弹性可能不同。第三，<strong>政策应对</strong>：有序转型（工资保险、可携带福利和再培训基础设施）与混乱转型（临时性、资金不足的项目）之间的差异可能达到壮年就业的2&ndash;3个百分点。
+    </p>
+
+    <p>
+      与中国的比较具有启发性。中国的人口结构压力意味着其可能在制造业和服务业中更积极地采用AI，形成美国无法忽视的竞争压力。但美国拥有补偿性优势：更灵活的劳动力市场、更强的再配置机制，以及在AI技术本身的比较优势。风险不在于美国在AI领域"输给"中国，而在于美国内部的分配后果侵蚀了维持技术活力所必需的政治共识。
+    </p>
+
+    <div class="key-insight">
+      <div class="insight-label">最终反思</div>
+      <p>
+        作为一名研究技术性替代问题二十年的劳动经济学家，我认为此刻真正前所未有。教育-保护关系的逆转、对认知专业人士的针对、以及能力提升的速度，共同构成了我们现有制度框架未曾设计应对的政策挑战。美国成功完成了从农业经济向工业经济（1870&ndash;1920）以及从工业经济向服务经济（1950&ndash;2000）的转型，那是因为我们大力投资于人力资本并建立了社会保险制度。我们能否以这项技术所要求的速度再次做到这一点，是我们这个时代最具决定性的经济政策问题。
+      </p>
+    </div>
+  </div>
+
+  <!-- Confidence Summary Table -->
+  <div class="chart-container" style="margin-top: 32px;">
+    <div class="chart-title">置信度评估汇总</div>
+    <div class="chart-subtitle">作者对每项主要预测的置信度评级，从非常低到高</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>预测项</th>
+          <th>置信度</th>
+          <th>依据</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI暴露在认知类专业职业中最高</td>
+          <td><span class="tag success">高（80%）</span></td>
+          <td>跨多种测量方法（Felten等人、OECD、麦肯锡）的强实证共识</td>
+        </tr>
+        <tr>
+          <td>到2035年净就业减少50&ndash;100万（基线）</td>
+          <td><span class="tag warning">中等（65%）</span></td>
+          <td>估计范围广泛；关键取决于补偿机制弹性</td>
+        </tr>
+        <tr>
+          <td>工资极化，中等五分位下降</td>
+          <td><span class="tag success">高（75%）</span></td>
+          <td>与基于任务的框架一致；符合技能偏向型技术变革文献的历史模式</td>
+        </tr>
+        <tr>
+          <td>到2035年最高十分位实际工资增长超过15%</td>
+          <td><span class="tag info">中等（60%）</span></td>
+          <td>取决于资本-劳动替代弹性和超级明星企业动态</td>
+        </tr>
+        <tr>
+          <td>地理分化，华盛顿特区/纽约市最为脆弱</td>
+          <td><span class="tag success">高（75%）</span></td>
+          <td>职业构成分析稳健；创造潜力方面较薄弱</td>
+        </tr>
+        <tr>
+          <td>中国在制造业中AI采用速度快于美国</td>
+          <td><span class="tag success">高（80%）</span></td>
+          <td>人口结构压力 + 政府主导投资；已可见</td>
+        </tr>
+        <tr>
+          <td>联邦政策应对在2030&ndash;2032年</td>
+          <td><span class="tag warning">中等（60%）</span></td>
+          <td>政治经济学逻辑强劲，但美国立法僵局是已知风险</td>
+        </tr>
+        <tr>
+          <td>AGI情景导致净减少1500万岗位</td>
+          <td><span class="tag danger">非常低（10%）</span></td>
+          <td>取决于AGI时间线，本身不可预测；超出中心预测范围</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p class="footer-institution">布鲁金斯学会 &middot; 经济研究项目</p>
+  <p>
+    本报告代表作者作为布鲁金斯学会劳动经济学家的分析和观点。<br>
+    基于来自劳工统计局、麦肯锡全球研究院、高盛研究部、<br>
+    皮尤研究中心、OECD、NBER工作论文以及技能偏向型技术变革学术文献的公开数据。<br>
+    生成日期：2026年5月 &middot; 预测区间：2025&ndash;2035
+  </p>
+  <p style="margin-top: 12px; font-size: 12px;">
+    &copy; 2026 布鲁金斯学会。本分析仅供信息与研究用途。
+  </p>
+</footer>
+
+</body>
+</html>

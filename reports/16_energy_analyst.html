@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与能源革命: 能源行业分析师视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2332;
+    --bg-card-hover: #1f2b3d;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --accent-orange: #f97316;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: #1e293b;
+    --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --gradient-2: linear-gradient(135deg, #f59e0b, #ef4444);
+    --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+    --gradient-4: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-primary);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(6,182,212,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.08) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float 8s infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 25%; animation-delay: 1s; background: var(--accent-cyan); }
+  .particle:nth-child(3) { left: 45%; animation-delay: 2s; background: var(--accent-green); }
+  .particle:nth-child(4) { left: 65%; animation-delay: 3s; background: var(--accent-amber); }
+  .particle:nth-child(5) { left: 80%; animation-delay: 4s; }
+  .particle:nth-child(6) { left: 90%; animation-delay: 5s; background: var(--accent-purple); }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    padding: 2rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #f1f5f9, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .hero-stat {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: bounce 2s infinite;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+  }
+
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .nav-logo span {
+    color: var(--accent-blue);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* Main Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Section Styles */
+  .section {
+    padding: 6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1.5rem; }
+
+  /* Data Visualization */
+  .viz-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .viz-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  /* Bar Chart */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bar-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .bar-label {
+    width: 120px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+
+  .bar-fill::after {
+    content: attr(data-value);
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .bar-fill.blue { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+  .bar-fill.cyan { background: linear-gradient(90deg, #0891b2, #06b6d4); }
+  .bar-fill.green { background: linear-gradient(90deg, #059669, #10b981); }
+  .bar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+  .bar-fill.red { background: linear-gradient(90deg, #dc2626, #ef4444); }
+  .bar-fill.purple { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+  .bar-fill.orange { background: linear-gradient(90deg, #ea580c, #f97316); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan), var(--accent-green));
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-content {
+    width: 45%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .timeline-year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-blue);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    z-index: 2;
+    top: 0;
+  }
+
+  .timeline-content h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Confidence Meter */
+  .confidence-meter {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .confidence-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s;
+  }
+
+  .confidence-fill.high { background: var(--gradient-3); }
+  .confidence-fill.medium { background: var(--gradient-2); }
+  .confidence-fill.low { background: linear-gradient(135deg, #ef4444, #f97316); }
+
+  .confidence-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* Prediction Cards */
+  .prediction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .prediction-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .prediction-card .year {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .prediction-card .prediction-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Stock Table */
+  .stock-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+
+  .stock-table th {
+    text-align: left;
+    padding: 1rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .stock-table td {
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .stock-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .stock-ticker {
+    font-weight: 700;
+    font-family: 'Inter', monospace;
+    color: var(--text-primary);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .tag.buy { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+  .tag.overweight { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .tag.hold { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+  .tag.neutral { background: rgba(100,116,139,0.2); color: var(--text-secondary); }
+  .tag.sell { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+
+  /* Climate Dual Role */
+  .dual-role {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .dual-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+  }
+
+  .dual-card.problem {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.08));
+    border-color: rgba(239,68,68,0.2);
+  }
+
+  .dual-card.solution {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.08));
+    border-color: rgba(16,185,129,0.2);
+  }
+
+  .dual-card h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .dual-card.problem h4 { color: var(--accent-red); }
+  .dual-card.solution h4 { color: var(--accent-green); }
+
+  .dual-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .dual-card li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .dual-card.problem li::before {
+    content: '−';
+    position: absolute;
+    left: 0;
+    color: var(--accent-red);
+    font-weight: 700;
+  }
+
+  .dual-card.solution li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: 700;
+  }
+
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+
+  .comparison-table th {
+    text-align: left;
+    padding: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .comparison-table th:first-child { color: var(--text-muted); }
+  .comparison-table th:nth-child(2) { color: var(--accent-blue); }
+  .comparison-table th:nth-child(3) { color: var(--accent-red); }
+
+  .comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .comparison-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* Geopolitics Section */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .geo-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+  }
+
+  .geo-card.us {
+    background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(6,182,212,0.05));
+    border-color: rgba(59,130,246,0.15);
+  }
+
+  .geo-card.china {
+    background: linear-gradient(135deg, rgba(239,68,68,0.05), rgba(245,158,11,0.05));
+    border-color: rgba(239,68,68,0.15);
+  }
+
+  .geo-card h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .geo-card.us h4 { color: var(--accent-blue); }
+  .geo-card.china h4 { color: var(--accent-amber); }
+
+  .geo-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .geo-card li {
+    padding: 0.4rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .geo-card li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .geo-card.us li::before { color: var(--accent-blue); }
+  .geo-card.china li::before { color: var(--accent-amber); }
+
+  /* Pie Chart (CSS only) */
+  .pie-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .pie {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pie-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .pie-legend-item .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .prediction-grid { grid-template-columns: 1fr; }
+    .dual-role { grid-template-columns: 1fr; }
+    .geo-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.8rem; }
+    .timeline-item { flex-direction: column !important; }
+    .timeline-content { width: 100%; }
+    .timeline-year { position: relative; left: 0; transform: none; margin-bottom: 1rem; display: inline-block; }
+    .nav-links { display: none; }
+    .pie-container { flex-direction: column; }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+
+  /* AI for Energy Grid Cards */
+  .ai-energy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Data Center Map */
+  .dc-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .dc-region {
+    padding: 1rem;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .dc-region .region-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .dc-region .region-gw {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+  }
+
+  .dc-region .region-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Use Case Cards */
+  .usecase-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Stock Impact Summary */
+  .impact-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .impact-box {
+    text-align: center;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+  }
+
+  .impact-box .sector {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .impact-box .outlook {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .outlook.bullish { color: var(--accent-green); }
+  .outlook.moderately-bullish { color: var(--accent-cyan); }
+  .outlook.neutral { color: var(--accent-amber); }
+  .outlook.mixed { color: var(--accent-purple); }
+
+  .analysis-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .analysis-text strong {
+    color: var(--text-primary);
+  }
+
+  .insight-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(6,182,212,0.05));
+    border-left: 3px solid var(--accent-blue);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+  }
+
+  .insight-box p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .highlight-number {
+    font-size: 3rem;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">AI<span>+</span>Energy</div>
+    <ul class="nav-links">
+      <li><a href="#appetite">AI能源需求</a></li>
+      <li><a href="#ai-for-energy">AI赋能能源</a></li>
+      <li><a href="#nuclear">核能复兴</a></li>
+      <li><a href="#us-infra">美国基础设施</a></li>
+      <li><a href="#china">中国优势</a></li>
+      <li><a href="#constraint">能源约束</a></li>
+      <li><a href="#geopolitics">地缘政治</a></li>
+      <li><a href="#stocks">股票影响</a></li>
+      <li><a href="#climate">气候变化</a></li>
+      <li><a href="#timeline">时间线</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">2025-2035 展望</div>
+    <h1>AI与能源革命:<br>能源行业分析师视角</h1>
+    <p class="hero-subtitle">
+      人工智能与能源正在进入一个共生反馈循环。AI对计算能力永不满足的需求正在重塑全球电力市场，同时为电网优化、可再生能源整合和气候解决方案提供变革性工具。本报告分析了AI-能源关系的全貌。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">945 TWh</div>
+        <div class="hero-stat-label">预计2030年数据中心用电量</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">35-50%</div>
+        <div class="hero-stat-label">到2030年AI占美国新增电力需求比例</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">$1.5万亿+</div>
+        <div class="hero-stat-label">AI基础设施累计投资 (2025-2030)</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">向下滚动探索</div>
+</section>
+
+<div class="container">
+
+<!-- Section 1: AI's Energy Appetite -->
+<section class="section" id="appetite">
+  <div class="section-header">
+    <div class="section-number">第01章</div>
+    <h2 class="section-title">AI日益增长的能源需求</h2>
+    <p class="section-desc">数据中心正在成为AI经济的支柱，其电力消耗正以前所未有的速度增长。即使按照工业标准，这些数字也令人震惊。</p>
+  </div>
+
+  <p class="analysis-text">
+    根据国际能源署 (IEA) 及多家投资银行的预测，全球数据中心电力消耗将从2024年的约415 TWh翻倍以上，到2030年预计达到945 TWh。这将约占<strong>全球电力需求的3-4%</strong>，高于2023年的约1.5%。这一增长主要来自AI训练和推理工作负载的扩张，其每任务所需计算量远超传统云计算。
+  </p>
+
+  <p class="analysis-text">
+    一次前沿模型（如GPT-4）的单次训练运行消耗约50-100 GWh。到2026年，领先的AI实验室正在使用10万+GPU集群训练模型，单个集群功耗达100-150 MW。下一代AI集群——据传主要超大规模云服务商正在规划中——可能需要每设施500 MW至1 GW的电力。作为对比，一个1 GW的数据中心耗电量约相当于<strong>75万美国家庭</strong>或整个中等城市。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">全球数据中心电力消耗 (TWh)</div>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">2023</span>
+        <div class="bar-track">
+          <div class="bar-fill blue" style="width: 43%" data-value="415 TWh"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2025</span>
+        <div class="bar-track">
+          <div class="bar-fill cyan" style="width: 57%" data-value="550 TWh"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2027</span>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width: 72%" data-value="700 TWh"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2030</span>
+        <div class="bar-track">
+          <div class="bar-fill amber" style="width: 97%" data-value="945 TWh"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2035</span>
+        <div class="bar-track">
+          <div class="bar-fill orange" style="width: 100%" data-value="1,200+ TWh"></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:1rem;">数据来源: IEA, Goldman Sachs, McKinsey, BNEF 估算。2035年数据为作者预测。</p>
+  </div>
+
+  <p class="analysis-text">
+    AI能源需求的构成也正在发生变化。2023年，AI推理（使用已训练模型生成输出的过程）约占AI相关计算能耗的40%，而训练占60%。到2028年，这一比例预计将逆转：<strong>推理可能占AI能源消耗的70-80%</strong>，因为部署的AI代理、实时应用和嵌入式AI将无处不在。这一转变对能源消费地点有着深远影响——推理工作负载在地理上分布更广，而非集中在训练中心，这将更广泛地给电网基础设施带来压力。
+  </p>
+
+  <div class="insight-box">
+    <p>核心洞察："推理长尾"将推动远超训练的能源消耗。一旦模型大规模部署——应用于搜索、编程助手、自动驾驶、机器人和数十亿次代理交互——全天候运行这些模型的累计能源足迹将远超一次性训练成本。</p>
+  </div>
+
+  <p class="analysis-text">
+    曾经通过摩尔定律和Dennard缩放提供缓解的半导体效率趋势正在放缓。虽然NVIDIA从H100到B200的过渡实现了约2-3倍的每瓦性能提升，但每块GPU的绝对功耗已从约350W（A100）增加到约700W（H100），下一代Blackwell Ultra和AMD MI400系列更是超过1,000W。效率的持续改进已不足以抵消部署的总计算量的指数级增长。
+  </p>
+</section>
+
+<!-- Section 2: AI for Energy -->
+<section class="section" id="ai-for-energy">
+  <div class="section-header">
+    <div class="section-number">第02章</div>
+    <h2 class="section-title">AI赋能能源：电网优化、可再生能源与聚变</h2>
+    <p class="section-desc">AI在大量消耗能源的同时，也提供了强大的工具来改变我们生产、分配和消费能源的方式，贯穿价值链的每一个环节。</p>
+  </div>
+
+  <div class="ai-energy-grid">
+    <div class="card">
+      <div class="card-icon" style="background: rgba(16,185,129,0.15);">&#9889;</div>
+      <h3>电网优化</h3>
+      <p>AI驱动的电网管理系统可以实时平衡供需，整合间歇性可再生能源同时减少弃电。DeepMind将机器学习应用于Google数据中心冷却系统，使能耗降低了40%。在电网规模上，AI可以优化输电网络中的潮流分布，预测拥堵，并实现动态定价，将灵活负荷转移到可再生能源充足时段。全球电网效率提升潜力估计为10-15%。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: rgba(245,158,11,0.15);">&#9728;</div>
+      <h3>可再生能源预测</h3>
+      <p>AI显著提高了太阳能和风能发电预测的准确性。混合物理-ML模型可以提前7-14天预测太阳辐照度和风况，准确率比传统数值天气预报高出30-50%。更准确的预测减少了对燃气备用电源的需求，降低了可再生能源整合成本，并提高了可再生能源项目的可融资性。这直接加速了更高可再生能源渗透率的经济可行性。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: rgba(139,92,246,0.15);">&#9733;</div>
+      <h3>聚变研究</h3>
+      <p>AI正从多个方面加速聚变能源的发展。DeepMind与瑞士等离子体中心的合作展示了AI对核聚变等离子体约束的控制。强化学习模型可以实时预测和防止等离子体不稳定性（如撕裂模）——这是持续聚变反应的关键瓶颈。在ITER等设施以及私营聚变公司（Commonwealth Fusion、TAE Technologies、Helion）中，AI驱动的实验设计正在将开发时间线缩短数年。得益于AI，首个商业聚变可能提前5-10年到来。</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+    <div class="card">
+      <div class="card-icon" style="background: rgba(6,182,212,0.15);">&#9650;</div>
+      <h3>储能优化</h3>
+      <p>AI优化电池储能调度，预测价格信号和可再生能源发电量，在最佳时机充电/放电。这可以将电池项目收入提高15-30%，并通过更智能的充放电循环延长电池寿命。Tesla的Autobidder平台体现了这一趋势。随着电池储能部署加速（预计2030年达800 GW），AI驱动的优化对最大化其电网价值至关重要。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: rgba(239,68,68,0.15);">&#9881;</div>
+      <h3>碳捕集与工业效率</h3>
+      <p>AI模型优化碳捕集过程，实时识别最佳溶剂配比、温度和压力。在重工业（钢铁、水泥、化工）中，AI驱动的工艺优化可减少10-20%的能源消耗。AI还被用于通过卫星图像分析检测石油和天然气基础设施的甲烷泄漏，实现对最强效温室气体来源之一的快速修复。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Nuclear Renaissance -->
+<section class="section" id="nuclear">
+  <div class="section-header">
+    <div class="section-number">第03章</div>
+    <h2 class="section-title">AI驱动的核能复兴</h2>
+    <p class="section-desc">AI对可靠、无碳基荷电力的需求正在催化一场数十年来未曾见过的核能复兴。科技行业正成为核能最有力的倡导者。</p>
+  </div>
+
+  <p class="analysis-text">
+    2024-2025年最具标志性的能源故事是<strong>科技行业对核电的拥抱</strong>。Microsoft重启三里岛1号机组（更名为Crane清洁能源中心）的协议是一个分水岭时刻——这是首次因AI数据中心需求而重启已退役的美国核电站。随后，Google与Kairos Power在小型模块化反应堆（SMR）上达成合作，Amazon从Talen Energy收购了核电数据中心园区（Talen的Susquehanna核电站），以及多项SMR开发协议。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">为AI/数据中心负荷服务的核电容量 (GW)</div>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">2024</span>
+        <div class="bar-track">
+          <div class="bar-fill blue" style="width: 10%" data-value="2.5 GW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2027</span>
+        <div class="bar-track">
+          <div class="bar-fill cyan" style="width: 30%" data-value="8 GW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2030</span>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width: 55%" data-value="18 GW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2035</span>
+        <div class="bar-track">
+          <div class="bar-fill amber" style="width: 85%" data-value="40+ GW"></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:1rem;">包括已签约数据中心现有核电 + 已承诺的SMR项目。作者预测。</p>
+  </div>
+
+  <p class="analysis-text">
+    经济性具有说服力。公用事业公司正在提供"表后"核电连接，绕过输电瓶颈，为数据中心提供全天候无碳电力，且价格长期稳定。对于面临二十年来负荷增长停滞的公用事业公司来说，AI代表了一代人一次的电力需求催化剂，为新的核电投资提供了合理性。美国核管理委员会（NRC）正在积极推动先进反应堆许可流程的现代化，部分原因是行业紧迫性的驱动。
+  </p>
+
+  <p class="analysis-text">
+    <strong>小型模块化反应堆（SMR）</strong>尤其受到关注。虽然美国尚无商业SMR在运行，但NuScale、GE-Hitachi（BWRX-300）、TerraPower（Natrium）和X-energy等公司正在推进许可流程。美国首批SMR部署预计在2030-2032年左右，AI数据中心将作为锚定客户。Natrium反应堆设计——一种345 MW钠冷快堆配备熔盐储热——因其负荷跟踪能力和约每座40-50亿美元的成本特性，特别适合数据中心应用。
+  </p>
+
+  <div class="insight-box">
+    <p>核心洞察：AI-核电伙伴关系形成了强大的政治联盟。科技公司带来资本、政策影响力和碳减排承诺。核电运营商提供可靠、可扩展的清洁电力。这一联盟可能打破阻碍美国核电发展三十年的监管和经济僵局。</p>
+  </div>
+</section>
+
+<!-- Section 4: US Energy Infrastructure -->
+<section class="section" id="us-infra">
+  <div class="section-header">
+    <div class="section-number">第04章</div>
+    <h2 class="section-title">美国能源基础设施：能否应对AI增长？</h2>
+    <p class="section-desc">为平稳或下降需求设计的美国电网，如今面临一代人以来最严峻的负荷增长挑战。瓶颈问题严重且多维。</p>
+  </div>
+
+  <p class="analysis-text">
+    在经历了二十年的电力需求基本平稳（年增长约0.5%）之后，美国电力需求预计将以<strong>2028年前年增2.5-3.5%</strong>的速度增长，几乎完全由数据中心、制造业回流（CHIPS法案）和电气化驱动。PJM互联电网（服务中大西洋地区6500万人口）预计数据中心负荷将从约3 GW增长到2030年的20 GW以上。弗吉尼亚州的Dominion Energy——全球最大的数据中心市场——预计数据中心将占其未来十年负荷增长的80%。
+  </p>
+
+  <div class="dc-map">
+    <div class="dc-region">
+      <div class="region-name">北弗吉尼亚</div>
+      <div class="region-gw">>5 GW</div>
+      <div class="region-sub">当前数据中心负荷；2030年增长至15+ GW</div>
+    </div>
+    <div class="dc-region">
+      <div class="region-name">PJM (除NOVA外)</div>
+      <div class="region-gw">8-10 GW</div>
+      <div class="region-sub">数据中心排队；并网延迟3-5年</div>
+    </div>
+    <div class="dc-region">
+      <div class="region-name">ERCOT (德克萨斯)</div>
+      <div class="region-gw">5+ GW</div>
+      <div class="region-sub">快速增长；ERCOT并网排队总量>300 GW</div>
+    </div>
+    <div class="dc-region">
+      <div class="region-name">加利福尼亚</div>
+      <div class="region-gw">2-3 GW</div>
+      <div class="region-sub">受NIMBY和环境法规约束</div>
+    </div>
+  </div>
+
+  <p class="analysis-text">
+    美国AI能源增长面临的关键基础设施挑战：
+  </p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;">
+    <div class="card">
+      <h3>&#9888; 输电瓶颈</h3>
+      <p>新增大负荷的并网排队平均等待时间为3-5年。美国到2035年需要建设60-80%以上的输电容量以满足需求增长，但许可改革仍然停滞。一条高压输电线路从许可到建设可能需要10-15年。</p>
+    </div>
+    <div class="card">
+      <h3>&#9888; 变压器与设备短缺</h3>
+      <p>大型电力变压器的全球交付周期已延长至18-24个月以上。美国电力设备制造能力在数十年的需求平稳中已萎缩。开关设备、断路器和电缆的短缺正在延迟数据中心建设。</p>
+    </div>
+    <div class="card">
+      <h3>&#9888; 发电充裕度</h3>
+      <p>PJM的容量市场已显示出紧张的备用裕度。随着煤电机组持续退役而新建燃气/核电进展缓慢，高峰需求期的容量短缺风险正在上升。部分地区的备用裕度仅为10-15%——对可靠性而言处于危险水平。</p>
+    </div>
+    <div class="card">
+      <h3>&#9888; 水资源约束</h3>
+      <p>数据中心冷却耗水量巨大——大型设施每天可达500万加仑。亚利桑那和加利福尼亚等水资源紧张地区正在越来越多地限制新的高耗水开发项目。这正将数据中心选址推向更凉爽气候和节水型冷却设计。</p>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <p>核心洞察：输电并网排队是最大的瓶颈。截至2024年底，超过1,500 GW的发电和储能项目在美国电网排队等待并网，平均等待时间超过4年。AI数据中心正在与可再生能源项目争夺稀缺的并网容量，在科技公司和清洁能源开发商之间制造紧张关系。</p>
+  </div>
+</section>
+
+<!-- Section 5: China's Energy Advantage -->
+<section class="section" id="china">
+  <div class="section-header">
+    <div class="section-number">第05章</div>
+    <h2 class="section-title">中国的能源优势：煤电、核电与可再生能源建设</h2>
+    <p class="section-desc">中国在AI竞赛中拥有常被低估的结构性能源优势。其快速部署电力基础设施的能力可能在全球AI竞争中发挥决定性作用。</p>
+  </div>
+
+  <div class="geo-grid">
+    <div class="geo-card china">
+      <h4>中国的能源优势</h4>
+      <ul>
+        <li><strong>煤电主导地位：</strong>超过1,200 GW的煤电容量提供可靠基荷电力。新型超超临界机组可在24-36个月内完成许可和建设——远快于任何西方同类项目。</li>
+        <li><strong>可再生能源建设：</strong>中国仅在2024年就安装了超过300 GW的太阳能和风能，超过了美国十年的可再生能源新增总量。总可再生能源容量超过1,500 GW。</li>
+        <li><strong>核电扩张：</strong>在运55 GW，在建30+ GW。中国目标是2035年达到150 GW。华龙一号反应堆建设周期5-7年，而西方需要10-15年。</li>
+        <li><strong>电网集中化：</strong>国家电网可优先安排AI数据中心并网，绕过阻碍美国发展的许可和市场障碍。</li>
+        <li><strong>输电：</strong>特高压（UHV）线路可将西部可再生能源以极小损耗传输2,000+公里至东部数据中心。</li>
+      </ul>
+    </div>
+    <div class="geo-card us">
+      <h4>美国的能源约束</h4>
+      <ul>
+        <li><strong>碎片化电网：</strong>3个互联电网、10+个独立系统运营商（ISO）、3,000+家公用事业公司使得协调扩张困难重重。</li>
+        <li><strong>许可瘫痪：</strong>NEPA审查、州/地方反对和诉讼可能使重大基础设施延迟5-15年。</li>
+        <li><strong>煤电退役：</strong>煤电机组快速退役速度超过新建燃气和核电的投产速度，基荷容量正在减少。</li>
+        <li><strong>天然气依赖：</strong>新建燃气发电面临ESG反对和管道许可挑战，限制了这一关键的灵活电源。</li>
+        <li><strong>变压器瓶颈：</strong>国内制造能力不足；关键设备交付周期18-24个月。</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="analysis-text">
+    中国在AI竞赛中的能源优势不仅仅是数量上的，更是结构性的。中国在2-3年内部署电力基础设施的能力，而美国需要5-15年，这为其建设AI计算能力提供了<strong>决定性的时间优势</strong>。当美国还在寻求许可时，中国将有运营中的数据中心。这一时间差距可能直接转化为AI能力优势，特别是在训练前沿模型和部署大规模推理基础设施等计算密集型领域。
+  </p>
+
+  <p class="analysis-text">
+    然而，中国也面临自身的约束。依赖煤电与AI的碳目标相矛盾——既包括中国2060年国内碳中和目标，也包括阿里巴巴、百度和腾讯等中国AI公司的碳减排承诺。中国西部（可再生能源丰富地区）的水资源短缺限制了数据中心选址。而美国对先进AI半导体（NVIDIA H100/B200/GB200）的芯片出口管制直接限制了中国建设高能耗GPU集群的能力——这一硬性约束可能使能源优势变得无关紧要。
+  </p>
+
+  <div class="insight-box">
+    <p>核心洞察：中国的能源基础设施优势是真实的，但与半导体约束并存。中国可以更快地建设电力基础设施，但如果无法获得尖端AI芯片（或无法规模化生产国产替代品），能源容量就变得无关紧要。这场竞赛既关乎TSMC和NVIDIA，也关乎煤电和太阳能。</p>
+  </div>
+</section>
+
+<!-- Section 6: Energy as a Constraint -->
+<section class="section" id="constraint">
+  <div class="section-header">
+    <div class="section-number">第06章</div>
+    <h2 class="section-title">能源作为AI发展的约束</h2>
+    <p class="section-desc">能源可用性、成本和碳约束正成为AI战略中的首要考量。问题是：能源充裕还是能源稀缺将塑造AI发展的轨迹？</p>
+  </div>
+
+  <p class="analysis-text">
+    在计算历史上，<strong>能源首次成为AI进步的边际约束</strong>，而非计算硬件或算法。这代表了一个根本性转变。从历史上看，AI扩展遵循摩尔定律的"比特"或"晶体管"经济学。今天，限制因素日益成为多GW级AI集群所需规模和密度下无碳能源的可用性。
+  </p>
+
+  <div class="viz-container">
+    <div class="viz-title">前沿AI集群的电力需求 (每设施 MW)</div>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">GPT-4 (2023)</span>
+        <div class="bar-track">
+          <div class="bar-fill blue" style="width: 10%" data-value="50 MW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">GPT-5级 (2025)</span>
+        <div class="bar-track">
+          <div class="bar-fill cyan" style="width: 25%" data-value="150 MW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Google Gemini (2025)</span>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width: 35%" data-value="200+ MW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">下一代集群</span>
+        <div class="bar-track">
+          <div class="bar-fill amber" style="width: 60%" data-value="500-1,000 MW"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2030年超级集群</span>
+        <div class="bar-track">
+          <div class="bar-fill orange" style="width: 100%" data-value="1,000+ MW"></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:1rem;">每单个数据中心园区的MW。基于行业披露和规划文件的作者估算。</p>
+  </div>
+
+  <p class="analysis-text">
+    具体的约束体现在以下几个方面：
+  </p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;">
+    <div class="card">
+      <h3>&#9203; 选址延迟</h3>
+      <p>超大规模云服务商报告称，寻找具备充足电力供应、输电接入、土地和许可的场地需要3-5年。具备并网条件的场地短缺是全球数据中心建设的首要制约因素。</p>
+    </div>
+    <div class="card">
+      <h3>&#128200; 成本上涨</h3>
+      <p>关键数据中心市场的购电协议（PPA）价格自2023年以来已上涨30-60%。在北弗吉尼亚，工业电价两年内上涨了40%。能源成本现在占AI训练总成本的重要部分（估计15-25%）。</p>
+    </div>
+    <div class="card">
+      <h3>&#127758; 碳约束</h3>
+      <p>超大规模云服务商的碳承诺（Microsoft：2030年实现碳负排放；Google：2030年实现24/7无碳能源）带来额外约束。Microsoft的排放量在2020-2023年间因数据中心扩张上升了29%，展示了AI增长与碳目标之间的张力。</p>
+    </div>
+    <div class="card">
+      <h3>&#9889; 地理集中</h3>
+      <p>超过70%的美国数据中心容量集中在5个市场（北弗吉尼亚、达拉斯-沃斯堡、凤凰城、芝加哥、硅谷），每个市场都面临不同的电力约束。这种地理集中造成了系统性脆弱性。</p>
+    </div>
+  </div>
+
+  <p class="analysis-text">
+    能源约束的出现对AI商业模式具有深远影响。优先获得低成本电力（通过核电PPA、表后安排或自备发电）的公司将在AI推理和训练中享有结构性成本优势。这创造了<strong>一个新的竞争差异化维度</strong>——能源战略即AI战略。
+  </p>
+</section>
+
+<!-- Section 7: Geopolitics -->
+<section class="section" id="geopolitics">
+  <div class="section-header">
+    <div class="section-number">第07章</div>
+    <h2 class="section-title">AI能源竞争的地缘政治影响</h2>
+    <p class="section-desc">AI与能源的交汇正在创造新的地缘政治断层线。对能源基础设施、关键矿产和AI计算能力的控制正在重塑大国竞争格局。</p>
+  </div>
+
+  <p class="analysis-text">
+    AI-能源关系正成为美中战略竞争的核心领域。竞争在三个不同但相互关联的层面上展开：
+  </p>
+
+  <div style="margin:1.5rem 0;">
+    <div class="card" style="margin-bottom:1rem;">
+      <h3>1. 关键矿产与供应链</h3>
+      <p>AI基础设施需要大量铜（用于电力电缆、变压器和电气设备）、稀土元素（用于风电机组、支持数据中心建设的电动汽车）以及核反应堆和电池储能所需的特种金属。中国控制着全球约60%的稀土精炼、约70%的锂加工和约80%的石墨生产。为AI提供动力的能源转型依赖于中国的供应链。这种依赖是美国无法快速解决的战略脆弱性。关键矿产的国内采矿和加工能力需要7-15年才能发展到显著规模。</p>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <h3>2. 中东石油大国与AI</h3>
+      <p>沙特阿拉伯（通过PIF）和阿联酋（通过Mubadala、MGX）正在利用其能源资源优势大规模投资AI基础设施。沙特阿拉伯的"超越计划"旨在获取先进AI芯片并建设国内AI能力。海湾国家提供廉价的化石燃料电力和数据中心用地，将自己定位为AI计算枢纽。这可能会将全球AI计算的重心从美国和中国转移，在AI地缘政治格局中创造第三极。</p>
+    </div>
+    <div class="card">
+      <h3>3. 能源独立与AI主权</h3>
+      <p>拥有充裕廉价能源的国家在AI发展中具有天然优势。加拿大（水电）、北欧国家（水电+地热）和法国（核电）正在吸引超出比例的AI数据中心投资。缺乏能源资源的国家面临着进口AI计算服务的前景，创造了一种新型的依赖能源的技术主权。这一动态将加剧AI时代能源富裕国家与能源贫乏国家之间的分化。</p>
+    </div>
+  </div>
+
+  <div class="geo-grid">
+    <div class="geo-card us">
+      <h4>美国地缘政治地位</h4>
+      <ul>
+        <li>优势：技术领导力、资本市场、NVIDIA/TSMC芯片主导地位、核电技术</li>
+        <li>劣势：基础设施部署缓慢、关键矿产依赖中国、NIMBY反对、电力建设技术工人短缺</li>
+        <li>变数：公用事业级太阳能+电池+燃气备用为AI提供最快电力路径，但面临政治反对</li>
+        <li>可能结果：美国保持AI领导地位，但面临能源瓶颈，使前沿模型开发比无约束情景延迟1-2年</li>
+      </ul>
+    </div>
+    <div class="geo-card china">
+      <h4>中国地缘政治地位</h4>
+      <ul>
+        <li>优势：基础设施快速部署、煤电基荷、可再生能源制造主导地位、国家电网协调、电网设备国内供应链</li>
+        <li>劣势：芯片出口管制、煤电/碳矛盾、西部水资源短缺、半国有科技部门资本约束</li>
+        <li>变数：国产AI芯片生产（华为昇腾、寒武纪）可缓解半导体约束，尽管成本更高、性能更低</li>
+        <li>可能结果：中国的能源优势部分抵消芯片劣势；中国建设更多数据中心容量但处理器能力较弱</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: Stock Implications -->
+<section class="section" id="stocks">
+  <div class="section-header">
+    <div class="section-number">第08章</div>
+    <h2 class="section-title">股票影响：公用事业、核电、可再生能源与天然气</h2>
+    <p class="section-desc">AI-能源革命正在能源股权领域创造结构性的赢家和输家。我们分析关键行业的投资影响。</p>
+  </div>
+
+  <div class="impact-summary">
+    <div class="impact-box">
+      <div class="sector">公用事业</div>
+      <div class="outlook bullish">看涨</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">AI负荷增长将公用事业前景从停滞转变为结构性增长</div>
+    </div>
+    <div class="impact-box">
+      <div class="sector">核电</div>
+      <div class="outlook bullish">强烈看涨</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">直接受益者：AI需求、政策支持和SMR期权价值</div>
+    </div>
+    <div class="impact-box">
+      <div class="sector">可再生能源</div>
+      <div class="outlook moderately-bullish">温和看涨</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">电量增长强劲，但面临与数据中心的并网竞争</div>
+    </div>
+    <div class="impact-box">
+      <div class="sector">天然气</div>
+      <div class="outlook mixed">混合/偏积极</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">短期可靠性驱动因素；长期被核电/可再生能源+储能取代</div>
+    </div>
+  </div>
+
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>代码</th>
+        <th>公司</th>
+        <th>行业</th>
+        <th>评级</th>
+        <th>投资逻辑</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="stock-ticker">VST</td>
+        <td>Vistra Corp</td>
+        <td>公用事业 / IPP</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">美国IPP中最大的核电运营者；直接AI PPA受益者。PJM和ERCOT的核电资产是优质的AI电源。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">TLN</td>
+        <td>Talen Energy</td>
+        <td>公用事业 / IPP</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">Susquehanna核电站直接为AWS数据中心园区供电。AI表后核电的先驱。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">CEG</td>
+        <td>Constellation Energy</td>
+        <td>核电</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">美国最大的核电运营者。为Microsoft重启三里岛。约21 GW核电容量。纯正AI-核电主题投资标的。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">NRG</td>
+        <td>NRG Energy</td>
+        <td>公用事业 / IPP</td>
+        <td><span class="tag overweight">超配</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">燃气+零售业务受益于ERCOT数据中心增长。德克萨斯州的负荷增长为全美最快。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">DUK</td>
+        <td>Duke Energy</td>
+        <td>受管制公用事业</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">卡罗来纳地区主导性公用事业，夏洛特-罗利走廊有大量数据中心负荷增长。电网投资的监管回收机制健全。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">GEV</td>
+        <td>GE Vernova</td>
+        <td>电网设备 / 核电</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">BWRX-300 SMR开发商。燃气轮机和电网设备制造商。多个AI-能源方向的受益者。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">OKLO</td>
+        <td>Oklo Inc.</td>
+        <td>先进核能</td>
+        <td><span class="tag hold">持有</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">微堆开发商（Sam Altman投资）。高期权价值但技术未经验证，许可时间线不确定。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">SMR</td>
+        <td>NuScale Power</td>
+        <td>SMR开发商</td>
+        <td><span class="tag hold">持有</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">首个NRC批准的SMR设计但犹他项目取消。新的数据中心合作提供期权价值。高风险/回报。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">NEE</td>
+        <td>NextEra Energy</td>
+        <td>可再生能源 / 公用事业</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">全球最大的风能/太阳能开发商。佛罗里达公用事业（FPL）受益于数据中心增长。科技公司的可再生能源PPA需求是结构性的。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">FSLR</td>
+        <td>First Solar</td>
+        <td>太阳能制造</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">美国太阳能组件制造商，拥有技术护城河（CdTe）。AI驱动的可再生能源需求增长直接受益者。IRA法案受益者。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">ETR</td>
+        <td>Entergy</td>
+        <td>受管制公用事业</td>
+        <td><span class="tag buy">买入</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">墨西哥湾沿岸公用事业，拥有核电运营和路易斯安那/德克萨斯地区GW级数据中心管线。</td>
+      </tr>
+      <tr>
+        <td class="stock-ticker">AMZN</td>
+        <td>Amazon (AWS)</td>
+        <td>超大规模云服务商</td>
+        <td><span class="tag overweight">超配</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">承诺1,500亿美元+数据中心资本支出。核电PPA、可再生能源组合。能源战略是竞争护城河。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="analysis-text">
+    <strong>行业层面投资逻辑：</strong> AI-能源主题有利于（1）在负荷增长地区拥有核电运营的公用事业公司，（2）面临多年订单积压的电网设备制造商，（3）服务区域数据中心密集且监管框架有利的受管制公用事业公司，以及（4）具有技术/规模优势的可再生能源开发商。该主题对纯化石燃料发电商（长期被替代风险）和无数据中心曝光的低增长地区公用事业公司不太有利。
+  </p>
+
+  <p class="analysis-text">
+    股票投资逻辑的一个关键风险是监管干预。如果AI驱动的负荷增长导致系统可靠性问题或居民用户电费飙升，公用事业公司将面临政治反弹，可能导致电价冻结、电网分离要求或其他损害回报的监管行动。AI能源使用的政治经济学——数据中心利润归科技公司所有，而电网成本社会化——仍然是一个重大的未解决风险。
+  </p>
+</section>
+
+<!-- Section 9: Climate -->
+<section class="section" id="climate">
+  <div class="section-header">
+    <div class="section-number">第09章</div>
+    <h2 class="section-title">气候变化：AI的双重角色</h2>
+    <p class="section-desc">AI同时加剧和缓解气候变化。这种双重性是AI-能源关系的核心张力，也是最难解决的问题。</p>
+  </div>
+
+  <div class="dual-role">
+    <div class="dual-card problem">
+      <h4>AI作为气候问题</h4>
+      <ul>
+        <li><strong>直接排放：</strong>到2030年，数据中心电力消耗可能达到945 TWh，相当于法国和德国电力消费总量。如果由化石燃料供电（即使部分），这将增加大量碳排放。</li>
+        <li><strong>排放增长：</strong>Microsoft的排放量在2020-2023年间上升了29%，尽管有碳负排放承诺。Google的排放量自2019年以来上升了48%。企业碳目标与AI基础设施扩张存在直接冲突。</li>
+        <li><strong>资源消耗：</strong>数据中心每天消耗300-500万加仑水（蒸发冷却）。在水资源紧张地区，这造成了与农业和社区的竞争。</li>
+        <li><strong>电子废弃物与硬件更替：</strong>GPU集群每3-4年更换一次，产生大量电子废物流。每块GPU含有数百种关键矿物，需要能源密集型的提取过程。</li>
+        <li><strong>反弹效应：</strong>AI硬件的效率提升导致更多AI部署（杰文斯悖论），即使每次计算的能耗下降，总能耗仍在增加。</li>
+        <li><strong>化石燃料锁定：</strong>为满足紧迫的AI电力需求，公用事业公司正在推迟煤电退役并建设新的燃气电厂，可能将化石燃料基础设施锁定数十年。</li>
+      </ul>
+    </div>
+    <div class="dual-card solution">
+      <h4>AI作为气候解决方案</h4>
+      <ul>
+        <li><strong>电网优化：</strong>AI驱动的电网管理可通过提高效率、减少输电损耗和需求侧管理，降低总电力消耗10-15%。仅此一项就可抵消AI直接能源需求的2-3倍。</li>
+        <li><strong>可再生能源整合：</strong>AI将风能/太阳能预测准确率提高30-50%，使更高可再生能源渗透率成为可能而不影响电网稳定性。预测准确率每提高一个百分点，可减少数十亿美元的备用发电需求。</li>
+        <li><strong>聚变加速：</strong>AI正在将聚变开发时间线缩短5-10年。如果聚变在2035-2040年实现商业可行性，将提供几乎无限的无碳基荷电力。</li>
+        <li><strong>气候建模：</strong>AI驱动的气候模型（如Google的GraphCast、NVIDIA的FourCastNet）比传统基于物理的模型快1,000倍，准确度相当或更高，显著改善气候预测和适应能力。</li>
+        <li><strong>碳捕集优化：</strong>AI将直接空气捕集和点源碳捕集的能耗降低20-30%，改善负排放技术的经济性。</li>
+        <li><strong>供应链脱碳：</strong>AI优化物流、工业流程和建筑能源使用，通过间接效应可能减少全球排放4-8%。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="viz-container" style="margin-top:2rem;">
+    <div class="viz-title">AI对气候将是净正面还是净负面影响？（概率评估）</div>
+    <div style="display:flex;justify-content:center;gap:3rem;padding:1rem 0;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:3rem;font-weight:900;color:var(--accent-red);">30%</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">净负面<br>（AI推动更多化石燃料使用）</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:3rem;font-weight:900;color:var(--accent-amber);">25%</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">大致中性<br>（正面/负面影响平衡）</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:3rem;font-weight:900;color:var(--accent-green);">35%</div>
+        <div style="font-size:0.9cm;color:var(--text-muted);">净正面（温和）<br>（AI贡献超过其碳足迹）</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:3rem;font-weight:900;color:var(--accent-cyan);">10%</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">强烈正面<br>（聚变+优化革命）</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="analysis-text">
+    AI对气候的净影响将取决于三个关键变量：（1）为AI数据中心供电的电网碳强度，（2）AI驱动的效率改进在更广泛能源系统中的规模，以及（3）AI是否加速或延迟聚变和先进地热等下一代清洁能源技术的部署。
+  </p>
+
+  <p class="analysis-text">
+    我们的核心情景（35%概率）是，到2035年AI对气候将是<strong>温和的净正面</strong>影响。AI为能源系统带来的效率提升和清洁能源技术的加速将超过AI的直接能源消耗。然而，这一结果并非确定无疑，需要审慎的政策干预来确保AI的能源需求由清洁能源而非化石能源满足。
+  </p>
+</section>
+
+<!-- Section 10: Timeline -->
+<section class="section" id="timeline">
+  <div class="section-header">
+    <div class="section-number">第10章</div>
+    <h2 class="section-title">2025-2035年时间线预测</h2>
+    <p class="section-desc">我们对未来十年AI-能源关系关键里程碑的预测，附每项预测的置信度评估。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2025</div>
+      <div class="timeline-content">
+        <h4>AI能源消耗突破500 TWh</h4>
+        <p>全球数据中心电力消耗超过500 TWh。多个1 GW+数据中心园区宣布建设。首批核电-数据中心PPA签署。电网并网排队创历史新高。</p>
+        <div class="confidence-meter">
+          <div class="confidence-bar"><div class="confidence-fill high" style="width: 95%"></div></div>
+          <span class="confidence-label">95% 置信度</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2026-2027</div>
+      <div class="timeline-content">
+        <h4>电网约束成为硬性限制</h4>
+        <p>PJM、MISO和其他ISO的并网等待时间实质性地延迟了数据中心建设。变压器和设备短缺持续。公用事业公司申请监管批准多年的电网投资计划。首批AI专用SMR建设许可提交。AI推理能耗超过训练能耗。</p>
+        <div class="confidence-meter">
+          <div class="confidence-bar"><div class="confidence-fill high" style="width: 90%"></div></div>
+          <span class="confidence-label">90% 置信度</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2028-2029</div>
+      <div class="timeline-content">
+        <h4>核电动能积聚</h4>
+        <p>三里岛重启投入运营。首个先进核能项目（Natrium或BWRX-300）为AI数据中心破土动工。中国新增超过10 GW核电容量。全球AI能源消耗达到约750 TWh。中东首个GW级AI园区宣布建设。</p>
+        <div class="confidence-meter">
+          <div class="confidence-bar"><div class="confidence-fill medium" style="width: 75%"></div></div>
+          <span class="confidence-label">75% 置信度</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2030-2031</div>
+      <div class="timeline-content">
+        <h4>美国能源改革与首批SMR投运</h4>
+        <p>重大联邦许可改革立法通过（经过多次尝试）。首批AI数据中心SMR开始运行。全球数据中心电力消耗接近1,000 TWh。AI驱动的电网优化成为大多数ISO市场的标准实践。AI的碳影响成为重大政治议题。聚变能在商业规模示范项目中实现Q>1。</p>
+        <div class="confidence-meter">
+          <div class="confidence-bar"><div class="confidence-fill medium" style="width: 60%"></div></div>
+          <span class="confidence-label">60% 置信度</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2033-2035</div>
+      <div class="timeline-content">
+        <h4>AI-能源系统转型</h4>
+        <p>AI的间接气候效益（电网效率、工业优化、聚变进展）在净碳指标上开始明显超过直接能源消耗。为AI服务的核电容量全球超过40 GW。中国的能源基础设施优势在缺乏半导体突破的情况下，体现为持续的AI计算优势。首个商业聚变电站宣布建设。随着效率提升和推理的地理分布赶上需求，全球数据中心需求增长开始趋于平稳。</p>
+        <div class="confidence-meter">
+          <div class="confidence-bar"><div class="confidence-fill low" style="width: 45%"></div></div>
+          <span class="confidence-label">45% 置信度</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prediction-grid" style="margin-top:3rem;">
+    <div class="prediction-card">
+      <div class="year">2025-2027</div>
+      <div class="prediction-text"><strong>高置信度预测：</strong>数据中心能源消耗超过500 TWh。电网并网延迟成为AI基础设施的主要制约。AI推理能耗超过训练。变压器短缺持续。核电-数据中心PPA成为标准。公用事业公司提交重大电网升级费率申请。</div>
+    </div>
+    <div class="prediction-card">
+      <div class="year">2028-2030</div>
+      <div class="prediction-text"><strong>中高置信度：</strong>三里岛重启投入运营。首个AI用SMR开工建设。美国许可改革通过。全球数据中心电力约1,000 TWh。AI驱动的电网优化成为标准。中东崛起为AI计算枢纽。AI的碳影响成为重大政治议题。</div>
+    </div>
+    <div class="prediction-card">
+      <div class="year">2030-2032</div>
+      <div class="prediction-text"><strong>中等置信度：</strong>首批AI用SMR投入运营。聚变Q>1在商业示范中实现。中国的能源优势部分弥补芯片差距。海湾国家运营超过5 GW AI计算容量。AI对气候的净影响开始可辨认为正面或负面。</div>
+    </div>
+    <div class="prediction-card">
+      <div class="year">2033-2035</div>
+      <div class="prediction-text"><strong>低-中等置信度：</strong>AI对气候的净影响明显正面。超过40 GW核电服务AI。首个商业聚变电站宣布。数据中心需求增长趋于平稳。中国的能源基础设施优势成为结构性AI优势（如果芯片约束得到解决）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 11: Summary -->
+<section class="section" style="border-bottom:none;">
+  <div class="section-header">
+    <div class="section-number">执行摘要</div>
+    <h2 class="section-title">关键结论</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+    <div class="card">
+      <h3 style="color:var(--accent-blue);">1. 能源即新的算力</h3>
+      <p>AI进步的边际约束正在从晶体管转向兆瓦。能够战略性地获取低成本、可靠电力的公司和国家将在AI领域拥有结构性优势。能源战略即AI战略。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent-green);">2. 核能回归——AI功不可没</h3>
+      <p>AI对全天候无碳电力的需求催化了仅靠气候政策无法实现的核能复兴。科技-核能联盟是这十年来最具深远意义的能源发展。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent-amber);">3. 中国的基础设施优势真实存在</h3>
+      <p>中国以比美国快2-3倍的速度部署电力基础设施的能力是AI竞赛中的一个重要优势。然而，这一优势取决于通过国产芯片解决半导体供应约束。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent-purple);">4. 电网容量比发电能力更重要</h3>
+      <p>AI电力的硬性约束不是发电容量不足，而是输电和并网基础设施不足。10-15年的输电建设时间线与AI的增长轨迹不相容。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent-red);">5. AI的气候影响并非预先注定</h3>
+      <p>AI对气候是净正面还是净负面影响，取决于关于电网碳强度和清洁能源投资的有意政策选择。确保积极结果的时间窗口是未来3-5年。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent-cyan);">6. 新一轮投资超级周期</h3>
+      <p>AI-能源关系正在驱动一个横跨公用事业、核电、电网设备、可再生能源和天然气的数万亿美元资本周期。这是自电气化以来能源领域最重要的投资主题。</p>
+    </div>
+  </div>
+
+  <div class="viz-container">
+    <div class="viz-title">能源占AI总拥有成本的比例（预测）</div>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">2024</span>
+        <div class="bar-track">
+          <div class="bar-fill blue" style="width: 18%" data-value="~8%"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2027</span>
+        <div class="bar-track">
+          <div class="bar-fill cyan" style="width: 35%" data-value="~15%"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2030</span>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width: 55%" data-value="~25%"></div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">2035</span>
+        <div class="bar-track">
+          <div class="bar-fill amber" style="width: 70%" data-value="~30%+"></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:1rem;">能源占数据中心总拥有成本（含IT设备、设施和电力）的百分比。作者预测。</p>
+  </div>
+</section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>AI与能源革命: 能源行业分析师视角</p>
+  <p>由能源行业分析团队编制 &middot; 2026年5月</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;">
+    本报告仅供信息参考，不构成投资建议。<br>
+    数据来源: IEA, Goldman Sachs, McKinsey, BNEF, S&P Global, EIA, NERC, 作者分析与预测。
+  </p>
+</footer>
+
+</body>
+</html>

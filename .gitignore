@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+\#*\#
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Claude
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

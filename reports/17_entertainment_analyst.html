@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与娱乐产业变革: 娱乐媒体分析师视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #22223a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #9090a8;
+    --text-accent: #c0c0ff;
+    --accent-1: #6c5ce7;
+    --accent-2: #00cec9;
+    --accent-3: #fd79a8;
+    --accent-4: #fdcb6e;
+    --accent-5: #e17055;
+    --accent-6: #00b894;
+    --accent-7: #a29bfe;
+    --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    --gradient-2: linear-gradient(135deg, #00cec9, #00b894);
+    --gradient-3: linear-gradient(135deg, #fd79a8, #e17055);
+    --gradient-4: linear-gradient(135deg, #fdcb6e, #e17055);
+    --shadow: 0 4px 30px rgba(0,0,0,0.4);
+    --border-radius: 16px;
+    --border-color: rgba(255,255,255,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Particle background */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 80px 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,92,231,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(0,206,201,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 100px;
+    background: rgba(108,92,231,0.15);
+    border: 1px solid rgba(108,92,231,0.3);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-7);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #e8e8f0 0%, #a29bfe 40%, #6c5ce7 70%, #00cec9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 24px);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-meta .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-1);
+    display: inline-block;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .scroll-indicator .arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(45deg);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Section styles */
+  section {
+    padding: 100px 0;
+    position: relative;
+  }
+
+  .section-header {
+    margin-bottom: 60px;
+  }
+
+  .section-number {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-1);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .section-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    font-weight: 300;
+  }
+
+  /* Cards grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 32px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .card .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  .tag-purple { background: rgba(108,92,231,0.15); color: var(--accent-7); }
+  .tag-teal { background: rgba(0,206,201,0.15); color: var(--accent-2); }
+  .tag-pink { background: rgba(253,121,168,0.15); color: var(--accent-3); }
+  .tag-yellow { background: rgba(253,203,110,0.15); color: var(--accent-4); }
+  .tag-orange { background: rgba(225,112,85,0.15); color: var(--accent-5); }
+  .tag-green { background: rgba(0,184,148,0.15); color: var(--accent-6); }
+
+  /* Full width card */
+  .full-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 32px;
+  }
+
+  .full-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .full-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .full-card p:last-child { margin-bottom: 0; }
+
+  /* Data visualization - charts */
+  .chart-container {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 32px;
+  }
+
+  .chart-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+    color: var(--text-primary);
+  }
+
+  /* Horizontal bar chart */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bar-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .bar-label {
+    min-width: 140px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 14px;
+    position: relative;
+    transition: width 1.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .bar-fill.purple { background: linear-gradient(90deg, #6c5ce7, #a29bfe); }
+  .bar-fill.teal { background: linear-gradient(90deg, #00cec9, #00b894); }
+  .bar-fill.pink { background: linear-gradient(90deg, #fd79a8, #e17055); }
+  .bar-fill.yellow { background: linear-gradient(90deg, #fdcb6e, #e17055); }
+  .bar-fill.blue { background: linear-gradient(90deg, #0984e3, #74b9ff); }
+  .bar-fill.green { background: linear-gradient(90deg, #00b894, #55efc4); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 32px;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 0 2px var(--accent-1);
+  }
+
+  .timeline-dot.teal { box-shadow: 0 0 0 2px var(--accent-2); }
+  .timeline-dot.pink { box-shadow: 0 0 0 2px var(--accent-3); }
+  .timeline-dot.yellow { box-shadow: 0 0 0 2px var(--accent-4); }
+  .timeline-dot.orange { box-shadow: 0 0 0 2px var(--accent-5); }
+
+  .timeline-year {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-1);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .timeline-item.teal .timeline-year { color: var(--accent-2); }
+  .timeline-item.pink .timeline-year { color: var(--accent-3); }
+  .timeline-item.yellow .timeline-year { color: var(--accent-4); }
+  .timeline-item.orange .timeline-year { color: var(--accent-5); }
+
+  .timeline-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Confidence meter */
+  .confidence-meter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .confidence-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+    max-width: 200px;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+
+  .confidence-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 60px;
+  }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    .bar-label { min-width: 100px; font-size: 11px; }
+    .hero h1 { font-size: 32px; }
+    section { padding: 60px 0; }
+    .full-card { padding: 24px; }
+    .chart-container { padding: 24px; }
+  }
+
+  /* Doughnut chart CSS */
+  .donut-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .donut {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .donut-label {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-primary);
+  }
+
+  .donut-label .big {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .donut-legend-item .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+  }
+
+  .data-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .data-table .highlight {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-2), transparent);
+    margin: 40px 0;
+    opacity: 0.3;
+  }
+
+  /* Footer */
+  footer {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  footer a { color: var(--accent-7); text-decoration: none; }
+
+  /* Quote block */
+  .quote-block {
+    border-left: 3px solid var(--accent-1);
+    padding: 24px 32px;
+    margin: 32px 0;
+    background: rgba(108,92,231,0.04);
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+  }
+
+  .quote-block p {
+    color: var(--text-accent);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .quote-block .attribution {
+    margin-top: 12px;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Stock ticker */
+  .ticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .ticker-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .ticker-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .ticker-symbol {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .ticker-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .ticker-impact {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .impact-high { background: rgba(0,184,148,0.15); color: var(--accent-6); }
+  .impact-medium { background: rgba(253,203,110,0.15); color: var(--accent-4); }
+  .impact-watch { background: rgba(108,92,231,0.15); color: var(--accent-7); }
+  .impact-risk { background: rgba(253,121,168,0.15); color: var(--accent-3); }
+
+  /* Confidence circle visualization */
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .confidence-row:last-child { border-bottom: none; }
+
+  .conf-label {
+    min-width: 200px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .conf-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .conf-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .conf-pct {
+    min-width: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* AI pulse animation on hero */
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.1; }
+    100% { transform: scale(1); opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">娱乐与媒体行业报告</div>
+  <h1>AI与娱乐产业变革<br>娱乐媒体分析师视角</h1>
+  <p class="hero-sub">
+    人工智能与娱乐的融合正在重塑好莱坞、游戏、音乐、社交媒体以及中美两国的创作者经济。本报告分析了正在进行的行业变革，并预测其到2035年的发展轨迹。
+  </p>
+  <div class="hero-meta">
+    <span><span class="dot" style="background:var(--accent-1)"></span> 娱乐媒体分析师</span>
+    <span><span class="dot" style="background:var(--accent-2)"></span> 2026年5月</span>
+    <span><span class="dot" style="background:var(--accent-4)"></span> 十年展望</span>
+    <span><span class="dot" style="background:var(--accent-3)"></span> 美国与中国覆盖</span>
+  </div>
+  <div class="scroll-indicator">
+    向下滚动
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- EXECUTIVE SUMMARY -->
+<section>
+  <div class="section-header">
+    <span class="section-number">执行摘要</span>
+    <h2 class="section-title">AIGC革命已经到来</h2>
+    <p class="section-subtitle">
+      人工智能已不再是娱乐行业中的投机性力量。到2026年，AI生成内容（AIGC）已成为所有主要媒体垂直领域的基础技术——从好莱坞的前期制作到实时游戏渲染和社交媒体内容创作。全球AI在媒体与娱乐市场的规模预计到2030年将突破1000亿美元，年复合增长率超过25%。
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">&#x1F3AC;</span>
+      <h3>好莱坞制作</h3>
+      <p>AI现已深度嵌入剧本分析、故事板制作、VFX渲染和后期制作。超过60%的大型制片厂设立了专门的AI战略团队。生成式视频工具正在接近广播级画质输出，将某些重特效镜头的制作周期压缩了40%-60%。</p>
+      <span class="tag tag-purple">制作</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3AE;</span>
+      <h3>游戏产业变革</h3>
+      <p>程序化内容生成、AI驱动的NPC行为和实时资产创建正在重塑游戏开发。主流引擎（Unity、Unreal）已内置AI辅助工具。全球游戏市场价值超过2500亿美元，AI使开发成本降低30%-50%，同时催生了全新的游戏范式。</p>
+      <span class="tag tag-teal">游戏</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F4F1;</span>
+      <h3>社交媒体与创作者经济</h3>
+      <p>拥有数百万粉丝的AI网红、算法化内容工厂和个性化视频生成正在改变社交平台格局。估值2500亿美元的创作者经济面临一个悖论：AI让任何人都能制作专业级内容，但同时可能贬低人类创作的价值。</p>
+      <span class="tag tag-pink">社交</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3B5;</span>
+      <h3>音乐产业</h3>
+      <p>Suno、Udio以及主要唱片公司合作的AI音乐生成工具已生产出数千首商业发行的歌曲。版权争议持续升级。人类创作与AI生成音乐之间的界限日益模糊，对流媒体版税和艺术家报酬产生了深远影响。</p>
+      <span class="tag tag-yellow">音乐</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F30D;</span>
+      <h3>中国AIGC生态系统</h3>
+      <p>中国已经构建了一个并行的AIGC生态，拥有快手可灵（Kling）、字节跳动即梦（Jimeng）和百度文心一言（ERNIE）等平台。监管框架侧重于内容管控和"社会主义核心价值观"。中国在AI生成的短视频和直播领域处于领先地位，并拥有独特的变现模式。</p>
+      <span class="tag tag-orange">中国</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x2696;&#xFE0F;</span>
+      <h3>版权与法律前沿</h3>
+      <p>来自《纽约时报》、Getty Images、作家和艺术家等的重大诉讼正在塑造法律格局。美国版权局已发布关于AI生成作品的指导意见。合理使用、训练数据权利和人格权等问题尚未解决。预计2027-2028年将出台相关立法。</p>
+      <span class="tag tag-green">法律</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET DATA VISUALIZATION -->
+<section>
+  <div class="section-header">
+    <span class="section-number">市场情报</span>
+    <h2 class="section-title">AI在媒体与娱乐领域的数据概览</h2>
+    <p class="section-subtitle">市场规模预测、采用率和各娱乐细分领域的板块分析。</p>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">全球AI在媒体与娱乐市场的细分领域（2030年预测，十亿美元）</div>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">游戏</span>
+        <div class="bar-track">
+          <div class="bar-fill purple" style="width: 85%;">$340亿</div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">视频/影视制作</span>
+        <div class="bar-track">
+          <div class="bar-fill teal" style="width: 70%;">$280亿</div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">社交媒体与广告</span>
+        <div class="bar-track">
+          <div class="bar-fill pink" style="width: 65%;">$260亿</div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">音乐与音频</span>
+        <div class="bar-track">
+          <div class="bar-fill yellow" style="width: 40%;">$160亿</div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">新闻与出版</span>
+        <div class="bar-track">
+          <div class="bar-fill blue" style="width: 30%;">$120亿</div>
+        </div>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">虚拟网红与虚拟形象</span>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width: 25%;">$100亿</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--text-secondary);">来源：行业分析师估算，2025-2026年。预计2030年市场总量约为1260亿美元。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-container">
+      <div class="chart-title">各娱乐垂直领域AI采用率（2026年）</div>
+      <div class="bar-chart">
+        <div class="bar-item">
+          <span class="bar-label">流媒体（推荐系统）</span>
+          <div class="bar-track">
+            <div class="bar-fill purple" style="width: 95%;">95%</div>
+          </div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">社交媒体内容推荐</span>
+          <div class="bar-track">
+            <div class="bar-fill teal" style="width: 92%;">92%</div>
+          </div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">游戏开发</span>
+          <div class="bar-track">
+            <div class="bar-fill pink" style="width: 72%;">72%</div>
+          </div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">音乐制作</span>
+          <div class="bar-track">
+            <div class="bar-fill yellow" style="width: 58%;">58%</div>
+          </div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">电影VFX/后期制作</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 65%;">65%</div>
+          </div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">剧本创作</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 35%;">35%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">行业情绪：AI对就业的影响</div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:20px 0;">
+        <div class="confidence-row">
+          <span class="conf-label">VFX艺术家与动画师</span>
+          <div class="conf-track"><div class="conf-fill" style="width:78%;background:linear-gradient(90deg,#6c5ce7,#a29bfe);"></div></div>
+          <span class="conf-pct" style="color:var(--accent-7);">78%</span>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">配音演员</span>
+          <div class="conf-track"><div class="conf-fill" style="width:65%;background:linear-gradient(90deg,#00cec9,#00b894);"></div></div>
+          <span class="conf-pct" style="color:var(--accent-2);">65%</span>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">音乐作曲人</span>
+          <div class="conf-track"><div class="conf-fill" style="width:55%;background:linear-gradient(90deg,#fd79a8,#e17055);"></div></div>
+          <span class="conf-pct" style="color:var(--accent-3);">55%</span>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">游戏设计师</span>
+          <div class="conf-track"><div class="conf-fill" style="width:45%;background:linear-gradient(90deg,#fdcb6e,#e17055);"></div></div>
+          <span class="conf-pct" style="color:var(--accent-4);">45%</span>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">作家与编剧</span>
+          <div class="conf-track"><div class="conf-fill" style="width:52%;background:linear-gradient(90deg,#0984e3,#74b9ff);"></div></div>
+          <span class="conf-pct" style="color:#74b9ff;">52%</span>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">营销与发行</span>
+          <div class="conf-track"><div class="conf-fill" style="width:35%;background:linear-gradient(90deg,#00b894,#55efc4);"></div></div>
+          <span class="conf-pct" style="color:#55efc4;">35%</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:8px;">预计到2030年将出现重大岗位流失的行业专业人士占比。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOLLYWOOD & AI -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第一章</span>
+    <h2 class="section-title">好莱坞与AI：新的制作范式</h2>
+    <p class="section-subtitle">从预可视化到最终剪辑，人工智能正在从根本上重构电影和电视的制作方式。</p>
+  </div>
+
+  <div class="full-card">
+    <h3>制作流程的再造</h3>
+    <p>好莱坞与AI的关系既是机遇驱动也是防御性的。2023年美国编剧工会（WGA）和演员工会（SAG-AFTRA）的罢工是一个分水岭，AI保护条款成为工会合同的核心内容。然而到2026年，大多数主要制片厂已悄然将AI整合到其制作流程中，意识到这一竞争优势过于重要而无法忽视。</p>
+    <p><strong>前期制作：</strong>AI工具现在可以分析剧本的商业可行性、角色弧光和对话质量。制片厂高管使用预测模型评估票房潜力，准确率达到70%-80%。故事板制作已被生成式视频工具彻底改变，这些工具可以在数小时而非数周内生成逐镜头的可视化预览。</p>
+    <p><strong>制作：</strong>片场AI系统负责实时调色，由《曼达洛人》的StageCraft开创的虚拟制作已成为行业标准。Sora及其竞品视频生成模型（可灵Kling、Gen-3、Pika）被用于概念设计、背景板甚至短视频内容。主要制片厂报告预可视化时间减少了30%-50%。</p>
+    <p><strong>后期制作：</strong>AI驱动的VFX渲染、自动抠像和基于Deepfake的配音/本地化已将后期制作周期缩短高达60%。曾经成本高昂的手工去老化技术现在基本实现AI自动化。音频后期制作使用AI进行对白清理、ADR拟音录制和音效生成。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="full-card">
+      <h3>对创意劳动力的影响</h3>
+      <p>WGA合同中"未经人类监督不得由AI进行写作或改写"的条款是一项里程碑式的保护，但执行仍然面临挑战。制片厂现在常规性地使用AI进行多版剧本的"预写"，再由人类编剧进行精修。据行业估计，自2023年以来编剧室的职位数量已下降约15%-20%。</p>
+      <p>对视觉特效的影响更为严重。AI工具可以生成以前需要20-30名艺术家团队工作数月的VFX镜头。主要的VFX公司已经进行了重组，一些公司报告在同等产出下艺术家团队规模缩小了40%。剩余岗位越来越需要同时掌握AI工具技能和传统技能。</p>
+      <p>配音行业面临尤为严重的冲击：AI声音克隆已达到近乎完美的保真度。虽然SAG-AFTRA的合同要求AI语音使用需获得同意和补偿，但独立制作和国际市场基本上仍处于无监管状态。</p>
+      <span class="tag tag-pink">劳动力影响：高</span>
+    </div>
+    <div class="full-card">
+      <h3>新的创作可能性</h3>
+      <p>AI不仅仅是一种降本工具。导演和剧集统筹正在探索真正全新的创作领域。生成式视频允许在制作过程中实时修改剧本。个性化或"互动式"电影体验——AI根据观众偏好调整叙事元素——正在由多家流媒体平台积极开发中。</p>
+      <p>独立电影制作人现在能够获得曾经只有大预算制片厂才能独享的VFX能力。2026年的一部微预算电影可以实现十年前需要5000万美元以上预算才能达到的视觉质量。这种民主化正在引发内容数量的爆炸式增长，但可发现性仍然是瓶颈。</p>
+      <p>"AI电影摄影"这一术语已进入行业词汇，2025-2026年的多个电影节参赛作品将AI生成的场景与传统镜头并列展示。关于AI辅助电影是否有资格参与传统奖项评选的争论仍在继续，美国电影艺术与科学学院已在2025年制定了新的指导方针。</p>
+      <span class="tag tag-teal">创意潜力：显著</span>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"AI不会取代电影制作人，但使用AI的电影制作人将取代那些不使用AI的人。问题不在于是否采用这些工具，而在于如何将艺术意图和人类叙事保持在创作过程的核心。"</p>
+    <div class="attribution">——某大型制片厂AI战略简报会高管，2025年</div>
+  </div>
+</section>
+
+<!-- GAMING -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第二章</span>
+    <h2 class="section-title">游戏：AI的天然试验场</h2>
+    <p class="section-subtitle">价值2500亿美元的游戏行业的独特地位使其能从AI中获益，应用涵盖了游戏创作和体验的各个方面。</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">&#x1F3E0;</span>
+      <h3>程序化内容生成</h3>
+      <p>AI程序化生成整个游戏世界、任务线、对话和资产。像《无人深空》这样的游戏是早期先驱；如今的AI PCG（程序化内容生成）可以根据单个玩家的行为创建定制关卡、纹理和叙事分支。开发工作室报告在AI辅助下世界构建速度提高了40%-60%。</p>
+      <span class="tag tag-purple">PCG</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F916;</span>
+      <h3>智能NPC与对话</h3>
+      <p>大语言模型驱动NPC进行自然对话，记住玩家的互动行为，并展现出涌现行为。像《上古卷轴VI》和主要发行商即将推出的游戏都集成了LLM驱动的对话系统。玩家现在可以自由输入或说出内容与NPC交流，而非从预设选项中选择。</p>
+      <span class="tag tag-teal">NPC</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3B2;</span>
+      <h3>游戏设计与测试</h3>
+      <p>AI代理24/7全天候进行游戏测试，识别人工测试员可能遗漏的漏洞、平衡问题和边缘情况。游戏设计师利用AI快速原型化游戏机制，生成并测试数百种变体。AI驱动的分析技术精确追踪玩家参与度和流失率，使运维团队能够实时调整内容。</p>
+      <span class="tag tag-pink">开发工具</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F4F9;</span>
+      <h3>UGC与模组创作革命</h3>
+      <p>AI赋能玩家创建自己的内容：通过自然语言提示生成自定义皮肤、武器、关卡甚至完整的游戏模式。Roblox、Minecraft和Fortnite的UGC生态系统正在整合AI创作工具。用户生成内容本已是数十亿美元的细分领域，在AI辅助下正在扩展3-5倍。</p>
+      <span class="tag tag-yellow">UGC</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F504;</span>
+      <h3>实时资产生成</h3>
+      <p>AI在玩家探索过程中实时生成纹理、3D模型和动画。这种"无限细节"模式意味着没有两次游戏体验是完全相同的。NVIDIA的DLSS和神经渲染技术结合生成式AI，正在推动实现完全动态、照片级逼真的游戏世界，能够对玩家行为做出实时响应。</p>
+      <span class="tag tag-orange">渲染</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3C6;</span>
+      <h3>中国游戏AI的主导地位</h3>
+      <p>中国游戏巨头腾讯、网易和米哈游正在AI游戏开发领域投入数十亿美元。腾讯的AI实验室以工业级规模生产游戏资产。米哈游在《原神》和《崩坏：星穹铁道》等作品中的"AI驱动叙事"方法为鲜活游戏世界设立了新标准。中国的移动游戏AI市场是全球最大的。</p>
+      <span class="tag tag-green">中国</span>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>"永恒游戏"范式</h3>
+    <p>AI对游戏最深远的影响可能是"永恒游戏"的出现——通过AI生成内容、任务、角色和叙事而无限演变的鲜活世界。相较于发布有限的扩展包，工作室可以部署AI系统持续创造为每位玩家量身定制的新体验。这将商业模式从按份销售转变为持续的订阅和小额交易收入，同时AI将内容创作的边际成本降至接近为零。</p>
+    <p>对价值900亿美元的移动游戏市场的影响尤为显著。AI实现了超个性化游戏体验、动态难度调整和自动化的持续运营，使玩家保持多年的参与度。中国的抖音等平台已经集成了由实时AI内容生成驱动的小游戏，创造了一种全新的"流媒体游戏"类别，游戏内容本身即为即时生成。</p>
+    <p>然而，关于AI可能使游戏设计同质化的担忧正在加剧。随着所有工作室都能使用类似的AI工具，游戏开始趋于相似的风险客观存在。成功的将是那些将AI效率与独特的创意愿景以及AI自身无法发明的新型游戏机制相结合的工作室。</p>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA & CREATOR ECONOMY -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第三章</span>
+    <h2 class="section-title">社交媒体、AI网红与创作者经济悖论</h2>
+    <p class="section-subtitle">AI正在同时推动内容创作的民主化和威胁创作者经济的基础。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="full-card">
+      <h3>AI网红的崛起</h3>
+      <p>虚拟网红——具有精心设计的外貌、个性和发帖计划的AI生成角色——已经成为主流。领先的例子包括Lil Miquela（Instagram粉丝超过150万）、Lu do Magalu以及中国的阿YAYi（首年收入超过800万美元），它们代表了数字人才的新类别。到2026年，估计有5%-8%的网红营销支出流向AI生成的创作者，预计到2030年将达到15%-20%。</p>
+      <p>品牌青睐AI网红的理由是它们具有完美的可靠性（没有丑闻、不会疲劳、无需重新谈判合同）、全天候可用性和完全的创作控制权。维护一个顶级AI网红的成本约为人类网红的20%-30%。中国的生态系统尤为激进，已有完整的AI网红"经纪公司"在抖音、快手和小红书上管理虚拟人才组合。</p>
+      <p>人类创作者面临着不平等的竞争环境。虽然AI网红无法取代顶级创作者与观众建立的真诚联系，但它们在产品展示、生活方式内容和信息性垂直领域具有有效竞争力。</p>
+      <span class="tag tag-pink">颠覆程度：中高</span>
+    </div>
+    <div class="full-card">
+      <h3>算法推荐与内容工厂</h3>
+      <p>社交媒体平台一直使用AI进行推荐；2026年的不同之处在于，AI现在生成了被推荐内容的重要部分。TikTok的算法是有史以来最复杂的推荐系统，正在被各大平台复制和扩展。YouTube、Instagram和抖音现在不仅使用AI来推荐内容，还用于建议剪辑、生成缩略图、撰写标题甚至创建短视频变体。</p>
+      <p>"内容工厂"模式——AI生成数千个视频变体，在受众中进行A/B测试，并根据参与度数据迭代——已成为大规模媒体运营的标准。新闻机构、体育联盟和娱乐品牌使用AI以工业级规模制作个性化视频回顾、精彩集锦和宣传内容。</p>
+      <p>负面效应是算法化的同质化。随着所有创作者都为相同的AI驱动参与度指标进行优化，内容变得越来越模式化。平台理论家警告会出现"AI内容单一文化"，真正的新颖性反而会受到为已验证模式优化的推荐系统的惩罚。</p>
+      <span class="tag tag-yellow">算法影响：全面渗透</span>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>创作者经济悖论：民主化与价值贬损并存</h3>
+    <p>创作者经济面临一个根本性的紧张关系。一方面，AI工具大幅降低了进入门槛：一个借助AI辅助的创作者现在可以制作出十年前需要一个五人团队才能完成的视频内容、音乐、写作和艺术作品。这种民主化是真实而强大的，使得多元化的声音能够参与媒体制作。</p>
+    <p>另一方面，同样的动态使每个内容市场都面临供给过剩。随着制作成本趋近于零，单条内容的价值下降。社交平台上的广告费率面临压力，因为AI生成的内容稀释了库存质量。订阅疲劳正在显现，消费者被超出其消费能力的内容所淹没。</p>
+    <p>在这种环境中能够蓬勃发展的是那些提供AI无法复制的东西的创作者：真诚的个人视角、社区、信任、实时互动和独特专长。"AI免疫"的创作者细分领域——包括个人辅导、真实互动的直播、小众专长社区以及线上线下混合体验——可以获得溢价参与度和收入。</p>
+  </div>
+</section>
+
+<!-- CHINA AIGC ECOSYSTEM -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第四章</span>
+    <h2 class="section-title">中国AIGC生态系统：一个并行的世界</h2>
+    <p class="section-subtitle">中国已经构建了一个独特的AIGC生态系统，拥有独特的平台、监管框架和市场动态，与西方存在根本性差异。</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">&#x1F4F1;</span>
+      <h3>可灵与抖音视频AI</h3>
+      <p>快手的可灵AI视频生成器和字节跳动的抖音AI工具引领着中国的生成式视频市场。可灵在2024年发布时展示了与Sora质量相当的视频生成能力，其优势在于可对中国用户公开使用。这些平台与短视频生态系统深度整合，使创作者能够在抖音和快手应用内直接生成视频片段。</p>
+      <span class="tag tag-orange">可灵</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F50D;</span>
+      <h3>百度文心一言与LLM生态系统</h3>
+      <p>百度的文心一言4.5、阿里巴巴的通义千问和腾讯的混元大模型构成了中国大语言模型格局的基础。已有超过200个大语言模型获得中国监管机构批准。这些模型为国内娱乐、教育和广告领域的AIGC应用提供支持，仅2025年AI总投资就超过500亿美元。</p>
+      <span class="tag tag-green">大语言模型</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3C6;</span>
+      <h3>AI与中国游戏主导地位</h3>
+      <p>腾讯和网易的AI驱动游戏开发管道以前所未有的速度生产内容。米哈游在《原神》和《绝区零》中使用AI进行叙事生成和角色设计，树立了行业标杆。中国的游戏市场（450亿美元以上）是世界上AI整合程度最高的市场，监管审批取决于AI内容安全系统。</p>
+      <span class="tag tag-purple">游戏</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F3A4;</span>
+      <h3>AI直播与虚拟偶像</h3>
+      <p>价值500亿美元以上的中国直播生态系统已全面拥抱AI。虚拟主播（由AI驱动的虚拟形象主持直播带货活动）在淘宝、抖音和快手上24/7不间断运营。洛天依和A-SOUL等顶级虚拟偶像拥有数百万受众。AI配音和实时翻译使中国主播能够无缝触达全球观众。</p>
+      <span class="tag tag-pink">直播</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F6A8;</span>
+      <h3>监管框架</h3>
+      <p>中国于2023-2024年建立的AIGC法规要求所有AI生成内容必须标注、接受内容安全审查并符合"社会主义核心价值观"。生成式AI服务必须向国家互联网信息办公室（CAC）备案。监管环境虽然具有限制性，但提供了明确的规则，使合规企业能够在确定性的环境中运营。</p>
+      <span class="tag tag-yellow">监管</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#x1F310;</span>
+      <h3>全球雄心与出海</h3>
+      <p>中国AIGC平台正在通过合作伙伴关系和国际版本进行全球扩张。字节跳动的CapCut（内置AI编辑工具）、可灵的国际扩展以及腾讯的全球游戏投资正将中国的AIGC能力带到全球。中国AI内容审核技术的输出本身正在成为一项重要业务。</p>
+      <span class="tag tag-teal">全球化</span>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"中国的AIGC战略不是取代人类创造力，而是扩大内容生产规模，以满足移动优先、短视频主导的媒体生态系统需求。中国平台所需的内容量如此巨大，以至于AI生成不是可选项——而是必需品。"</p>
+    <div class="attribution">——北京，技术政策分析师，2025年</div>
+  </div>
+</section>
+
+<!-- COPYRIGHT & LEGAL -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第五章</span>
+    <h2 class="section-title">版权、知识产权与塑造AI娱乐的法律之战</h2>
+    <p class="section-subtitle">娱乐史上最具深远影响的法律大战正在进行中，其结果将决定未来数十年AI娱乐经济的结构。</p>
+  </div>
+
+  <div class="full-card">
+    <h3>重大案件</h3>
+    <p><strong>《纽约时报》诉OpenAI/Microsoft（2023年至今）：</strong>这一里程碑式的版权案件指控OpenAI未经许可使用数百万篇《纽约时报》文章训练ChatGPT。预计2027年作出裁决。结果将为使用受版权保护的材料进行训练是否构成合理使用或侵权树立先例。原告胜诉可能要求支付许可费，从而从根本上改变AI的经济模式。被告胜诉则可能加速AI在媒体领域的应用。</p>
+    <p><strong>Getty Images诉Stability AI（2023年至今）：</strong>首个重大视觉版权案件。Getty指控Stability AI的Stable Diffusion在数百万张受版权保护的图像上进行了未经许可的训练。英国和美国法院正在审理并行案件。和解谈判表明可能会形成许可框架，Getty已推出其自有授权的AI图像生成器。</p>
+    <p><strong>作家协会集体诉讼：</strong>包括乔治·R·R·马丁、约翰·格里森和茱迪·皮考特在内的多位作家发起了多起集体诉讼，指控AI训练数据侵犯版权。结果可能为作家参与AI训练数据集建立选择加入/退出框架。</p>
+    <p><strong>唱片行业诉讼：</strong>美国唱片业协会（RIAA）和主要唱片公司已对AI音乐生成器Suno和Udio提起诉讼，指控大规模版权侵权。经历了Napster时代的音乐行业在保护知识产权方面比其他创意行业更加积极和有组织。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="full-card">
+      <h3>可能的法律结果（2026-2030年）</h3>
+      <p><strong>情景A——许可经济（45%概率）：</strong>法院确定使用受版权保护材料进行训练需要补偿。一种许可生态系统由此形成，AI公司通过集体许可组织（如音乐领域的ASCAP/BMI，或文本领域的版权清算中心）向权利人支付费用。这为创作者创造了新的收入来源，但增加了AI公司的成本。</p>
+      <p><strong>情景B——合理使用（30%概率）：</strong>法院裁定使用公开可获取的受版权保护材料进行训练构成变革性合理使用，类似于Google Books案。这加速了AI能力的发展，但使个体创作者无法获得直接补偿。立法干预的可能性增加。</p>
+      <p><strong>情景C——立法解决方案（25%概率）：</strong>国会/议会行动为AI训练数据创建新的法定框架，包括联邦层面的"选择退出"条款、强制性标注以及在美国版权局内设立AI版权办公室。国际条约随后跟进。</p>
+      <span class="tag tag-purple">概率：情景A领先</span>
+    </div>
+    <div class="full-card">
+      <h3>中国的版权与人格权</h3>
+      <p>中国对AI版权的处理正在独立演变。北京互联网法院在2024年裁定，如果AI生成的图像体现了"人类智力投入"，则可以获得版权保护。这比美国版权局要求实质性人类创作才能获得保护的态度更为宽松。</p>
+      <p>人格权是一个重要关注点：中国《民法典》提供了对AI深度伪造和未经授权的数字复制品的强有力保护。2025年《著作权法》修订版明确涉及AI训练数据和生成内容。中国的监管方法优先考虑内容安全和国家对个体创作者权利的控制，在AI发展与知识产权保护之间形成了不同的平衡。</p>
+      <p>AI版权领域缺乏国际协调，为在美国、欧盟和中国市场运营的全球娱乐公司创造了复杂的法律环境。</p>
+      <span class="tag tag-orange">中国：不同路径</span>
+    </div>
+  </div>
+</section>
+
+<!-- STOCK MARKET IMPLICATIONS -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第六章</span>
+    <h2 class="section-title">股市影响：赢家、输家与长期转变</h2>
+    <p class="section-subtitle">娱乐行业的AI转型正在公开市场上制造出清晰的赢家和输家。</p>
+  </div>
+
+  <div class="full-card">
+    <div class="chart-title" style="text-align:left;margin-bottom:20px;">主要上市公司与AI敞口</div>
+    <div class="ticker-grid">
+      <div class="ticker-card">
+        <div class="ticker-symbol">NVDA</div>
+        <div class="ticker-name">NVIDIA</div>
+        <span class="ticker-impact impact-high">高敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">所有娱乐垂直领域的AI基础设施。用于训练/推理的GPU需求仍然旺盛。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">MSFT</div>
+        <div class="ticker-name">Microsoft</div>
+        <span class="ticker-impact impact-high">高敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">OpenAI合作伙伴关系、面向媒体的Azure AI、Xbox/动视AI游戏整合、面向内容创作的Copilot。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">GOOGL</div>
+        <div class="ticker-name">Alphabet/Google</div>
+        <span class="ticker-impact impact-high">高敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">Gemini/DeepMind、YouTube AI创作者工具、Google Cloud媒体AI。垂直整合程度最高的AI媒体玩家。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">META</div>
+        <div class="ticker-name">Meta</div>
+        <span class="ticker-impact impact-medium">中敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">AI社交功能、Llama模型、VR/元宇宙AI。广告AI是核心收入驱动力。开源AI战略。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">DIS</div>
+        <div class="ticker-name">Disney</div>
+        <span class="ticker-impact impact-watch">转型中</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">大型制片厂AI采用正在进行中。AI VFX/制作带来的成本节约可增加10亿美元以上利润。内容库价值面临生成式竞争的威胁。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">NFLX</div>
+        <div class="ticker-name">Netflix</div>
+        <span class="ticker-impact impact-watch">转型中</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">AI驱动推荐是核心竞争力。AI内容制作工具可减少20%-30%的内容支出。个性化内容是下一个前沿。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">TCEHY</div>
+        <div class="ticker-name">Tencent</div>
+        <span class="ticker-impact impact-high">高敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">中国最全面的AI娱乐布局：游戏、视频、音乐、社交。AI游戏开发流程处于行业领先地位。监管顺风有利于现有企业。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">TTD</div>
+        <div class="ticker-name">Trade Desk</div>
+        <span class="ticker-impact impact-medium">中敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">AI驱动广告平台受益于CTV和流媒体广告增长。AI生成内容增加了广告库存供应。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">RBLX</div>
+        <div class="ticker-name">Roblox</div>
+        <span class="ticker-impact impact-watch">转型中</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">AI UGC工具是增长战略的核心。AI生成的3D内容可将创作者产出提升10倍。开发者经济是关键风险因素。</p>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-symbol">SONY</div>
+        <div class="ticker-name">Sony</div>
+        <span class="ticker-impact impact-medium">中敞口</span>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">游戏（PlayStation AI）、音乐（Sony Music AI战略）、电影（Sony Pictures AI制作）。跨娱乐AI机遇独特但存在执行风险。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>主题投资逻辑</h3>
+    <p><strong>基础设施赢家：</strong>NVIDIA、AMD和云服务提供商（Azure、GCP、AWS）受益于娱乐行业AI训练和推理的巨大计算需求。仅媒体领域的AI芯片市场预计到2030年将达到150-200亿美元。</p>
+    <p><strong>平台聚合者：</strong>Netflix、Spotify、YouTube和抖音/TikTok受益于AI降低内容获取成本并提高用户参与度和留存率。"AI利润率扩张"逻辑在拥有庞大用户基础的订阅平台上最为坚实。</p>
+    <p><strong>内容库价值：</strong>拥有大量受版权保护内容库的制片厂（Disney、Warner Bros. Discovery、Paramount）坐拥潜在的AI许可收入。如果"许可经济"情景成为现实，内容库将成为租赁给AI公司的基础设施资产。</p>
+    <p><strong>游戏敞口：</strong>腾讯、网易、Nintendo和Microsoft Gaming有望受益于AI驱动的开发成本降低和新的游戏范式。风险在于AI可能使游戏质量同质化，压缩整个行业的利润率。</p>
+    <p><strong>风险因素：</strong>AI版权监管行动、劳动力中断、内容价值压缩，以及AI生成内容可能使市场饱和到所有内容都贬值的程度。</p>
+  </div>
+</section>
+
+<!-- CULTURAL IMPLICATIONS -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第七章</span>
+    <h2 class="section-title">文化影响：AI与人类创造力的本质</h2>
+    <p class="section-subtitle">超越经济层面，娱乐行业的AI引发了关于创造力、作者身份和文化生产的根本性问题。</p>
+  </div>
+
+  <div class="full-card">
+    <h3>真实性危机</h3>
+    <p>随着AI生成内容在视觉上与人类创作的作品难以区分，受众面临着一场真实性危机。2025-2026年的调查显示，65%-75%的消费者无法可靠地分辨AI生成视频与传统镜头。随着深度伪造技术变得更加先进和易获取，对媒体的信任进一步受到侵蚀。</p>
+    <p>娱乐行业的回应是碎片化的。一些平台和制片厂要求对AI内容进行标注；另一些则反对，认为标注污名化了合法的创意工具。这场争论与早期摄影的争议相似——当时画家认为摄影不是"真正的艺术"——这一立场从今天看来是短视的。</p>
+    <p>一场颂扬"人类制作"内容的逆运动已经出现，包括Netflix的"Human Crafted"标签以及YouTube和Spotify上的类似举措。这些标签作为溢价差异化标志，类似于消费品中的"有机"或"公平贸易"标识。早期数据表明，明确标注为人类创作的内容在某些高端品类中可获得15%-25%的更高参与度。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="full-card">
+      <h3>中国与美国：不同的文化框架</h3>
+      <p>美国和中国正在发展截然不同的AI生成娱乐文化关系。在美国，话语强调真实性、艺术家权利以及对创意劳动力的威胁。公众情绪更为怀疑，监管压力聚焦于保护创作者。</p>
+      <p>在中国，围绕AI的文化叙事更加务实和面向未来。AI生成内容被视为数字工具的自然演进，类似于从手绘动画到CGI的过渡。重点在于效率、规模和技术进步，而非个体创作者权利。中国受众对AI网红、虚拟偶像和AI生成内容的接受度普遍更高。</p>
+      <p>这些差异反映了更深层的文化价值观：美国的个人主义与中国的集体主义，市场驱动型创新与国家主导型创新，以及围绕创造力和作者身份的不同哲学传统。</p>
+    </div>
+    <div class="full-card">
+      <h3>创意工作的未来</h3>
+      <p>AI不太可能消除人类创造力，而是将对其进行重构。最可能的未来是：AI处理内容生产中的技术性和重复性方面，使人类能够专注于构思、情感叙事、文化洞察和审美判断——这些仍然是人类独有的创造力维度。</p>
+      <p>这种重构需要新的教育路径。电影学院、游戏设计专业和音乐学院已在将AI素养纳入课程。"AI原生"创作者——那些以使用AI工具作为基线而非附加项来学习创作的人——将拥有根本不同的创作过程和产出。</p>
+      <p>新的职业类别正在涌现：AI创意总监、娱乐行业提示工程师、AI内容伦理审核员以及人机协作专家。净就业影响尚不确定，但创意工作的性质将比数字革命以来的任何变化都更为深刻地被重塑。</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE PROJECTIONS -->
+<section>
+  <div class="section-header">
+    <span class="section-number">第八章</span>
+    <h2 class="section-title">时间线预测：2025-2035年</h2>
+    <p class="section-subtitle">关于AI未来十年如何重塑娱乐和媒体的阶段性展望。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#6c5ce7;"></div>
+      <div class="timeline-year">2025-2026年（当前）</div>
+      <div class="timeline-title">整合阶段</div>
+      <div class="timeline-desc">
+        AI成为专业创意工作流的标准工具。主要制片厂设有专门的AI团队。Sora和可灵达到制作级质量。首部AI辅助的故事长片商业发行。WGA/SAG AI合同在实践中接受检验。AI音乐生成器面临首批重大诉讼。中国AIGC监管框架走向成熟。创作者经济迎来首批AI原生网红。
+      </div>
+      <div class="confidence-meter">
+        <span class="confidence-label">置信度：</span>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:95%;background:linear-gradient(90deg,#6c5ce7,#a29bfe);"></div></div>
+        <span class="confidence-label">95%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item teal">
+      <div class="timeline-dot teal" style="background:#00cec9;"></div>
+      <div class="timeline-year">2027-2028年</div>
+      <div class="timeline-title">法律解决与标准化</div>
+      <div class="timeline-desc">
+        重大版权案件达成裁决或和解。AI训练数据许可框架建立。美国版权局发布全面AI指导意见。国际条约开始协调AI版权规则。制片厂标准化AI制作流程。AI生成内容标注在主要市场成为强制性要求。首部AI生成电影提交奥斯卡奖评选。
+      </div>
+      <div class="confidence-meter">
+        <span class="confidence-label">置信度：</span>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:80%;background:linear-gradient(90deg,#00cec9,#00b894);"></div></div>
+        <span class="confidence-label">80%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item pink">
+      <div class="timeline-dot pink" style="background:#fd79a8;"></div>
+      <div class="timeline-year">2029-2030年</div>
+      <div class="timeline-title">AI原生内容主流化</div>
+      <div class="timeline-desc">
+        AI生成内容占全球制作的娱乐媒体总量的30%-40%。实时个性化电影/游戏混合体作为新媒介出现。AI音乐主导背景/通用类目。虚拟网红占据网红营销的15%-20%。游戏实现完全AI驱动的动态叙事和世界。传统制片厂围绕AI优先制作进行重组。中国AI娱乐市场达到800亿美元以上。
+      </div>
+      <div class="confidence-meter">
+        <span class="confidence-label">置信度：</span>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:70%;background:linear-gradient(90deg,#fd79a8,#e17055);"></div></div>
+        <span class="confidence-label">70%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item yellow">
+      <div class="timeline-dot yellow" style="background:#fdcb6e;"></div>
+      <div class="timeline-year">2031-2033年</div>
+      <div class="timeline-title">融合与新型媒介</div>
+      <div class="timeline-desc">
+        游戏、电影和互动体验之间的界限融解为AI生成的混合娱乐形态。"永恒内容"——无限生成个性化叙事——成为重要品类。AI作曲家角逐主流音乐奖项。虚拟制作完全取代大多数内容的传统实景拍摄。中国和美国在文化AI路径上进一步分化。首批AI娱乐专属IPO出现。
+      </div>
+      <div class="confidence-meter">
+        <span class="confidence-label">置信度：</span>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:60%;background:linear-gradient(90deg,#fdcb6e,#e17055);"></div></div>
+        <span class="confidence-label">60%</span>
+      </div>
+    </div>
+
+    <div class="timeline-item orange">
+      <div class="timeline-dot orange" style="background:#e17055;"></div>
+      <div class="timeline-year">2034-2035年</div>
+      <div class="timeline-title">成熟与新平衡</div>
+      <div class="timeline-desc">
+        AI与人类的创意协作达到成熟平衡。"人类制作"的优质内容享有2-3倍的价格溢价。AI娱乐在全球范围内得到充分监管。新的版权框架已运行5年以上。创意行业完成重构：技术性岗位减少，概念性/策展性岗位增加。娱乐行业利润率在新的水平上稳定。人类创造力的文化价值被重新定义。
+      </div>
+      <div class="confidence-meter">
+        <span class="confidence-label">置信度：</span>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:50%;background:linear-gradient(90deg,#e17055,#fd79a8);"></div></div>
+        <span class="confidence-label">50%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENCE SCORES SUMMARY -->
+<section>
+  <div class="section-header">
+    <span class="section-number">方法论</span>
+    <h2 class="section-title">置信度评分与预测框架</h2>
+    <p class="section-subtitle">每个预测都附带置信度评分，反映了分析师基于当前趋势、监管轨迹和技术成熟度的概率评估。</p>
+  </div>
+
+  <div class="full-card">
+    <h3>预测置信度指数</h3>
+    <div style="margin-top:20px;">
+      <div class="confidence-row">
+        <span class="conf-label">AI成为VFX/后期制作的标准工具</span>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:linear-gradient(90deg,#6c5ce7,#a29bfe);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-7);">95%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">AI生成内容标注成为强制性要求</span>
+        <div class="conf-track"><div class="conf-fill" style="width:90%;background:linear-gradient(90deg,#00cec9,#00b894);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-2);">90%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">重大版权裁决建立许可框架</span>
+        <div class="conf-track"><div class="conf-fill" style="width:80%;background:linear-gradient(90deg,#fd79a8,#e17055);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-3);">80%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">到2030年AI生成30%以上的娱乐内容</span>
+        <div class="conf-track"><div class="conf-fill" style="width:75%;background:linear-gradient(90deg,#fdcb6e,#e17055);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-4);">75%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">虚拟网红占据20%以上的代言市场</span>
+        <div class="conf-track"><div class="conf-fill" style="width:65%;background:linear-gradient(90deg,#0984e3,#74b9ff);"></div></div>
+        <span class="conf-pct" style="color:#74b9ff;">65%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">具有无限AI内容的"永恒游戏"成为重要品类</span>
+        <div class="conf-track"><div class="conf-fill" style="width:70%;background:linear-gradient(90deg,#00b894,#55efc4);"></div></div>
+        <span class="conf-pct" style="color:#55efc4;">70%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">AI优先电影赢得重要奥斯卡奖项</span>
+        <div class="conf-track"><div class="conf-fill" style="width:55%;background:linear-gradient(90deg,#e17055,#fd79a8);"></div></div>
+        <span class="conf-pct" style="color:#fd79a8;">55%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">中国AIGC市场总值超过美国</span>
+        <div class="conf-track"><div class="conf-fill" style="width:60%;background:linear-gradient(90deg,#6c5ce7,#fd79a8);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-7);">60%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">AI音乐创造新的音乐流派</span>
+        <div class="conf-track"><div class="conf-fill" style="width:50%;background:linear-gradient(90deg,#00cec9,#fdcb6e);"></div></div>
+        <span class="conf-pct" style="color:var(--accent-4);">50%</span>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-label">创意就业完全重构为AI增强模式</span>
+        <div class="conf-track"><div class="conf-fill" style="width:85%;background:linear-gradient(90deg,#a29bfe,#00b894);"></div></div>
+        <span class="conf-pct" style="color:#a29bfe;">85%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section style="padding-bottom:60px;">
+  <div class="divider"></div>
+  <div class="section-header">
+    <span class="section-number">结语</span>
+    <h2 class="section-title">核心结论</h2>
+  </div>
+
+  <div class="full-card">
+    <p>AI对娱乐和媒体的变革不是未来的可能性——而是当下的现实。每一家主要制片厂、游戏公司、音乐厂牌、社交平台和媒体机构都已经在经历这一转型。未来五年将决定哪些公司、哪些创意行业以及哪些国家将成为赢家。</p>
+    <p>三个关键洞察尤为突出：</p>
+    <p><strong>第一，AI是工具，而非替代品。</strong>最成功的娱乐公司将是那些利用AI增强而非取代人类创造力的公司。"人类+AI"模式优于任何单一模式，而受众始终会回报真正的创意愿景，无论实现该愿景使用了何种工具。</p>
+    <p><strong>第二，法律框架是关键变量。</strong>待决版权案件的结果将决定AI娱乐产业的经济结构。许可制度与合理使用制度会催生不同的赢家。公司和投资者应为多种法律结果做好准备，同时倡导制定明确的规则。</p>
+    <p><strong>第三，中美分歧将加深。</strong>全球最大的两个娱乐市场正在发展根本不同的AI媒体处理方式。美国强调创作者权利和真实性；中国强调规模化和效率。具有全球雄心的娱乐公司必须同时驾驭这两个生态系统，而它们将随着时间的推移变得越来越不兼容。</p>
+    <p>2035年的AI娱乐产业将与今天的格局几乎无法辨认。内容量将增加10-100倍。人类创作与AI创作之间的区别将不如引人入胜的体验与平庸体验之间的区别重要。而对故事、娱乐和连接的根本性人类需求仍将是娱乐行业的驱动力——AI则是有史以来为满足这一需求而创造的最强大工具。</p>
+  </div>
+</section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>AI与娱乐产业变革 &mdash; 娱乐媒体行业分析师报告</p>
+    <p>编制于2026年5月 &bull; 十年展望：2025-2035年 &bull; 覆盖范围：美国与中国</p>
+    <p style="margin-top:8px;font-size:11px;">本报告代表分析性预测，不应被解释为财务或投资建议。市场状况、监管结果和技术发展可能与预测存在重大差异。</p>
+  </div>
+</footer>
+
+<script>
+  // Particle background generation
+  (function() {
+    const canvas = document.createElement('canvas');
+    const container = document.getElementById('particles');
+    container.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const particles = [];
+    const count = 60;
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 2 + 0.5,
+        a: Math.random() * 0.3 + 0.1
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(108, 92, 231, ${p.a})`;
+        ctx.fill();
+      });
+
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 200) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(108, 92, 231, ${0.05 * (1 - dist / 200)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+</script>
+
+</body>
+</html>

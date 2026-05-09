@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与中国劳动力市场: 中国劳动经济学家视角</title>
+<style>
+  :root {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-card-hover: #1c2a4a;
+    --accent-red: #e94560;
+    --accent-gold: #f5c518;
+    --accent-blue: #4fc3f7;
+    --accent-green: #66bb6a;
+    --accent-orange: #ffa726;
+    --accent-purple: #ab47bc;
+    --text-primary: #e8e8e8;
+    --text-secondary: #a0a0b0;
+    --text-muted: #6c6c80;
+    --border-color: #2a2a40;
+    --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 30%, #16213e 60%, #0f0f1a 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(233,69,96,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(79,195,247,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(245,197,24,0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--accent-red);
+    border-radius: 20px;
+    color: var(--accent-red);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e8e8e8 0%, #4fc3f7 50%, #e94560 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .hero h2 {
+    font-size: 1.4rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .hero .institution {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .hero .date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15,15,26,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-title {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-blue); }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-number {
+    font-size: 0.8rem;
+    color: var(--accent-red);
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+  }
+
+  .section-title.cn {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* Key Stat */
+  .key-stat {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-value.blue { background: linear-gradient(135deg, var(--accent-blue), var(--accent-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-value.gold { background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-value.purple { background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-value.red { background: linear-gradient(135deg, var(--accent-red), var(--accent-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .stat-context {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+  }
+
+  /* Chart containers */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .chart-title {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  /* Bar Chart */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 60px;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .bar-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .bar-track {
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 14px;
+    transition: width 1s ease;
+    position: relative;
+  }
+
+  .bar-fill.manufacturing { background: linear-gradient(90deg, #e94560, #ff6b81); }
+  .bar-fill.retail { background: linear-gradient(90deg, #f5c518, #ffd54f); }
+  .bar-fill.agriculture { background: linear-gradient(90deg, #66bb6a, #81c784); }
+  .bar-fill.education { background: linear-gradient(90deg, #4fc3f7, #81d4fa); }
+  .bar-fill.healthcare { background: linear-gradient(90deg, #ab47bc, #ce93d8); }
+  .bar-fill.finance { background: linear-gradient(90deg, #ffa726, #ffcc80); }
+  .bar-fill.logistics { background: linear-gradient(90deg, #26a69a, #4db6ac); }
+  .bar-fill.tech { background: linear-gradient(90deg, #42a5f5, #90caf9); }
+  .bar-fill.construction { background: linear-gradient(90deg, #ef5350, #e57373); }
+  .bar-fill.government { background: linear-gradient(90deg, #7e57c2, #b39ddb); }
+
+  .bar-value {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* Horizontal stacked bar for urban-rural */
+  .stacked-bar-container {
+    margin: 2rem 0;
+  }
+
+  .stacked-bar-item {
+    margin-bottom: 1.5rem;
+  }
+
+  .stacked-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .stacked-bar-label .name { color: var(--text-primary); }
+  .stacked-bar-label .value { color: var(--text-secondary); }
+
+  .stacked-bar-track {
+    height: 36px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .stacked-bar-segment {
+    height: 100%;
+    transition: width 1s ease;
+  }
+
+  .segment-automated { background: linear-gradient(90deg, #e94560, #ff6b81); }
+  .segment-augmented { background: linear-gradient(90deg, #f5c518, #ffd54f); }
+  .segment-unaffected { background: linear-gradient(90deg, #66bb6a, #81c784); }
+  .segment-new { background: linear-gradient(90deg, #4fc3f7, #81d4fa); }
+
+  .stacked-legend {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-red), var(--accent-blue), var(--accent-green));
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 0;
+    position: relative;
+    width: 50%;
+  }
+
+  .timeline-item:nth-child(odd) {
+    align-self: flex-start;
+    justify-content: flex-start;
+    padding-right: 3rem;
+  }
+
+  .timeline-item:nth-child(even) {
+    margin-left: 50%;
+    padding-left: 3rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    top: 1.5rem;
+  }
+
+  .timeline-item:nth-child(odd)::before { right: -7px; }
+  .timeline-item:nth-child(even)::before { left: -7px; }
+
+  .timeline-item:nth-child(1)::before { background: var(--accent-red); }
+  .timeline-item:nth-child(2)::before { background: var(--accent-orange); }
+  .timeline-item:nth-child(3)::before { background: var(--accent-gold); }
+  .timeline-item:nth-child(4)::before { background: var(--accent-blue); }
+  .timeline-item:nth-child(5)::before { background: var(--accent-green); }
+  .timeline-item:nth-child(6)::before { background: var(--accent-purple); }
+
+  .timeline-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 400px;
+  }
+
+  .timeline-year {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .timeline-confidence {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+
+  .confidence-high { background: rgba(102,187,106,0.2); color: var(--accent-green); }
+  .confidence-medium { background: rgba(255,167,38,0.2); color: var(--accent-orange); }
+  .confidence-low { background: rgba(233,69,96,0.2); color: var(--accent-red); }
+
+  /* Confidence Table */
+  .confidence-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+  }
+
+  .confidence-table th {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.03);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .confidence-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .confidence-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .confidence-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  .dot-high { background: var(--accent-green); }
+  .dot-medium { background: var(--accent-orange); }
+  .dot-low { background: var(--accent-red); }
+
+  /* Comparison table */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+
+  .comparison-header {
+    padding: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .comparison-header.cn { background: rgba(233,69,96,0.15); color: var(--accent-red); }
+  .comparison-header.us { background: rgba(79,195,247,0.15); color: var(--accent-blue); }
+
+  .comparison-row {
+    display: contents;
+  }
+
+  .comparison-cell {
+    padding: 1rem 1.2rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .comparison-cell:nth-child(odd) { background: rgba(233,69,96,0.03); }
+  .comparison-cell:nth-child(even) { background: rgba(79,195,247,0.03); }
+
+  .comparison-label {
+    padding: 0.8rem 1.2rem;
+    background: rgba(255,255,255,0.03);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Text content */
+  .content-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 2;
+    margin-bottom: 1.5rem;
+  }
+
+  .content-text strong {
+    color: var(--text-primary);
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(233,69,96,0.08), rgba(245,197,24,0.05));
+    border-left: 3px solid var(--accent-red);
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+
+  .highlight-box p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .highlight-box .label {
+    color: var(--accent-red);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Policy recommendations */
+  .policy-list {
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+  .policy-list li {
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--accent-gold);
+    background: rgba(245,197,24,0.05);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .policy-list li strong {
+    color: var(--accent-gold);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer a { color: var(--accent-blue); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero h2 { font-size: 1rem; }
+    .section-title { font-size: 1.5rem; }
+    .nav-links { display: none; }
+    .timeline-item { width: 100%; padding-left: 2rem !important; margin-left: 0 !important; }
+    .timeline::before { left: 8px; }
+    .timeline-item:nth-child(odd)::before,
+    .timeline-item:nth-child(even)::before { left: 1px; right: auto; }
+    .bar-row { grid-template-columns: 100px 1fr 50px; gap: 0.5rem; }
+    .bar-label { font-size: 0.75rem; text-align: left; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .key-stat { grid-template-columns: 1fr 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Section intro emphasis */
+  .crisis-intro {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    line-height: 2;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: rgba(233,69,96,0.03);
+  }
+
+  /* Radar-like donut for overall assessment */
+  .overall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+
+  .overall-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .overall-card .score {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .overall-card .metric {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+  }
+
+  .overall-card .desc {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    margin-top: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* Radial progress for confidence */
+  .radial-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .radial-item {
+    text-align: center;
+  }
+
+  .radial-item svg {
+    width: 100px;
+    height: 100px;
+    transform: rotate(-90deg);
+  }
+
+  .radial-item circle {
+    fill: none;
+    stroke-width: 6;
+  }
+
+  .radial-item .bg { stroke: rgba(255,255,255,0.05); }
+  .radial-item .fg { stroke-linecap: round; }
+  .radial-item .val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    fill: var(--text-primary);
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <span class="nav-title">AI + 中国劳动力市场</span>
+  <ul class="nav-links">
+    <li><a href="#demographic">人口危机</a></li>
+    <li><a href="#sectors">行业影响</a></li>
+    <li><a href="#urban-rural">城乡差距</a></li>
+    <li><a href="#stability">社会稳定</a></li>
+    <li><a href="#comparison">中美对比</a></li>
+    <li><a href="#policy">政策建议</a></li>
+    <li><a href="#timeline">时间线</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">中国社会科学院 · 研究报告</div>
+    <h1>AI与中国劳动力市场:<br>中国劳动经济学家视角</h1>
+    <h2>人工智能如何重塑中国就业格局与社会结构 (2025&ndash;2035)</h2>
+    <p class="institution">中国社会科学院 劳动经济学研究室</p>
+    <p class="date">2026年5月  |  北京</p>
+  </div>
+  <div class="scroll-indicator">向下滚动浏览报告</div>
+</section>
+
+<div class="container">
+
+<!-- Executive Summary -->
+<section class="section" id="summary">
+  <div class="section-number">EXECUTIVE SUMMARY</div>
+  <h2 class="section-title">核心观点</h2>
+  <p class="section-subtitle">中国正面临人类历史上规模最大的老龄化与劳动力萎缩，AI既是救命稻草，也是社会稳定的潜在威胁。</p>
+
+  <div class="crisis-intro">
+    中国劳动力市场正站在历史性的转折点上。到2030年，中国65岁以上人口占比将超过20%，进入"超级老龄化社会"，而劳动年龄人口（15-59岁）自2011年达到峰值9.4亿后已累计减少超过6000万。与此同时，人工智能技术正在以超出预期的速度渗透到制造业、服务业甚至知识工作中。本报告从中国独特的人口结构、政治体制和社会文化背景出发，系统分析AI对劳动力市场的多维冲击，并提出符合中国国情的政策应对思路。核心结论是：<strong>AI不是就业的终结者，而是加速中国经济社会结构性转型的催化剂——但如果不加以妥善管理，它也可能成为社会不稳定的引爆器。</strong>
+  </div>
+
+  <div class="key-stat">
+    <div class="stat-item">
+      <div class="stat-value">2.8亿</div>
+      <div class="stat-label">2035年可能受AI影响的就业人口</div>
+      <div class="stat-context">占总劳动力约35%</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value blue">-6200万</div>
+      <div class="stat-label">2011-2025年劳动年龄人口减少</div>
+      <div class="stat-context">相当于法国总人口</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value gold">22.5%</div>
+      <div class="stat-label">2030年65岁以上人口占比（预测）</div>
+      <div class="stat-context">每5个中国人中1个老人</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value purple">47%</div>
+      <div class="stat-label">初中及以下学历劳动力占比</div>
+      <div class="stat-context">AI转型最大挑战群体</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: Demographic Crisis -->
+<section class="section" id="demographic">
+  <div class="section-number">第一章</div>
+  <h2 class="section-title">中国人口危机与AI的交叉点</h2>
+
+  <p class="content-text">
+    <strong>中国的人口结构正在经历人类和平时期最剧烈的变化之一。</strong>根据国家统计局数据，2024年全国出生人口仅为954万，延续了2022年以来的负增长趋势。总和生育率已降至约1.0，远低于维持人口稳定所需的2.1更替水平。这一趋势的根源在于独生子女政策的长期影响、高昂的育儿成本、女性受教育程度提高和城市化进程中的生育意愿下降。
+  </p>
+
+  <p class="content-text">
+    从劳动力供给角度看，15-59岁劳动年龄人口在2011年达到峰值9.4亿后持续下降，到2025年已降至约8.8亿左右，累计减少超过6000万。预计到2035年将进一步降至约8亿。这意味着中国在短短二十多年间将失去超过1.4亿劳动年龄人口——超过德国、法国和英国人口的总和。
+  </p>
+
+  <p class="content-text">
+    <strong>正是在这一背景下，AI被中国政府视为"救命稻草"。</strong>2024年政府工作报告明确提出"人工智能+"战略，将其定位为应对人口老龄化、提升劳动生产率的关键工具。从宏观经济学角度看，AI通过三种机制影响劳动力市场：替代效应（直接取代人工）、互补效应（提升劳动效率）和创造效应（催生新职业和新产业）。在中国语境下，这些效应有着独特的制度性表现。
+  </p>
+
+  <div class="highlight-box">
+    <div class="label">关键洞察</div>
+    <p><strong>AI的独特悖论：</strong>在西方发达国家，AI的主要挑战是"技术性失业"——机器抢走人的工作。而在中国，AI同时面临劳动力短缺（没有人干活）和就业压力（年轻人失业率高企）的双重困境。这种矛盾反映了中国劳动力市场的结构性错配：劳动力总量在减少，但青年失业率却持续在15-20%的高位徘徊。AI将加剧这一错配，还是成为弥合裂痕的工具？答案取决于政策选择。</p>
+  </div>
+
+  <!-- Population chart -->
+  <div class="chart-container">
+    <div class="chart-title">中国劳动年龄人口变化趋势 (2010-2035)</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">2010</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:94%;"></div></div>
+        <span class="bar-value">9.40亿</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2015</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:92%;"></div></div>
+        <span class="bar-value">9.20亿</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2020</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:90%;"></div></div>
+        <span class="bar-value">8.97亿</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2025 (估)</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:88%;"></div></div>
+        <span class="bar-value">8.80亿</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2030 (预测)</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:84%;"></div></div>
+        <span class="bar-value">8.40亿</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2035 (预测)</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:80%;"></div></div>
+        <span class="bar-value">8.00亿</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Sector-by-sector -->
+<section class="section" id="sectors">
+  <div class="section-number">第二章</div>
+  <h2 class="section-title">分行业就业影响预测</h2>
+  <p class="section-subtitle">AI对不同行业的冲击高度不均——制造业首当其冲，教育和医疗面临重塑，农业变革最为缓慢。</p>
+
+  <p class="content-text">
+    我们的分析将中国主要行业按"AI替代风险"和"AI增强潜力"两个维度进行评估。与美国的"服务业自动化"主导不同，中国面临的是<strong>"制造业自动化+服务业数字化+农业机械化"</strong>的三重叠加冲击。以下是对十大关键行业的就业影响预测（2025-2035年累计影响）。
+  </p>
+
+  <div class="chart-container">
+    <div class="chart-title">行业AI影响综合指数 (2030年预测)</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">制造业</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:85%;"></div></div>
+        <span class="bar-value">85%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">零售/电商</span>
+        <div class="bar-track"><div class="bar-fill retail" style="width:78%;"></div></div>
+        <span class="bar-value">78%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">物流运输</span>
+        <div class="bar-track"><div class="bar-fill logistics" style="width:72%;"></div></div>
+        <span class="bar-value">72%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">金融服务</span>
+        <div class="bar-track"><div class="bar-fill finance" style="width:68%;"></div></div>
+        <span class="bar-value">68%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">建筑业</span>
+        <div class="bar-track"><div class="bar-fill construction" style="width:60%;"></div></div>
+        <span class="bar-value">60%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">信息技术</span>
+        <div class="bar-track"><div class="bar-fill tech" style="width:55%;"></div></div>
+        <span class="bar-value">55%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">政府/公共管理</span>
+        <div class="bar-track"><div class="bar-fill government" style="width:48%;"></div></div>
+        <span class="bar-value">48%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">医疗卫生</span>
+        <div class="bar-track"><div class="bar-fill healthcare" style="width:42%;"></div></div>
+        <span class="bar-value">42%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">教育</span>
+        <div class="bar-track"><div class="bar-fill education" style="width:38%;"></div></div>
+        <span class="bar-value">38%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">农业</span>
+        <div class="bar-track"><div class="bar-fill agriculture" style="width:30%;"></div></div>
+        <span class="bar-value">30%</span>
+      </div>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.75rem;text-align:center;margin-top:1rem;">注: 综合指数 = 替代风险 × 0.4 + 增强潜力 × 0.3 + 创造效应 × 0.3。基于行业调研、学术文献和政策规划的综合评估。</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🏭</div>
+      <h4>制造业：自动化高墙</h4>
+      <p>中国制造业就业人口约1.3亿，是AI冲击最剧烈的行业。珠三角和长三角的电子装配、纺织服装等劳动密集型产业面临最大替代风险。预计到2030年，约4000-5000万个制造业岗位将被AI和机器人替代。但与此同时，AI驱动的智能制造也将创造约1500-2000万个新岗位（机器人维护、AI系统管理、数字孪生工程师等）。净损失约2500-3000万个岗位。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏪</div>
+      <h4>零售与服务业：线上线下的双重革命</h4>
+      <p>中国拥有全球最大的电子商务市场（年交易额超过15万亿元），AI已在推荐系统、智能客服、仓储物流中深度应用。传统超市收银员、导购员等岗位面临急剧萎缩。预计到2030年，约2000万个零售和传统服务业岗位将被AI替代。但直播电商、AI运营、私域流量管理等新职业将吸纳约1200万人。城乡服务业的AI渗透速度差异巨大。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚚</div>
+      <h4>物流运输：无人化浪潮</h4>
+      <p>中国快递物流业从业人员约1300万（含外卖骑手约1000万）。无人配送车、无人机、自动驾驶卡车正在从试点走向规模化。顺丰、京东、美团等企业已大规模部署自动分拣和无人配送。预计到2030年，约40%的快递和外卖配送岗位将被部分替代，但末端配送的"最后一公里"因复杂社区环境而替代较慢。300-500万骑手将需要转型。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h4>金融服务：AI投顾与风险管理的崛起</h4>
+      <p>中国金融业从业者约800万人，AI在智能风控、量化交易、智能投顾和反欺诈领域已经深度应用。国有大行（工农中建）已大规模裁员柜员岗位，2024年仅四大行就减少了约5万个网点岗位。但AI合规、金融科技开发等岗位需求旺盛。预计净替代约200万个岗位，主要集中在基层服务和后台操作。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h4>教育：因材施教的AI理想与现实</h4>
+      <p>中国教育从业者约1800万。AI个性化学习系统和智能批改工具正在渗透但面临体制瓶颈。应试教育体系下，AI更多被用作"提分工具"而非"教育革命"。政府对AI在教育中的应用持谨慎态度：一方面鼓励教育信息化，另一方面担忧AI加剧教育不平等。预计AI将在5年内替代约10-15%的重复性教学工作（作业批改、基础辅导），但教师的核心角色难以被取代。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏥</div>
+      <h4>医疗卫生：AI辅助而非替代</h4>
+      <p>中国医疗从业人员约1200万，面临严重短缺，尤其是基层和农村地区。AI辅助诊断（影像识别、病理分析）已在3000多家医院部署，显著提升了效率。在中国语境下，AI在医疗领域更多是"补充"而非"替代"——因为医疗服务需求旺盛（老龄化加速）而供给严重不足。预计到2030年，AI将使医疗行业劳动生产率提升20-30%，而非导致大规模失业。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="label">核心发现</div>
+    <p><strong>净就业效应估算：</strong>综合各行业分析，我们预测2025-2035年间，AI将在中国直接替代约1.2-1.8亿个现有岗位，同时创造约7000万-1亿个新岗位，净减少约5000-8000万个岗位。但这一估算高度依赖政策响应速度和教育培训体系的适应能力。如果大规模再培训计划有效实施，净损失可能控制在3000万以下。</p>
+  </div>
+</section>
+
+<!-- Section 3: Urban-Rural Divide -->
+<section class="section" id="urban-rural">
+  <div class="section-number">第三章</div>
+  <h2 class="section-title">城乡差距与AI的放大效应</h2>
+  <p class="section-subtitle">AI不会平等地影响所有人——它可能加剧中国最顽固的城乡二元结构矛盾。</p>
+
+  <p class="content-text">
+    中国最根本的社会结构特征之一是城乡二元体制。尽管城镇化率已超过66%，但户籍城镇化率仅约47%，这意味着大量在城市务工的农民工无法享受与城市居民同等的公共服务。这种结构性不平等将在AI时代被进一步放大。
+  </p>
+
+  <p class="content-text">
+    <strong>农民工群体是AI冲击下最脆弱的群体。</strong>全国约有2.9亿农民工，其中约1.8亿从事制造业、建筑业、批发零售和物流配送等可替代性极高的行业。他们的平均受教育年限仅为9.5年（初中毕业），绝大多数不具备在AI时代转型所需的基础技能。当工厂引入全自动化生产线、建筑工地引入AI管理、快递配送引入无人车时，这些劳动者缺乏转向新领域的"桥梁技能"。
+  </p>
+
+  <p class="content-text">
+    <strong>农村地区的"数字鸿沟"将进一步恶化。</strong>尽管中国互联网普及率已超过76%，但农村地区在宽带质量、数字设备普及和数字素养方面仍与城市存在显著差距。AI教育工具、远程医疗、智能农业等可能提升农村生产率的应用，由于基础设施和技能门槛的限制，其推广速度远慢于城市。这意味着AI可能成为"城市加速器"和"农村落后器"的双重工具。
+  </p>
+
+  <div class="chart-container">
+    <div class="chart-title">城乡劳动力AI影响对比 (2030年预测)</div>
+
+    <div class="stacked-bar-item">
+      <div class="stacked-bar-label">
+        <span class="name">城市白领</span>
+        <span class="value">约2.5亿人</span>
+      </div>
+      <div class="stacked-bar-track">
+        <div class="stacked-bar-segment segment-automated" style="width:18%;"></div>
+        <div class="stacked-bar-segment segment-augmented" style="width:42%;"></div>
+        <div class="stacked-bar-segment segment-unaffected" style="width:25%;"></div>
+        <div class="stacked-bar-segment segment-new" style="width:15%;"></div>
+      </div>
+    </div>
+
+    <div class="stacked-bar-item">
+      <div class="stacked-bar-label">
+        <span class="name">城市蓝领</span>
+        <span class="value">约1.8亿人</span>
+      </div>
+      <div class="stacked-bar-track">
+        <div class="stacked-bar-segment segment-automated" style="width:35%;"></div>
+        <div class="stacked-bar-segment segment-augmented" style="width:30%;"></div>
+        <div class="stacked-bar-segment segment-unaffected" style="width:22%;"></div>
+        <div class="stacked-bar-segment segment-new" style="width:13%;"></div>
+      </div>
+    </div>
+
+    <div class="stacked-bar-item">
+      <div class="stacked-bar-label">
+        <span class="name">农民工 (城市务工)</span>
+        <span class="value">约2.9亿人</span>
+      </div>
+      <div class="stacked-bar-track">
+        <div class="stacked-bar-segment segment-automated" style="width:42%;"></div>
+        <div class="stacked-bar-segment segment-augmented" style="width:22%;"></div>
+        <div class="stacked-bar-segment segment-unaffected" style="width:20%;"></div>
+        <div class="stacked-bar-segment segment-new" style="width:16%;"></div>
+      </div>
+    </div>
+
+    <div class="stacked-bar-item">
+      <div class="stacked-bar-label">
+        <span class="name">农村劳动力</span>
+        <span class="value">约2.2亿人</span>
+      </div>
+      <div class="stacked-bar-track">
+        <div class="stacked-bar-segment segment-automated" style="width:22%;"></div>
+        <div class="stacked-bar-segment segment-augmented" style="width:18%;"></div>
+        <div class="stacked-bar-segment segment-unaffected" style="width:48%;"></div>
+        <div class="stacked-bar-segment segment-new" style="width:12%;"></div>
+      </div>
+    </div>
+
+    <div class="stacked-legend">
+      <div class="legend-item"><div class="legend-dot segment-automated"></div> 被替代</div>
+      <div class="legend-item"><div class="legend-dot segment-augmented"></div> 被增强</div>
+      <div class="legend-item"><div class="legend-dot segment-unaffected"></div> 影响有限</div>
+      <div class="legend-item"><div class="legend-dot segment-new"></div> 新创造</div>
+    </div>
+  </div>
+
+  <p class="content-text">
+    最令人担忧的是<strong>"内卷式竞争"的加剧</strong>。当一个行业出现AI替代时，被替代的劳动者将涌向尚未被AI渗透的低端服务业（如保洁、保安、外卖等），加剧这些行业的竞争，压低工资水平。这种现象已经在互联网行业裁员潮中有所体现——被裁的互联网从业者大量涌入考公、考研和灵活就业市场。AI可能将这一过程扩大到更广泛的劳动力群体，形成"AI驱动型内卷"。
+  </p>
+
+  <p class="content-text">
+    从地域分布看，AI投资和应用高度集中在长三角、珠三角和京津冀三大城市群，中西部和东北地区几乎无法从AI红利中受益。<strong>"胡焕庸线"（黑河-腾冲线）在AI时代可能成为更大的经济断层线。</strong>东部沿海地区的AI产业集群将吸引更多人才和资本，而中西部地区将进一步边缘化。
+  </p>
+</section>
+
+<!-- Section 4: Social Stability -->
+<section class="section" id="stability">
+  <div class="section-number">第四章</div>
+  <h2 class="section-title">社会稳定：政府的首要关切</h2>
+
+  <p class="content-text">
+    对于中国政府而言，<strong>社会稳定（维稳）是压倒一切的优先事项</strong>。任何可能引发大规模社会不满的因素都会被高度重视。AI对就业的冲击直接关系到社会稳定，这是理解中国AI政策逻辑的关键。
+  </p>
+
+  <p class="content-text">
+    中国历史上，就业波动与社会稳定之间存在高度相关性。2008-2009年金融危机期间，约2000万农民工失业返乡，尽管最终未引发大规模社会动荡，但政府投入了巨大资源进行应对。当前AI可能带来的就业冲击规模是当年的数倍，且具有结构性、不可逆的特点——被AI替代的岗位很可能永远不会回来。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h4>青年失业与AI的双重压力</h4>
+      <p>16-24岁青年失业率在2023年一度超过20%（调整口径后约15%），每年超过1100万高校毕业生涌入就业市场。AI正在消灭大量"白领入门岗位"（客服、初级分析、翻译、基础编程），这些恰恰是大学毕业生的传统就业方向。政府面临"一边是AI抢工作，一边是学生找不到工作"的困境。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔴</div>
+      <h4>农民工返乡潮的政治风险</h4>
+      <p>2.9亿农民工是城市经济的"缓冲带"。当制造业和建筑业岗位被AI替代，大规模农民工返乡将对农村社会稳定构成压力。农村土地承包制提供了一定的"社会安全网"功能，但返乡农民工与农村留守人口之间的张力可能引发新的社会矛盾。地方政府财政能力有限，难以有效承接大规模返乡人口。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>社会保障体系的承压</h4>
+      <p>中国的失业保险覆盖率极低——仅有约2.5亿人参保，不足城镇就业人口的一半。大量灵活就业者（外卖骑手、网约车司机、直播主播等）被排除在社保体系之外。如果AI替代加速，数千万劳动者可能需要社会保障支持，现有体系可能不堪重负。这要求政府要么扩大社保覆盖，要么减缓AI部署速度。</p>
+    </div>
+  </div>
+
+  <p class="content-text">
+    <strong>政府的两难困境：</strong>一方面，AI是推动劳动生产率增长、应对人口老龄化的关键工具——"十四五"规划、"人工智能+"行动、新质生产力战略都强调了AI的战略地位。另一方面，过快推进AI可能引发大规模失业，威胁社会稳定。这种张力决定了中国AI政策的独特路径：<strong>"在发展中规范，在稳定中推进"。</strong>
+  </p>
+
+  <p class="content-text">
+    具体而言，中国政府可能采取"双轨策略"：在战略性行业（半导体、军工、新能源、高端制造）全面推进AI和自动化，提升国际竞争力；在民生行业（零售、餐饮、社区服务）则更谨慎地推进AI替代，必要时通过行政手段延缓自动化的速度，以保护就业。这种"有选择的自动化"策略是理解中国AI道路的关键。
+  </p>
+
+  <div class="highlight-box">
+    <div class="label">社会稳定风险评估</div>
+    <p>我们的评估认为，<strong>2027-2029年将是AI就业冲击的社会风险高峰期</strong>。届时，前期大规模部署的AI系统将全面释放替代效应，而社会保障体系和教育培训体系的调整尚未到位。叠加经济周期下行压力，可能形成"技术性失业+周期性失业+结构性失业"的三重叠加。政府需要在此窗口期之前完成社会保障体系改革和再培训体系建设。</p>
+  </div>
+</section>
+
+<!-- Section 5: US-China Comparison -->
+<section class="section" id="comparison">
+  <div class="section-number">第五章</div>
+  <h2 class="section-title">中美劳动力市场AI影响的比较分析</h2>
+
+  <p class="section-subtitle">同样的技术，不同的制度土壤——AI在中美两国将沿着截然不同的路径演进。</p>
+
+  <div class="comparison-grid">
+    <div class="comparison-header cn">中国</div>
+    <div class="comparison-header us">美国</div>
+
+    <div class="comparison-label">人口结构</div>
+    <div class="comparison-cell cn">老龄化加速，劳动力萎缩；生育率约1.0，人口2022年起负增长</div>
+    <div class="comparison-cell us">老龄化平缓，劳动力稳定增长（移民驱动）；生育率约1.6</div>
+
+    <div class="comparison-label">AI替代主要领域</div>
+    <div class="comparison-cell cn">制造业 > 零售/电商 > 物流 > 金融后台 > 客服</div>
+    <div class="comparison-cell us">专业服务 > 金融 > 法律服务 > 医疗诊断 > 创意产业</div>
+
+    <div class="comparison-label">受影响最大群体</div>
+    <div class="comparison-cell cn">农民工（初中及以下学历）、工厂流水线工人、快递/外卖骑手</div>
+    <div class="comparison-cell us">白领知识工作者、程序员、律师助理、会计师、设计师</div>
+
+    <div class="comparison-label">制度应对能力</div>
+    <div class="comparison-cell cn">强政府执行力，但社保覆盖面窄；缺乏独立工会；政策转向速度快</div>
+    <div class="comparison-cell us">工会力量较强，社保体系完善；但政治极化导致政策难产；司法诉讼多</div>
+
+    <div class="comparison-label">教育适应能力</div>
+    <div class="comparison-cell cn">应试教育体系调整缓慢；高考指挥棒效应强大但僵化；职业教育质量参差不齐</div>
+    <div class="comparison-cell us">通识教育灵活性高；终身学习体系成熟；但教育成本高、不平等严重</div>
+
+    <div class="comparison-label">AI技术自主性</div>
+    <div class="comparison-cell cn">芯片受制于美国封锁；大模型追赶中；应用层创新活跃</div>
+    <div class="comparison-cell us">全球AI领导地位；基础模型、芯片、云计算全方位领先</div>
+
+    <div class="comparison-label">政策优先序</div>
+    <div class="comparison-cell cn">社会稳定 > 产业升级 > 就业保护 > 技术创新</div>
+    <div class="comparison-cell us">技术创新 > 市场竞争 > 个人权利 > 就业保护</div>
+
+    <div class="comparison-label">乐观情景概率</div>
+    <div class="comparison-cell cn">35% —— 政府强力干预可能控制冲击，但效率损失不可忽视</div>
+    <div class="comparison-cell us">40% —— 市场自动调整效率高，但分配问题可能导致社会撕裂</div>
+  </div>
+
+  <p class="content-text">
+    <strong>关键的差异在于：</strong>在美国，AI主要威胁白领知识工作者的就业，这一群体具有高度的政治组织能力和话语权，可能通过政治渠道表达不满并影响政策。在中国，AI主要威胁农民工和低技能劳动者的就业，这一群体政治影响力弱、组织能力差，但规模庞大（数亿人），一旦形成社会不满，可能以非制度化的方式爆发。
+  </p>
+
+  <p class="content-text">
+    另一个重要差异是<strong>AI技术自主性的不对称</strong>。美国拥有从芯片（英伟达）到基础模型（OpenAI、Google、Anthropic）到应用（Microsoft、Meta）的完整AI产业链。而中国在先进AI芯片领域受到美国出口管制，短期内难以突破7nm以下制程。这意味着中国的AI应用可能在"端侧AI"和"垂直领域大模型"方面更快落地，但在基础模型能力上与美国差距可能扩大。这种技术落差将影响两国AI对就业的替代模式。
+  </p>
+</section>
+
+<!-- Section 6: Policy Recommendations -->
+<section class="section" id="policy">
+  <div class="section-number">第六章</div>
+  <h2 class="section-title">政策建议</h2>
+  <p class="section-subtitle">基于中国独特国情和制度优势，提出七项关键政策建议。</p>
+
+  <p class="content-text">
+    中国的制度优势在于强大的中央政府和高效的执行能力，这使中国有可能实施西方民主国家难以推行的激进政策。但我们也要警惕过度干预导致的创新抑制和效率损失。政策设计需要在"技术进步的效率"和"社会稳定的公平"之间寻找平衡。
+  </p>
+
+  <ol class="policy-list">
+    <li>
+      <strong>建立"AI过渡期社会保障"体系。</strong>将失业保险覆盖范围扩大至灵活就业者和农民工群体，建立与AI替代风险挂钩的"技能转型津贴"制度。建议设立"国家劳动力转型基金"，每年从AI企业和受益企业中征收一定比例（如0.5-1%的营收）作为资金来源。此举可效仿德国的"短时工"制度和新加坡的"技能创前程"计划，但需适应中国国情。
+    </li>
+    <li>
+      <strong>重构职业教育体系。</strong>中国的职业教育长期处于"低人一等"的地位。建议在2027年前完成职业教育体系的彻底改革：将AI和数据素养纳入所有职业教育的必修课程；建立"行业技能委员会"，由企业主导制定技能标准和培训内容；推广"学徒制2.0"模式，将AI技能培训嵌入企业实际生产过程。
+    </li>
+    <li>
+      <strong>实施"分层AI推进"策略。</strong>在国际竞争敏感领域（高端制造、半导体、新能源）全面推进AI自动化；在民生就业密集领域（餐饮、零售、社区服务）采取"人机协作"的渐进策略，设定AI替代的上限和节奏；在公共服务领域（教育、医疗、养老）以AI辅助为主要方向，优先满足服务缺口。
+    </li>
+    <li>
+      <strong>加大农村数字基础设施建设。</strong>AI鸿沟首先是基础设施鸿沟。建议在2028年前实现农村地区5G和千兆光网全覆盖，在县域层面建立AI技能培训和服务中心。利用AI推动"数字普惠"，包括远程医疗、AI农业、农村电商等，使农村地区也能分享AI红利而非被AI边缘化。
+    </li>
+    <li>
+      <strong>改革高等教育专业设置。</strong>当前高校专业设置严重滞后于AI时代需求。建议在2027年前完成一轮大规模专业调整：裁撤落后专业（如传统外语翻译、基础会计等），增设AI交叉学科（AI+医疗、AI+法律、AI+农业等），压缩文科招生比例，扩大STEM和AI相关专业招生规模。但需注意避免矫枉过正——人文社科在AI伦理和社会治理中仍然至关重要。
+    </li>
+    <li>
+      <strong>推动"岗位创造"而非仅"失业救济"。</strong>单纯的失业救济会制造"技术性失业陷阱"——失业者丧失技能更新的动力。建议政府通过补贴AI企业创造新岗位（而非替代岗位）、资助AI创业项目、发展"照护经济"（养老、育儿、康复等难以被AI替代的人际服务岗位）来主动创造就业。
+    </li>
+    <li>
+      <strong>建立AI就业影响监测预警系统。</strong>利用大数据和AI技术本身来监测和预测AI对就业的动态影响。建议由国家统计局牵头，联合人社部和工信部，建立"AI-就业实时监测平台"，按月发布AI对就业的影响指标，包括替代率、新岗位创造率、行业就业变动指数等，为政策决策提供数据支持。
+    </li>
+  </ol>
+
+  <div class="chart-container">
+    <div class="chart-title">政策建议实施路线与预期效果 (2025-2035)</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">社保体系改革</span>
+        <div class="bar-track"><div class="bar-fill government" style="width:90%;"></div></div>
+        <span class="bar-value">紧迫：2025-2028</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">职业教育重构</span>
+        <div class="bar-track"><div class="bar-fill education" style="width:80%;"></div></div>
+        <span class="bar-value">紧迫：2026-2030</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">分层AI推进</span>
+        <div class="bar-track"><div class="bar-fill manufacturing" style="width:70%;"></div></div>
+        <span class="bar-value">持续：2025-2035</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">农村数字基建</span>
+        <div class="bar-track"><div class="bar-fill agriculture" style="width:60%;"></div></div>
+        <span class="bar-value">中期：2026-2030</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">高校专业改革</span>
+        <div class="bar-track"><div class="bar-fill tech" style="width:50%;"></div></div>
+        <span class="bar-value">中期：2027-2032</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">岗位创造计划</span>
+        <div class="bar-track"><div class="bar-fill healthcare" style="width:60%;"></div></div>
+        <span class="bar-value">持续：2025-2035</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">监测预警系统</span>
+        <div class="bar-track"><div class="bar-fill logistics" style="width:30%;"></div></div>
+        <span class="bar-value">基础：2025-2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Timeline -->
+<section class="section" id="timeline">
+  <div class="section-number">第七章</div>
+  <h2 class="section-title">时间线预测 (2025-2035)</h2>
+  <p class="section-subtitle">关键节点与情景分析——未来十年中国AI与劳动力市场演进路线。</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2025-2026</div>
+        <p><strong>AI部署加速期。</strong>大模型在客服、翻译、内容生成、代码辅助等领域大规模商业化应用。制造业机器人密度持续提高（已超390台/万工人）。政策密集出台，但就业冲击尚未充分显现。青年失业率继续高位徘徊。AI教育和培训市场爆发式增长。</p>
+        <span class="timeline-confidence confidence-medium">信心中等 · 确定性较高</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2027-2028</div>
+        <p><strong>冲击显性化期。</strong>AI替代效应开始清晰可见：制造业就业持续下降；AI客服替代数百万呼叫中心岗位；自动驾驶开始在限定区域商用；银行网点继续大规模关闭。农民工返乡潮初现。政府启动大规模社保改革和再培训计划。社会舆论对AI的担忧显著上升。</p>
+        <span class="timeline-confidence confidence-high">信心较高 · 趋势较明确</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2029-2030</div>
+        <p><strong>社会稳定风险峰值。</strong>AI对就业的累积冲击达到最大。预计累计替代约8000万-1亿个岗位，新创造约4000-5000万个岗位，净损失约4000-5000万。失业率可能突破政府心理防线。"AI内卷"现象全面显现。政府可能出台更激进的就业保护措施，包括行政干预AI部署速度。</p>
+        <span class="timeline-confidence confidence-medium">信心中等 · 取决于政策响应</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2031-2032</div>
+        <p><strong>调整适应期。</strong>社会保障和职业教育改革开始见效。新一批AI-native劳动力进入市场。照护经济（养老、育儿）成为最大就业增长领域。AI创造的新岗位逐渐追上替代速度。城乡数字鸿沟开始收窄（但仍存在显著差距）。社会对AI的接受度逐步提高。</p>
+        <span class="timeline-confidence confidence-low">信心较低 · 高度依赖政策执行力</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2033-2035</div>
+        <p><strong>新均衡期。</strong>AI和劳动力市场之间形成新的均衡。AI对就业的边际替代效应递减。中国劳动力结构完成重大转型：制造业就业占比从当前的约20%降至10-12%；服务业就业占比从50%升至60%+；AI相关产业就业占比超过8%。劳动生产率增速显著提升，但收入分配不平等可能加剧。</p>
+        <span class="timeline-confidence confidence-low">信心较低 · 长期不确定性高</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2035+</div>
+        <p><strong>远期展望。</strong>如果政策得当，中国可能成为全球AI社会治理的典范——既能享受AI带来的经济增长红利，又能通过制度优势维护社会稳定。如果政策失误（社会保障改革滞后、教育体系僵化、对AI冲击反应过慢），则可能面临"未富先老+技术性失业"的双重困境，社会矛盾激化风险升高。</p>
+        <span class="timeline-confidence confidence-low">信心中等 · 情景分析性质</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: Confidence Scores -->
+<section class="section" id="confidence">
+  <div class="section-number">附录</div>
+  <h2 class="section-title">预测置信度评估</h2>
+  <p class="section-subtitle">基于现有数据、学术文献和国际比较，每项主要预测的置信度评分。</p>
+
+  <table class="confidence-table">
+    <thead>
+      <tr>
+        <th>预测项</th>
+        <th>置信度</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>中国劳动力人口将持续下降至8亿以下</td>
+        <td><span class="confidence-dot dot-high"></span> 85%</td>
+        <td>基于已有人口结构和低生育率的确定性趋势</td>
+      </tr>
+      <tr>
+        <td>制造业将成为AI替代最严重的行业</td>
+        <td><span class="confidence-dot dot-high"></span> 90%</td>
+        <td>全球经验和中国实际情况高度一致</td>
+      </tr>
+      <tr>
+        <td>农民工群体受冲击最大</td>
+        <td><span class="confidence-dot dot-high"></span> 85%</td>
+        <td>技能水平和行业分布决定了脆弱性</td>
+      </tr>
+      <tr>
+        <td>城乡AI差距将先扩大后缩小</td>
+        <td><span class="confidence-dot dot-medium"></span> 65%</td>
+        <td>取决于农村数字基建和培训政策的执行力</td>
+      </tr>
+      <tr>
+        <td>2029-2030年出现社会稳定风险峰值</td>
+        <td><span class="confidence-dot dot-medium"></span> 60%</td>
+        <td>取决于经济周期、政策干预力度等不确定因素</td>
+      </tr>
+      <tr>
+        <td>AI将净替代约5000-8000万岗位</td>
+        <td><span class="confidence-dot dot-medium"></span> 55%</td>
+        <td>替代与创造的净效应估算不确定性大</td>
+      </tr>
+      <tr>
+        <td>服务业将成为最大就业增长领域</td>
+        <td><span class="confidence-dot dot-high"></span> 80%</td>
+        <td>发达国家经验和中国人口结构需求双重支持</td>
+      </tr>
+      <tr>
+        <td>中国AI基础模型能力将持续落后美国</td>
+        <td><span class="confidence-dot dot-medium"></span> 70%</td>
+        <td>芯片管制是硬约束，但可能通过技术突破改变</td>
+      </tr>
+      <tr>
+        <td>政府将在2027年前启动大规模社保改革</td>
+        <td><span class="confidence-dot dot-medium"></span> 65%</td>
+        <td>必要性高但受制于财政能力和体制惯性</td>
+      </tr>
+      <tr>
+        <td>AI将加剧收入不平等</td>
+        <td><span class="confidence-dot dot-high"></span> 75%</td>
+        <td>技能偏向性技术进步的普遍规律，中国也难以例外</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="overall-grid">
+    <div class="overall-card" style="border-left: 3px solid var(--accent-red);">
+      <div class="score" style="color:var(--accent-red);">B+</div>
+      <div class="metric">总体预测置信度</div>
+      <div class="desc">基础人口趋势高置信度，AI就业效应中等置信度，长期社会稳定效应低置信度</div>
+    </div>
+    <div class="overall-card" style="border-left: 3px solid var(--accent-gold);">
+      <div class="score" style="color:var(--accent-gold);">35%</div>
+      <div class="metric">乐观情景概率</div>
+      <div class="desc">AI推动生产率飞跃+社会平稳转型+城乡差距缩小</div>
+    </div>
+    <div class="overall-card" style="border-left: 3px solid var(--accent-blue);">
+      <div class="score" style="color:var(--accent-blue);">45%</div>
+      <div class="metric">基准情景概率</div>
+      <div class="desc">AI冲击可控+社会阵痛不可避免+政策部分有效</div>
+    </div>
+    <div class="overall-card" style="border-left: 3px solid var(--accent-purple);">
+      <div class="score" style="color:var(--accent-purple);">20%</div>
+      <div class="metric">悲观情景概率</div>
+      <div class="desc">大规模失业+社会动荡+政策失灵+经济长期停滞</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 9: Conclusion -->
+<section class="section" id="conclusion">
+  <div class="section-number">结语</div>
+  <h2 class="section-title">结语：在效率与稳定之间寻找中国道路</h2>
+
+  <p class="content-text">
+    AI与中国劳动力市场的关系，本质上是<strong>技术进步的普遍规律与中国特殊国情的碰撞</strong>。从普遍规律看，AI将像历史上的蒸汽机、电力和计算机一样，替代某些岗位、创造新的岗位、提升整体经济效率。从中国特殊国情看，AI正在一个"未富先老"、城乡二元、体制独特、国际环境日益复杂的背景下推进。
+  </p>
+
+  <p class="content-text">
+    <strong>中国在面对AI劳动力冲击时有其独特优势：</strong>强大的政府动员能力可以迅速推进大规模再培训项目；国有企业可以在就业稳定中发挥"蓄水池"作用；数字基础设施世界领先；制造业生态完整，有利于AI与实体经济融合。但劣势也同样明显：社会保障体系不完善；教育体系僵化；户籍制度限制了劳动力流动；人口老龄化速度快于技术适应速度。
+  </p>
+
+  <p class="content-text">
+    最终，<strong>AI对中国的劳动力市场影响不是技术问题，而是治理问题</strong>。一个能够平衡技术创新与社会稳定、兼顾效率与公平、同时包容数亿低技能劳动者的AI治理框架，将决定中国能否在这场人工智能革命中既不被淘汰、又不被撕裂。
+  </p>
+
+  <p class="content-text">
+    如果用一句话总结我们的核心发现：<strong>AI不会毁灭中国的工作，但它将彻底改变"工作"在中国社会的定义和意义</strong>——从"为了生存而劳作"到"为了尊严而创造"，这既是一个巨大的挑战，也是一个历史性的机遇。
+  </p>
+</section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer container">
+  <p>本报告由中国社会科学院劳动经济学研究室编制</p>
+  <p>Chinese Academy of Social Sciences, Institute of Labor Economics</p>
+  <p style="margin-top:0.5rem;">数据来源: 国家统计局、人社部、世界银行、ILO、麦肯锡全球研究院、学术界同行研究</p>
+  <p style="margin-top:0.3rem;">&copy; 2026 CASS  |  报告编号: CASS-LE-2026-07</p>
+</footer>
+
+</body>
+</html>

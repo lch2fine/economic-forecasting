@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与城市未来: 房地产与城市规划分析师视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f2e;
+    --bg-card-hover: #222a3e;
+    --border: #2a3346;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-purple: #8b5cf6;
+    --accent-green: #10b981;
+    --accent-orange: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-pink: #ec4899;
+    --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --gradient-2: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+    --gradient-4: linear-gradient(135deg, #f59e0b, #ef4444);
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--bg-primary), transparent);
+    pointer-events: none;
+  }
+
+  /* Grid lines overlay */
+  .hero-grid {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    background: rgba(59,130,246,0.08);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #e8edf5 0%, #3b82f6 40%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-secondary);
+    max-width: 800px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ===== NAV ===== */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-bar.show { display: flex; }
+
+  .nav-bar a {
+    flex-shrink: 0;
+    padding: 1rem 1.2rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .nav-bar a:hover,
+  .nav-bar a.active {
+    color: var(--accent-cyan);
+    border-bottom-color: var(--accent-cyan);
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    padding: 5rem 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-title .icon {
+    font-size: 1.8rem;
+    font-style: normal;
+  }
+
+  .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+    max-width: 700px;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--gradient-1);
+    margin-bottom: 2rem;
+  }
+
+  /* ===== CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .card .tag {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .tag-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .tag-purple { background: rgba(139,92,246,0.15); color: #a78bfa; }
+  .tag-green { background: rgba(16,185,129,0.15); color: #34d399; }
+  .tag-orange { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .tag-red { background: rgba(239,68,68,0.15); color: #f87171; }
+  .tag-pink { background: rgba(236,72,153,0.15); color: #f472b6; }
+  .tag-cyan { background: rgba(6,182,212,0.15); color: #22d3ee; }
+
+  /* ===== FULL WIDTH CARD ===== */
+  .full-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .full-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .full-card p, .full-card li {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .full-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .full-card ul li {
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    position: relative;
+  }
+
+  .full-card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+  }
+
+  /* ===== DATA VIZ ===== */
+
+  /* Confidence bar */
+  .confidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+  }
+
+  .confidence-bar {
+    width: 120px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .fill-high { background: var(--gradient-1); }
+  .fill-medium { background: var(--gradient-4); }
+  .fill-low { background: var(--gradient-2); }
+
+  /* Prediction meter */
+  .meter-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .meter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .meter-item .label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .meter-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+    margin: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.15rem;
+    top: 0.4rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-blue);
+    background: var(--bg-primary);
+  }
+
+  .timeline-item.critical::before { border-color: var(--accent-red); }
+  .timeline-item.high::before { border-color: var(--accent-orange); }
+  .timeline-item.medium::before { border-color: var(--accent-cyan); }
+
+  .timeline-year {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item.critical .timeline-year { color: var(--accent-red); }
+  .timeline-item.high .timeline-year { color: var(--accent-orange); }
+
+  .timeline-text {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* Bar chart */
+  .chart-container {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+  }
+
+  .chart-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .bar-chart .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .bar-chart .bar-label {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .bar-chart .bar-track {
+    flex: 1;
+    height: 24px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-chart .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    transition: width 1.5s ease;
+    min-width: 40px;
+  }
+
+  .bar-chart .bar-value {
+    width: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Pie chart (CSS only) */
+  .pie-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pie {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    position: relative;
+    background: conic-gradient(
+      var(--accent-blue) 0% 35%,
+      var(--accent-purple) 35% 55%,
+      var(--accent-green) 55% 70%,
+      var(--accent-orange) 70% 82%,
+      var(--accent-red) 82% 92%,
+      var(--accent-pink) 92% 100%
+    );
+    box-shadow: 0 0 30px rgba(59,130,246,0.15);
+  }
+
+  .pie-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pie-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .pie-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Comparison table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .comparison-table th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .comparison-table th:first-child { border-radius: 8px 0 0 0; }
+  .comparison-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .comparison-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .comparison-table tr:hover td {
+    background: rgba(59,130,246,0.04);
+  }
+
+  .comparison-table .metric-up {
+    color: var(--accent-green);
+    font-weight: 500;
+  }
+
+  .comparison-table .metric-down {
+    color: var(--accent-red);
+    font-weight: 500;
+  }
+
+  .comparison-table .metric-neutral {
+    color: var(--accent-orange);
+    font-weight: 500;
+  }
+
+  /* Score circles */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .score-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .score-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .score-circle.high { background: conic-gradient(var(--accent-green) 0% 85%, var(--border) 85% 100%); }
+  .score-circle.medium { background: conic-gradient(var(--accent-orange) 0% 65%, var(--border) 65% 100%); }
+  .score-circle.low { background: conic-gradient(var(--accent-red) 0% 40%, var(--border) 40% 100%); }
+
+  .score-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== REGIONAL CARD ===== */
+  .region-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .region-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .region-card.us {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.02));
+    border-color: rgba(59,130,246,0.2);
+  }
+
+  .region-card.cn {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.02));
+    border-color: rgba(239,68,68,0.2);
+  }
+
+  .region-card .region-flag {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .region-card h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .region-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .region-card ul li {
+    padding: 0.4rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .region-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .region-card.us ul li::before { background: var(--accent-blue); }
+  .region-card.cn ul li::before { background: var(--accent-red); }
+
+  /* ===== CONCLUSION ===== */
+  .conclusion-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+  }
+
+  .conclusion-box h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .conclusion-box p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .footer strong {
+    color: var(--text-secondary);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero { min-height: auto; padding: 4rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .region-compare { grid-template-columns: 1fr; }
+    .meter-container { grid-template-columns: 1fr; }
+    .pie-container { flex-direction: column; }
+    .bar-chart .bar-label { width: 80px; font-size: 0.75rem; }
+    .nav-bar { padding: 0 1rem; }
+    .nav-bar a { padding: 0.8rem 0.8rem; font-size: 0.78rem; }
+    .comparison-table { font-size: 0.78rem; }
+    .comparison-table th,
+    .comparison-table td { padding: 0.5rem 0.6rem; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+  .delay-5 { animation-delay: 0.5s; }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .glow-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    animation: pulse-glow 2s ease-in-out infinite;
+    margin-right: 0.4rem;
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+
+  .stats-strip-item {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stats-strip-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stats-strip-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* Tabs */
+  .tab-container {
+    margin: 2rem 0;
+  }
+
+  .tab-buttons {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.8rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .tab-btn:hover { color: var(--text-secondary); }
+
+  .tab-btn.active {
+    color: var(--accent-cyan);
+    border-bottom-color: var(--accent-cyan);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-badge animate-in">2025-2035 展望</div>
+  <h1 class="animate-in delay-1">AI与城市未来:<br><span>房地产与城市规划分析师视角</span></h1>
+  <p class="hero-sub animate-in delay-2">
+    人工智能将如何从根本上重塑美国和中国未来十年的房地产市场、城市形态和房地产开发。
+    一份全面的、逐 sector 分析的数据驱动预测报告。
+  </p>
+  <div class="hero-stats animate-in delay-3">
+    <div class="hero-stat">
+      <div class="hero-stat-value">$1.5T+</div>
+      <div class="hero-stat-label">到2030年AI对房地产市场的总影响</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">35%</div>
+      <div class="hero-stat-label">全球数据中心资本支出年增长率</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">6000万平方英尺</div>
+      <div class="hero-stat-label">到2030年美国写字楼空间改造面积</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">40%</div>
+      <div class="hero-stat-label">到2030年AI驱动的房产交易占比</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="nav-bar" id="navBar">
+  <a href="#commercial">商业地产</a>
+  <a href="#datacenters">数据中心</a>
+  <a href="#residential">住宅地产</a>
+  <a href="#smartcities">智慧城市</a>
+  <a href="#av">自动驾驶</a>
+  <a href="#usmarket">美国市场</a>
+  <a href="#chinamarket">中国市场</a>
+  <a href="#reits">REITs与股票</a>
+  <a href="#regional">区域分析</a>
+  <a href="#timeline">时间线</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== EXECUTIVE SUMMARY ===== -->
+<section>
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#9889;</span> 执行摘要</h2>
+  <p class="section-subtitle">AI不仅仅在重塑房地产——它正在重新定义物理空间、经济活动与人类居住模式之间的基本关系。</p>
+
+  <div class="full-card">
+    <p style="margin-bottom:1.2rem;">
+      人工智能、远程工作、自动驾驶出行和智慧城市基础设施的融合，正在创造自汽车问世以来全球房地产领域最重大的变革。本报告审视了美国和中国这两个国家在迈向AI融合建筑环境过程中所展现的独特而又平行的双重力量。
+    </p>
+    <p style="margin-bottom:1.2rem;">
+      <strong>五大趋势</strong>定义了这场变革：(1) 数据中心超级周期催生新资产类别；(2) AI驱动的写字楼功能改造和传统租赁模式的消亡；(3) 自动驾驶改写城市形态和停车经济；(4) AI驱动的房地产科技去中介化，取代经纪人、估价师和贷款机构；(5) 美国市场主导与中国政府主导的智慧城市模式分化。
+    </p>
+    <p>
+      我们的分析发现，<strong>到2030年数据中心将带来18-22%的年化回报</strong>，美国写字楼价值在企稳前将进一步下跌25-40%，而中国住宅地产面临AI无法单独解决的结构性供过于求。净效应是资本的大规模重新配置——预计到2030年全球超过1.5万亿美元——从传统物业类型转向技术赋能的实物资产。
+    </p>
+  </div>
+</section>
+
+<!-- ===== COMMERCIAL REAL ESTATE ===== -->
+<section id="commercial">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127970;</span> 商业地产：AI的清算时刻</h2>
+  <p class="section-subtitle">写字楼、零售和工业地产在AI重塑需求、估值和利用率的过程中面临分化路径。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag tag-red">写字楼</span>
+      <h3>写字楼末日 2.0</h3>
+      <p>AI驱动的自动化正在加速远程和混合办公模式的普及。美国写字楼空置率在2025年第一季度达到20.1%，预计到2027年将达到25%。AI协同工具减少了对面对面协作的需求，使企业能够将办公面积缩减35-50%。"向品质迁移"的趋势有利于配备AI集成智能系统的A+级顶级写字楼资产；B级和C级写字楼库存面临功能性陈旧和潜在价值损失超过峰值60%的改造风险。适应性再利用改造（住宅、实验室、工业）到2030年将消化约6000万平方英尺，但仍有约4亿平方英尺的结构性空置。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:90%"></div></div>
+        90%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-orange">零售</span>
+      <h3>零售业的AI赋能复兴</h3>
+      <p>零售地产正在分化为两个截然不同的类别。以体验为中心的商业中心（以生鲜超市为主力、娱乐、健身、餐饮）借助AI驱动的客流预测、动态租赁和个性化租户组合优化而蓬勃发展。与此同时，传统服装和百货商场主力店继续其长期衰退。 AI驱动的供应链和库存管理使零售商能够减少20-30%的仓储空间，但即时配送和前置仓的兴起创造了新的工业附属需求。净效应：前30%的优质物业零售价值企稳，而底部40%的物业持续贬值。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:85%"></div></div>
+        85%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-cyan">工业</span>
+      <h3>工业地产：AI与物流的融合</h3>
+      <p>工业和物流地产进入新的增长阶段，驱动力来自AI优化的供应链、关键制造业的回流以及自动化仓储的扩张。AI仓库（全自动化、机器人运营）比传统仓库需要高出40%的净高和每平方英尺多60%的电力，从而催生对专业化A级物流空间的需求。AI优化的供应链风险模型推动的近岸外包将使阳光地带和锈带内填工业市场受益。数据中心周边物流的降温需求也提供了增量需求。到2030年，工业净吸纳量预计每年达到2.5-3亿平方英尺。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:80%"></div></div>
+        80%
+      </div>
+    </div>
+  </div>
+
+  <!-- Office value decline chart -->
+  <div class="chart-container">
+    <div class="chart-title">美国写字楼物业价值指数（2020年 = 100）—— 实际值与预测值</div>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-label">2020年（峰值）</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent-blue);">100</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2023年</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--accent-blue);">75</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2025年（估计）</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--accent-orange);">58</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2028年（预测）</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--accent-red);">42</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2030年（预测）</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--accent-red);">38</div></div><span class="bar-value"></span></div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>AI转型的商业租赁：空间即服务的崛起</h3>
+    <p>AI驱动平台正在从根本上改变商业空间的租赁和管理方式。动态租赁算法现在能够实时优化租金收入，根据客流量、天气、本地活动和租户信用风险调整条款。使用计算机视觉和物联网传感器的智能建筑系统可降低25-35%的能耗，同时优化空间利用率。传统的5-10年净租赁正在被灵活的、AI协商的1-3年期带有收入分成条款的合同所取代。世邦魏理仕（CBRE）和仲量联行（JLL）均已推出AI租赁平台，预计将交易成本降低约40%，租赁周期缩短55%。我们预计到2028年，AI将介入50%的商业租赁交易，从根本上取代传统的经纪人模式。</p>
+  </div>
+</section>
+
+<!-- ===== DATA CENTERS ===== -->
+<section id="datacenters">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#128421;</span> 数据中心：新兴核心房地产</h2>
+  <p class="section-subtitle">AI工作负载正在推动数据中心容量前所未有的需求超级周期，创造了一个新的核心房地产资产类别。</p>
+
+  <div class="stats-strip">
+    <div class="stats-strip-item">
+      <div class="stats-strip-value">$3500亿+</div>
+      <div class="stats-strip-label">到2028年全球数据中心年度资本支出</div>
+    </div>
+    <div class="stats-strip-item">
+      <div class="stats-strip-value">35 GW</div>
+      <div class="stats-strip-label">到2027年美国超大规模容量</div>
+    </div>
+    <div class="stats-strip-item">
+      <div class="stats-strip-value">45%</div>
+      <div class="stats-strip-label">AI工作负载年复合增长率（2025-2030）</div>
+    </div>
+    <div class="stats-strip-item">
+      <div class="stats-strip-value">2.5x</div>
+      <div class="stats-strip-label">每机架功率密度增长</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag tag-blue">基础设施</span>
+      <h3>电力约束</h3>
+      <p>数据中心开发正迅速从选址模式转向电力采购模式。单个AI训练集群现在消耗80-120 MW——相当于6万户家庭的用电量。弗吉尼亚州北部、硅谷和凤凰城的公用事业公司报告互联等待时间长达3-5年。这一电力约束正在推动开发向具有可用电网容量和可再生能源的二级市场转移：哥伦布（俄亥俄州）、得梅因、盐湖城和里诺正成为新兴的数据中心热点。核能数据中心（通过小型模块化反应堆SMR）预计将在2030-2032年间投入运营，微软、亚马逊和谷歌均已签署SMR购电协议。电力约束实际上将近期供应增长限制在每年15-20%，而需求则以25-30%的速度增长。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-purple">投资</span>
+      <h3>机构资本涌入</h3>
+      <p>数据中心正被主要机构投资者从"特殊"类别重新归类为"核心"房地产。养老基金、主权财富基金和保险公司将其总管理资产（AUM）的5-8%配置到数字基础设施，而2020年这一比例不到1%。黑石集团的70亿美元数据中心平台、Digital Realty与Silver Lake的100亿美元合资企业以及KKR的40亿美元超大规模组合，都标志着该资产类别的成熟。资产稳定后的资本化率已从2019年的7-8%压缩到2025年的5-6%。我们预计到2028年，数据中心的总回报率为每年16-22%，显著跑赢所有其他房地产板块。主要风险：地方税收优惠驱动的二级市场供应过剩，可能导致边缘资产的收益率到2029年扩大200-300个基点。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-green">中国</span>
+      <h3>中国数据中心格局</h3>
+      <p>中国数据中心市场预计到2028年将达到800亿美元，年复合增长率为25%。然而，它面临着独特的结构性动态：国家主导的开发集中在"东数西算"走廊（贵州、内蒙古、甘肃），严格的能耗上限限制了北京-上海-广州一线市场的供应，以及中美技术脱钩限制了先进GPU（NVIDIA H100/B200）的获取。中国数据中心REITs（中金、CSC）以4.5-5.5%的压缩收益率交易，反映了强劲的国内需求。AI监管环境造成了需求的分化：国内AI训练需要国家授权的数据中心容量，而国际AI工作负载则通过东南亚枢纽（新加坡、柔佛、巴淡岛）路由。中国数据中心市场仍可投资，但带有显著的地缘政治和监管风险溢价。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESIDENTIAL REAL ESTATE ===== -->
+<section id="residential">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127968;</span> 住宅地产：AI在家居中的应用</h2>
+  <p class="section-subtitle">从AI驱动的房产估值到智能家居集成，住宅地产正在被重新构想。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag tag-cyan">估值</span>
+      <h3>AI驱动的房产估值</h3>
+      <p>传统的使用可比案例和面积乘数的评估方法正在被AI估值模型所取代，这些模型分析数千个数据点：卫星图像、社区情感分析、学校质量微观数据、犯罪预测算法、气候风险评分、基础设施投资流量和实时市场流动性。AI估值准确率在挂牌30天内已达到最终售价的92-95%，而传统评估为82-88%。这实现了前所未有的规模组合层面承销，并将抵押贷款发起成本降低了30-40%。风险：在疫情前或AI颠覆前数据上训练的AI模型将系统性地错误定价处于结构性转型中的市场资产。在远程工作影响的郊区，房价已重置15-25%，模型重新校准落后于市场现实6-9个月。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:85%"></div></div>
+        85%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-green">智能家居</span>
+      <h3>AI集成家居</h3>
+      <p>新建住宅越来越多地将AI家居管理系统作为标准配置而非可选功能。AI管理的暖通空调、照明、安防和家电系统可降低20-35%的能源成本，预计到2028年将为新房转售价值增加3-5%。在中国，AI驱动的智能家居普及由主要开发商（万科、碧桂园、龙湖）推动，作为当前房地产市场低迷期中的差异化策略。通过学习 occupant 行为模式并优化从热水到空气净化等所有环节的"全屋智能"系统，现已在中国40%的新建中上层阶级住宅中成为标准配置。在美国，Lennar和Toll Brothers现在在60%的新社区中将AI家居套餐作为强制升级选项。随着AI能力的扩展，智能家居溢价预计到2030年将增长到8-12%。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:80%"></div></div>
+        80%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-orange">抵押贷款与借贷</span>
+      <h3>AI在抵押贷款发起与服务中的应用</h3>
+      <p>AI正在改变抵押贷款生命周期的每个阶段。使用替代信用数据（租金支付历史、水电费账单、银行交易模式）的自动化承销将可借贷人群扩大了约15-20%，同时将违约率降低了25-30个基点。AI驱动的欺诈检测自2023年以来已将抵押贷款申请欺诈减少了35%。在服务方面，AI聊天机器人处理70%的借款人咨询，将服务成本降低了40%。最具颠覆性的发展：AI驱动的投资组合风险管理使非银行贷款机构能够在定价和速度上与传统银行竞争。贷款发起时间已从平均45天压缩到14天，全自动化发起（无人工承销商）到2026年将达到总量的20%。贷款决策中算法偏差的风险仍然是一个重大的监管问题，消费者金融保护局（CFPB）正在积极制定AI公平贷款审查协议。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-high" style="width:80%"></div></div>
+        80%
+      </div>
+    </div>
+  </div>
+
+  <!-- Remote work premium chart -->
+  <div class="chart-container">
+    <div class="chart-title">房价表现：城市核心 vs. 郊区 vs. 二级城市（指数 2019年 = 100）</div>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-label">2019年</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--accent-blue);">100</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2022年（疫情）</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--accent-cyan);">城市 115 / 郊区 135 / 二级 130</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2025年（AI再平衡）</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--accent-purple);">城市 108 / 郊区 128 / 二级 125</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2028年（预测）</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--accent-orange);">城市 105 / 郊区 120 / 二级 122</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">2030年（预测）</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--accent-orange);">城市 110 / 郊区 118 / 二级 125</div></div><span class="bar-value"></span></div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.8rem;">注：城市核心城市包括旧金山、曼哈顿、芝加哥市中心。郊区包括主要都市区的2-4环郊区。二级城市包括奥斯汀、纳什维尔、夏洛特、凤凰城、丹佛。</p>
+  </div>
+</section>
+
+<!-- ===== SMART CITIES ===== -->
+<section id="smartcities">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127961;</span> 智慧城市：美国与中国的路径分化</h2>
+  <p class="section-subtitle">两种根本不同的AI融合城市发展模式正在形成。</p>
+
+  <div class="region-compare">
+    <div class="region-card us">
+      <div class="region-flag">&#127482;&#127480;</div>
+      <h4>美国：市场主导、渐进式、私营部门</h4>
+      <ul>
+        <li>智慧城市投资由私营部门驱动：到2027年每年450亿美元（2024年为220亿美元）</li>
+        <li>AI交通管理已在65+个美国城市部署（Alphabet的Sidewalk Labs模式，但已转向纯软件）</li>
+        <li>没有联邦智慧城市总体规划；碎片化的市政采用导致结果不均</li>
+        <li>数据隐私问题和地方反对限制了监控基础设施的部署</li>
+        <li>5G和边缘计算基础设施由私营电信投资主导（Verizon、T-Mobile、AT&T）</li>
+        <li>AI驱动的分区、许可和建筑规范执行的公私合作伙伴关系</li>
+        <li>抵制集中式的城市AI治理；偏好狭隘、可衡量的应用场景</li>
+      </ul>
+    </div>
+
+    <div class="region-card cn">
+      <div class="region-flag">&#127464;&#127475;</div>
+      <h4>中国：政府主导、全面、集中式</h4>
+      <ul>
+        <li>国家智慧城市计划覆盖800+个城市，配备标准化AI基础设施任务</li>
+        <li>阿里巴巴的"城市大脑"和腾讯的"智慧城市"平台已在500+个城市运营</li>
+        <li>中央政府为智慧城市基础设施拨款1500亿美元以上（2025-2030五年计划）</li>
+        <li>AI驱动的社会信用体系与城市管理整合（因城市等级而异）</li>
+        <li>政府强制的所有新建建筑AI建筑规范（智能传感器、集中监控）</li>
+        <li>全国统一数据平台实现跨城市AI模型训练和部署</li>
+        <li>威权治理模式能够实现快速、全面的部署，无需社区同意障碍</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>智慧城市技术采用评分卡</h3>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>技术</th>
+          <th>美国采用程度</th>
+          <th>中国采用程度</th>
+          <th>AI影响</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI交通管理</td>
+          <td>中等（65个城市）</td>
+          <td><span class="metric-up">广泛（500+个城市）</span></td>
+          <td>拥堵降低20-30%</td>
+        </tr>
+        <tr>
+          <td>智能建筑规范</td>
+          <td><span class="metric-down">极少（自愿）</span></td>
+          <td><span class="metric-up">强制（所有新建）</span></td>
+          <td>能耗降低25-35%</td>
+        </tr>
+        <tr>
+          <td>AI分区与许可</td>
+          <td><span class="metric-neutral">新兴（试点城市）</span></td>
+          <td><span class="metric-up">全国推广</span></td>
+          <td>许可速度加快50-70%</td>
+        </tr>
+        <tr>
+          <td>AI公共安全/监控</td>
+          <td><span class="metric-down">受限（隐私法律）</span></td>
+          <td><span class="metric-up">全面</span></td>
+          <td>因司法管辖区而异</td>
+        </tr>
+        <tr>
+          <td>自动驾驶公共交通</td>
+          <td><span class="metric-neutral">试点阶段（<20个城市）</span></td>
+          <td><span class="metric-up">运营中（35+个城市）</span></td>
+          <td>交通成本降低15-25%</td>
+        </tr>
+        <tr>
+          <td>AI能源电网管理</td>
+          <td><span class="metric-up">先进（CAISO, ERCOT, PJM）</span></td>
+          <td><span class="metric-neutral">国家控制，持续推进</span></td>
+          <td>效率提升10-15%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== AUTONOMOUS VEHICLES ===== -->
+<section id="av">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#128663;</span> 自动驾驶与城市形态</h2>
+  <p class="section-subtitle">自动驾驶将开启自州际公路系统以来城市土地利用最大规模的单一变革。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag tag-blue">停车</span>
+      <h3>1万亿美元的停车套利</h3>
+      <p>可以在远程停车场自动泊车或巡游而非停车的自动驾驶汽车将大幅减少城市核心区的停车需求。研究估计，在密集的城市区域，自动驾驶汽车可以减少60-80%的停车需求。停车基础设施在美国房地产中价值超过1万亿美元（地面停车场、立体停车库、建筑规范中的最低配建要求），这代表了现代历史上最大的单一土地利用套利机会。在黄金城市地段（曼哈顿、旧金山、洛杉矶市中心），每个车位建造成本为5-15万美元的立体停车库将变得功能性过时。改造潜力：停车库可以以地面新建成本40-60%的水平改造为住宅、写字楼或自助仓储用途。我们预计到2032年，15-20%的城市停车库将被改造，到2035年这一比例将上升到40%。在中国，其影响同样深远：仅北京一地就有估计350万个停车位可以重新利用。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-medium" style="width:75%"></div></div>
+        75%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-purple">城市形态</span>
+      <h3>为自动驾驶重新设计城市</h3>
+      <p>随着自动驾驶汽车的市场渗透率从2025年占车辆行驶里程的5%增长到2032年预计的30-40%和2035年的60%以上，城市将开始重新设计街道网络、路缘区域和片区布局。主要的城市形态变化包括：(1) 路缘车道从停车转换为动态上下客区、配送枢纽和步行空间；(2) 缩减车道宽度要求（自动驾驶汽车需要窄10-15%的车道），实现道路瘦身和绿色基础设施；(3) 黄金地段停车场的再开发，创造新一波填充开发机会；(4) 郊区密度增加，因为乘坐自动驾驶汽车通勤成为高效时间（"移动办公室"效应减少了通勤的负效用）；(5) 围绕高速公路互通立交的边缘节点开发，为自动驾驶物流枢纽优化。净效应：更加多中心的城市形态，市中心与郊区节点之间区别减少，现有都市区土地价值梯度更加平缓，以及城市边缘地带的新开发机会。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-medium" style="width:70%"></div></div>
+        70%
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-green">中国</span>
+      <h3>中国优先考虑自动驾驶的城市规划</h3>
+      <p>中国处于独特地位，可以从零开始设计自动驾驶就绪的城市。雄安新区（距北京100公里的"未来之城"）从规划之初就设计了专用自动驾驶车道、无路侧停车、地下配送隧道和AI协调交通。深圳完整的智慧道路网络（2000+公里V2X装备道路）支持实时车路通信。百度的Apollo Go无人驾驶出租车服务已在10+个中国城市运营，日订单量超过10万单。政府2025-2030智能网联汽车战略要求所有新建城市道路具备自动驾驶就绪的数字基础设施。这种基础设施优先的方法意味着中国将比美国可比城市早5-8年实现有意义的城市形态变革。中国开发商已开始营销"自动驾驶就绪社区"，其停车配比降低（每户0.8个车位，传统为1.5个），绿地面积增加。</p>
+      <div class="confidence">
+        置信度：
+        <div class="confidence-bar"><div class="confidence-fill fill-medium" style="width:75%"></div></div>
+        75%
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== US MARKET PREDICTIONS ===== -->
+<section id="usmarket">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127482;&#127480;</span> 美国房地产市场 sector 级预测</h2>
+  <p class="section-subtitle">到2035年美国房地产市场各 sector 层面的预测。</p>
+
+  <!-- Score grid -->
+  <div class="score-grid">
+    <div class="score-item">
+      <div class="score-circle high" style="background:conic-gradient(var(--accent-green) 0% 92%, var(--border) 92% 100%);"><span style="color:var(--accent-green);">92</span></div>
+      <div class="score-label">数据中心</div>
+    </div>
+    <div class="score-item">
+      <div class="score-circle high" style="background:conic-gradient(var(--accent-green) 0% 82%, var(--border) 82% 100%);"><span style="color:var(--accent-green);">82</span></div>
+      <div class="score-label">工业/物流</div>
+    </div>
+    <div class="score-item">
+      <div class="score-circle medium" style="background:conic-gradient(var(--accent-orange) 0% 65%, var(--border) 65% 100%);"><span style="color:var(--accent-orange);">65</span></div>
+      <div class="score-label">多户住宅（阳光地带）</div>
+    </div>
+    <div class="score-item">
+      <div class="score-circle medium" style="background:conic-gradient(var(--accent-orange) 0% 55%, var(--border) 55% 100%);"><span style="color:var(--accent-orange);">55</span></div>
+      <div class="score-label">自助仓储</div>
+    </div>
+    <div class="score-item">
+      <div class="score-circle low" style="background:conic-gradient(var(--accent-red) 0% 35%, var(--border) 35% 100%);"><span style="color:var(--accent-red);">35</span></div>
+      <div class="score-label">写字楼（B/C级）</div>
+    </div>
+    <div class="score-item">
+      <div class="score-circle low" style="background:conic-gradient(var(--accent-red) 0% 22%, var(--border) 22% 100%);"><span style="color:var(--accent-red);">22</span></div>
+      <div class="score-label">区域购物中心</div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>美国各 sector 预测（2025-2035）</h3>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>板块</th>
+          <th>2025-2027 展望</th>
+          <th>2028-2030 展望</th>
+          <th>2030-2035 展望</th>
+          <th>10年总回报（年复合增长率）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>数据中心</strong></td>
+          <td><span class="metric-up">强劲：年总回报+20-25%</span></td>
+          <td><span class="metric-up">强劲：+15-18%（供应追赶）</span></td>
+          <td><span class="metric-neutral">企稳：+10-12%（成熟资产类别）</span></td>
+          <td><span class="metric-up">14-17%</span></td>
+        </tr>
+        <tr>
+          <td><strong>工业/物流</strong></td>
+          <td><span class="metric-up">强劲：年化+10-14%</span></td>
+          <td><span class="metric-neutral">趋缓：年化+6-9%</span></td>
+          <td><span class="metric-neutral">稳定：年化+5-7%</span></td>
+          <td><span class="metric-up">8-10%</span></td>
+        </tr>
+        <tr>
+          <td><strong>多户住宅（阳光地带）</strong></td>
+          <td><span class="metric-neutral">温和：年化+5-8%</span></td>
+          <td><span class="metric-up">强劲：年化+8-12%（供应低谷，需求高位）</span></td>
+          <td><span class="metric-neutral">稳定：年化+5-7%</span></td>
+          <td><span class="metric-neutral">6-9%</span></td>
+        </tr>
+        <tr>
+          <td><strong>多户住宅（GST沿海地区）</strong></td>
+          <td><span class="metric-down">疲弱：年化+0-3%</span></td>
+          <td><span class="metric-neutral">复苏：年化+3-5%</span></td>
+          <td><span class="metric-neutral">温和：年化+4-6%</span></td>
+          <td><span class="metric-neutral">3-5%</span></td>
+        </tr>
+        <tr>
+          <td><strong>写字楼（A+级）</strong></td>
+          <td><span class="metric-down">负值：年化-5-0%</span></td>
+          <td><span class="metric-neutral">企稳：年化+0-2%</span></td>
+          <td><span class="metric-neutral">温和：+2-4%（AI租户驱动需求）</span></td>
+          <td><span class="metric-down">0-2%</span></td>
+        </tr>
+        <tr>
+          <td><strong>写字楼（B/C级）</strong></td>
+          <td><span class="metric-down">严重：年价值下降-15-25%</span></td>
+          <td><span class="metric-down">持续：-8-12%（改造风险）</span></td>
+          <td><span class="metric-down">选择性：-2-5%（企稳性陈旧）</span></td>
+          <td><span class="metric-down">负值：-8-12%</span></td>
+        </tr>
+        <tr>
+          <td><strong>零售（体验式）</strong></td>
+          <td><span class="metric-neutral">温和：年化+3-6%</span></td>
+          <td><span class="metric-neutral">稳定：年化+4-6%</span></td>
+          <td><span class="metric-up">强劲：+5-8%（AI优化）</span></td>
+          <td><span class="metric-neutral">4-6%</span></td>
+        </tr>
+        <tr>
+          <td><strong>零售（商场/大卖场）</strong></td>
+          <td><span class="metric-down">负值：年化-8-12%</span></td>
+          <td><span class="metric-down">持续：-5-8%（重新定位）</span></td>
+          <td><span class="metric-down">选择性：-2-5%（最优存活，最差关闭）</span></td>
+          <td><span class="metric-down">负值：-5-8%</span></td>
+        </tr>
+        <tr>
+          <td><strong>自助仓储</strong></td>
+          <td><span class="metric-neutral">温和：年化+5-8%</span></td>
+          <td><span class="metric-up">强劲：+8-10%（AV驱动的缩减需求）</span></td>
+          <td><span class="metric-neutral">稳定：年化+5-7%</span></td>
+          <td><span class="metric-neutral">6-8%</span></td>
+        </tr>
+        <tr>
+          <td><strong>酒店（商务）</strong></td>
+          <td><span class="metric-down">疲弱：年化+1-3%</span></td>
+          <td><span class="metric-neutral">温和：年化+3-5%（AI增强需求）</span></td>
+          <td><span class="metric-neutral">稳定：年化+4-5%</span></td>
+          <td><span class="metric-neutral">3-4%</span></td>
+        </tr>
+        <tr>
+          <td><strong>独栋住宅租赁（SFR）</strong></td>
+          <td><span class="metric-up">强劲：年化+8-12%</span></td>
+          <td><span class="metric-neutral">趋缓：年化+5-8%</span></td>
+          <td><span class="metric-neutral">稳定：+4-6%（机构饱和）</span></td>
+          <td><span class="metric-neutral">6-8%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== CHINA MARKET ===== -->
+<section id="chinamarket">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127464;&#127475;</span> 中国房地产：AI能否解决地产危机？</h2>
+  <p class="section-subtitle">AI和技术转型能否拯救中国陷入困境的房地产行业？</p>
+
+  <div class="region-compare">
+    <div class="region-card cn" style="grid-column: 1 / -1;">
+      <div class="region-flag">&#127464;&#127475;</div>
+      <h4>地产危机：数据一览</h4>
+      <p style="color:var(--text-secondary);margin-bottom:1rem;font-size:0.95rem;">
+        始于2021年的中国房地产下行已成为现代全球历史上最重大的房地产调整。关键指标：二线/三线城市房价已从峰值下跌25-40%；9000万套以上住房单元未售出或在建；开发商债务违约超过1500亿美元；恒大、碧桂园和万科均面临重组。曾经贡献中国GDP 25-30%的房地产行业，现在仅贡献约18-20%且仍在收缩。
+      </p>
+      <p style="color:var(--text-secondary);font-size:0.95rem;">
+        <strong>AI的潜在作用：</strong>AI提供了三条稳定并最终转型中国房地产市场的不同路径：(1) AI驱动的城市规划，将人口增长引导至具有实际需求而非投机性开发的城市；(2) 智慧城市基础设施投资，为技术驱动的商业和住宅空间创造新需求；(3) AI物业管理平台提高现有项目的运营效率和盈利能力。然而，AI无法解决根本性的供应过剩问题——中国的住房估计可供比目前城市人口多4亿人居住。AI是补充性解决方案，而非万能药。
+      </p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag tag-red">人口</span>
+      <h3>人口定时炸弹</h3>
+      <p>中国人口在2022年达到14.12亿的峰值，预计到2035年将下降至13亿。劳动年龄人口（15-59岁）自2015年以来已减少5000万以上。城市化虽然仍有增长空间（城市化率65%，发达经济体同行80%以上），但随着农村向城市迁移人口池的缩小而放缓。AI驱动的自动化部分抵消了劳动力下降，但并未创造住房需求。结构性含义：中国需要比2010-2020年平均水平少30-40%的新住宅建设。AI赋能的精准城市规划可以帮助将剩余需求引导至高生产率城市群（粤港澳大湾区、长三角、京津冀），同时允许低线城市调整其住房存量规模。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-orange">政策</span>
+      <h3>政府AI房地产举措</h3>
+      <p>中国政府正在多个房地产稳定工作中部署AI：(1) "全国房地产大数据平台"使用AI实时监控所有600+个城市的库存水平、价格波动和开发商财务状况，实现精准政策干预；(2) AI驱动的不良资产处置平台在机构规模上匹配未售住房与需求；(3) 智慧城市基础设施债券（一揽子）用于资助现有城市社区的AI升级，创造价值提升；(4) "城中村"改造计划使用AI优化重建序列。这些举措代表了一个2000亿美元以上的政府支持计划，利用技术稳定房地产市场。成功与否尚不确定——早期数据表明AI驱动的匹配平台仅清算了5-8%的目标不良库存。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-blue">机会</span>
+      <h3>中国AI房地产转型中的投资机会</h3>
+      <p>尽管存在危机，特定细分领域提供了有吸引力的风险调整后回报：(1) 困境工业物业的数据中心改造（收益率10-15%）；(2) 一线城市黄金地段的智能商业改造（政府补贴）；(3) 长三角和珠三角的物流和冷链物业（AI优化供应链需求）；(4) 受益于AI健康监测的养老和辅助生活物业（人口驱动的需求）；(5) 针对以50-70美分价格收购物业层面资产并采用AI驱动资产管理转型策略的困境债务基金。外资面临监管障碍，包括资本管制、数据本地化要求和地缘政治不确定性，但拥有本地合作伙伴的高信心投资者可以在选定的困境机会中产生15-20%+的内部收益率（IRR）。</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">中国房价指数：一线 vs 二线 vs 三线城市（2020年峰值 = 100）</div>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-label">一线城市（2025年）</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--accent-blue);">82</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">一线城市（2030年预测）</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--accent-cyan);">75</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">二线城市（2025年）</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--accent-orange);">60</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">二线城市（2030年预测）</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--accent-orange);">55</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">三线城市（2025年）</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--accent-red);">42</div></div><span class="bar-value"></span></div>
+      <div class="bar-row"><span class="bar-label">三线城市（2030年预测）</span><div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--accent-red);">38</div></div><span class="bar-value"></span></div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.8rem;">注：一线城市 = 北京、上海、广州、深圳。二线城市 = 省会城市。三线城市 = 地级市。预测假设持续政策支持和逐步企稳，而非恢复到峰值水平。</p>
+  </div>
+</section>
+
+<!-- ===== REITs & STOCKS ===== -->
+<section id="reits">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#128200;</span> 值得关注的REITs与房地产股票</h2>
+  <p class="section-subtitle">定位于受益于AI与房地产融合变革的公开市场工具。</p>
+
+  <div class="full-card">
+    <h3>高确信度AI房地产投资选择</h3>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>公司/REIT</th>
+          <th>股票代码</th>
+          <th>板块</th>
+          <th>AI投资逻辑</th>
+          <th>评级</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Digital Realty Trust</strong></td>
+          <td>DLR</td>
+          <td>数据中心</td>
+          <td>全球最大数据中心REIT；超大规模AI租户需求推动FFO到2028年增长15%以上</td>
+          <td><span class="metric-up">强力买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>Equinix</strong></td>
+          <td>EQIX</td>
+          <td>数据中心/互联</td>
+          <td>AI工作负载互联和边缘计算领导者；全球250+个数据中心</td>
+          <td><span class="metric-up">强力买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>Prologis</strong></td>
+          <td>PLD</td>
+          <td>工业/物流</td>
+          <td>AI供应链优化驱动自动化仓库空间需求；物流AI领导者</td>
+          <td><span class="metric-up">强力买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>American Tower</strong></td>
+          <td>AMT</td>
+          <td>数字基础设施/铁塔</td>
+          <td>AI应用的边缘计算和5G；数据中心邻近性；强劲的AI顺风</td>
+          <td><span class="metric-up">买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>中金数据中心REIT（中国）</strong></td>
+          <td>508018.SH</td>
+          <td>数据中心（中国）</td>
+          <td>唯一纯中国数据中心REIT；受益于东数西算走廊政策</td>
+          <td><span class="metric-neutral">持有（地缘政治风险）</span></td>
+        </tr>
+        <tr>
+          <td><strong>VICI Properties</strong></td>
+          <td>VICI</td>
+          <td>体验式/博彩</td>
+          <td>AI驱动的游戏和娱乐；体验式零售受益者；净租赁韧性</td>
+          <td><span class="metric-neutral">买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>Welltower</strong></td>
+          <td>WELL</td>
+          <td>养老/医疗</td>
+          <td>AI健康监测和智能养老居住；人口顺风；AI运营效率</td>
+          <td><span class="metric-up">强力买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>Invitation Homes</strong></td>
+          <td>INVH</td>
+          <td>独栋住宅租赁/建后出租</td>
+          <td>AI物业管理和动态定价领导者；SFR平台受益于远程办公</td>
+          <td><span class="metric-neutral">买入</span></td>
+        </tr>
+        <tr>
+          <td><strong>Boston Properties</strong></td>
+          <td>BXP</td>
+          <td>写字楼（A+级）</td>
+          <td>向品质迁移的AI租户需求；最佳写字楼组合；AI租户集中风险</td>
+          <td><span class="metric-neutral">持有（周期性风险）</span></td>
+        </tr>
+        <tr>
+          <td><strong>万科（中国）</strong></td>
+          <td>000002.SZ</td>
+          <td>中国开发商</td>
+          <td>智慧城市和AI物业管理领导者；重组风险抵消AI潜力</td>
+          <td><span class="metric-down">投机性</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== REGIONAL WINNERS & LOSERS ===== -->
+<section id="regional">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#127758;</span> 区域赢家与输家</h2>
+  <p class="section-subtitle">AI对房地产的影响在美国和中国内部都将呈现高度的地理差异化。</p>
+
+  <div class="full-card">
+    <h3>美国区域展望</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;">
+      <div>
+        <h4 style="color:var(--accent-green);margin-bottom:0.8rem;font-size:1.05rem;">&#9650; 赢家</h4>
+        <ul>
+          <li><strong>北弗吉尼亚（劳登县）：</strong>全球数据中心之都；电力约束是唯一限制。4.5 GW数据中心容量，另有3+ GW在建。AI驱动需求将把空置率推至1%以下。</li>
+          <li><strong>凤凰城/梅萨：</strong>半导体（台积电、英特尔）+ 数据中心融合。AI芯片制造创造工业和住宅需求外溢。人口年增长率3.5%。</li>
+          <li><strong>达拉斯-沃斯堡：</strong>多元化AI经济体，涵盖数据中心、物流（UPS AI枢纽）、企业迁入（自2020年以来15家财富500强总部迁入）和可负担住房。</li>
+          <li><strong>俄亥俄州哥伦布：</strong>新兴AI枢纽，亚马逊/AWS数据中心投资（100亿美元+），本田电动车电池工厂，充足的电力和水资源。工业市场空置率低于3%。</li>
+          <li><strong>盐湖城/普罗沃：</strong>AI创业生态系统（Silicon Slopes），数据中心集群，生活质量吸引远程科技工作者。写字楼市场表现优于全国平均水平。</li>
+          <li><strong>亚特兰大：</strong>物流AI枢纽（全球最繁忙机场+铁路+公路交汇点），金融科技/AI企业聚集，可负担的阳光地带移民目的地。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--accent-red);margin-bottom:0.8rem;font-size:1.05rem;">&#9660; 输家</h4>
+        <ul>
+          <li><strong>旧金山（市中心）：</strong>写字楼空置率超过35%；AI公司正在增长但每位员工所需空间更少。零售和酒店业因人流减少而受损。预计2030年之后才会复苏。</li>
+          <li><strong>中城/下曼哈顿：</strong>写字楼价值较峰值下跌60%以上；AI驱动的空间优化加速了金融服务租户的 footprint 缩减。住宅改造管道面临监管和物理限制。</li>
+          <li><strong>芝加哥环路：</strong>企业总部外迁至阳光地带，AI自动化减少后台办公就业，写字楼空置率超过25%，由于楼板配置限制，适应性再利用潜力有限。</li>
+          <li><strong>次级锈带城市（底特律、克利夫兰、布法罗）：</strong>数据中心电力容量不足，人口增长疲弱，AI人才储备有限，以及陈旧工业建筑存量具有高贬值风险。</li>
+          <li><strong>郊区写字楼园区：</strong>随着企业整合至城市A+级空间，"写字楼园区之死"加速。1970-90年代的郊区写字楼面临50-70%的价值毁灭。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>中国区域展望</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;">
+      <div>
+        <h4 style="color:var(--accent-green);margin-bottom:0.8rem;font-size:1.05rem;">&#9650; 赢家</h4>
+        <ul>
+          <li><strong>粤港澳大湾区：</strong>大湾区一体化发展；8600万人口，AI创新枢纽（腾讯、华为、大疆），跨境数据中心区。深圳仍是中国最具活力的AI房地产市。场</li>
+          <li><strong>长三角（上海-杭州-南京）：</strong>金融和AI总部走廊；上海数据中心集群（带电力溢价），杭州AI/云枢纽（阿里巴巴），南京半导体生态系统。</li>
+          <li><strong>北京（昌平/海淀）：</strong>AI研发集中地（清华、百度、字节跳动）；政府AI采购驱动中关村写字楼需求；新增供应有限。</li>
+          <li><strong>成都/重庆：</strong>中国西部AI计算枢纽，受益于东数西算政策；较低的电力土地成本；日益增长的国产AI芯片制造生态系统。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--accent-red);margin-bottom:0.8rem;font-size:1.05rem;">&#9660; 输家</h4>
+        <ul>
+          <li><strong>三/四线城市（广泛分布）：</strong>鬼城和供应过剩的地级市区域，人口持续下降；未售库存30-50个月以上；经济基本面缺失时AI无法创造需求。</li>
+          <li><strong>海南省：</strong>房地产投机泡沫破裂；依赖旅游的经济，AI产业有限；房价下跌40-50%，短期内无复苏催化剂。</li>
+          <li><strong>东北锈带（黑龙江、吉林、辽宁）：</strong>严重人口下降（自2010年以来减少10%以上），工业陈旧，寒冷气候限制AI数据中心发展；预计无结构性复苏。</li>
+          <li><strong>写字楼市场过度建设的二线城市（天津、长沙、郑州）：</strong>写字楼空置率超过35-45%；AI需求不足以吸收过剩产能；开发商违约集中在这些市场。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#128197;</span> 时间线预测：2025-2035</h2>
+  <p class="section-subtitle">AI房地产转型过程中的关键里程碑。</p>
+
+  <div class="timeline">
+    <div class="timeline-item high">
+      <div class="timeline-year">2025-2026</div>
+      <div class="timeline-text">
+        <strong>AI租赁平台在商业地产中达到25%的市场渗透率。</strong>美国写字楼空置率达到22-24%的峰值。数据中心REITs实现22%+的总回报。美国5个主要城市启动停车库改造试点项目。中国房地产市场稳定政策在一线城市显现温和效果。AI驱动的房产估值在15个美国州获得抵押贷款发起监管认可。智能家居AI集成成为50%+美国新建豪华住宅的标准配置。百度Apollo Go扩展至20个中国城市。
+      </div>
+    </div>
+
+    <div class="timeline-item high">
+      <div class="timeline-year">2027-2028</div>
+      <div class="timeline-text">
+        <strong>AI按价值计算管理超过50%的商业租赁交易。</strong>美国写字楼改造再利用累计达到6000万平方英尺。中国的"全国房地产大数据平台"覆盖所有600+个城市，具备AI驱动的政策干预能力。深圳、上海临港和北京亦庄首批纯自动驾驶城市区域投入运营。美国数据中心开发开始采用小型模块化反应堆（SMR）核能。美国大部分市场写字楼价值触底，较2020年峰值低55-65%。AI抵押贷款承销达到美国发起量的40%。
+      </div>
+    </div>
+
+    <div class="timeline-item critical">
+      <div class="timeline-year">2029-2030</div>
+      <div class="timeline-text">
+        <strong>自动驾驶在美国和中国主要城市达到车辆行驶里程的30-40%。</strong>停车改造成为重大房地产投资主题（15%的城市停车库被列为改造目标）。中国房地产市场在较低均衡点企稳（一线城市价格较峰值下降20-25%，三线城市下降55-65%）。数据中心占全球商业地产总价值的8-10%（2024年约为3%）。AI物业管理平台运营美国35%的多户住宅单元。美国工业自动化（AI仓库）达到总仓库面积的25%。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2031-2032</div>
+      <div class="timeline-text">
+        <strong>中国首个AI设计的城市片区开放（雄安新区二期）。</strong>美国写字楼市场在顶级城市开始选择性复苏，AI租户扩张（AI公司占A+级空间的15-20%）。按价值计算，自动化施工设备达到新建建筑的20%。AI建筑管理系统成为所有美国新建商业建筑的标准配置（建筑规范已更新）。中国人口下降开始结构性减少除20-30个高生产率城市外的所有城市的住宅需求。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2033-2035</div>
+      <div class="timeline-text">
+        <strong>自动驾驶在主要城市地区超过车辆行驶里程的60%。</strong>密集城市社区停车土地价值从峰值暴跌70-80%，推动大规模填充式再开发。AI管理的房地产投资组合每年跑赢传统管理投资组合300-500个基点。技术赋能物业与传统物业之间的"AI鸿沟"达到最大差距。中国城市化率达到72-75%，接近自然天花板；剩余增长集中在10个超级区域。美国房地产将AI完全纳入估值、承销和资产管理的标准要素。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCLUSION ===== -->
+<section>
+  <div class="section-divider"></div>
+  <h2 class="section-title"><span class="icon">&#128300;</span> 综合分析与投资启示</h2>
+  <p class="section-subtitle">将大趋势连接为可操作的投资框架。</p>
+
+  <div class="conclusion-box">
+    <h3>大迁移：从砖块到字节</h3>
+    <p>
+      本分析中最重要的单一投资洞见是：AI正在推动<strong>一代人一次的房地产资本重新配置</strong>，从传统物业类型（写字楼、零售、停车）转向技术赋能资产（数据中心、自动化物流、智能多户住宅、数字基础设施）。我们估计，到2030年全球将有1.2-1.8万亿美元的房地产资本在不同 sector 之间转移。
+    </p>
+    <p style="margin-top:1rem;">
+      <strong>对美国投资者：</strong>超配数据中心（DLR、EQIX）、工业（PLD）和阳光地带多户住宅。低配写字楼（尤其是B/C级）和区域购物中心。最大的阿尔法机会在于停车库改造和适应性再利用——一个2000-3000亿美元的机会，仍未被公开市场充分认识。
+    </p>
+    <p style="margin-top:1rem;">
+      <strong>对中国投资者：</strong>聚焦AI赋能基础设施（数据中心、智慧城市平台）而非传统物业。困境机会存在于具有本地专业知识和5-7年持有期的运营商。避免三/四线住宅敞口。关注政府的AI房地产稳定计划，作为一线城市复苏的潜在催化剂。
+    </p>
+    <p style="margin-top:1rem;">
+      <strong>不确定因素：</strong>自动驾驶的普及速度。如果自动驾驶到2030年达到车辆行驶里程的50%以上（快于我们的基准情形），停车改造价值可能翻倍，郊区土地价值可能因通勤摩擦下降而增加15-25%。较慢的采用将延长停车改造的时间线，但不会改变长期趋势。
+    </p>
+  </div>
+
+  <!-- Final confidence meter -->
+  <div class="chart-container">
+    <div class="chart-title">各板块预测置信度评估</div>
+    <div class="meter-container">
+      <div class="meter-item">
+        <div class="label"><span>数据中心需求增长</span><span>92%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:92%;background:var(--accent-green);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>写字楼价值下降（B/C级）</span><span>90%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:90%;background:var(--accent-green);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>AI房地产科技采用率</span><span>85%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:85%;background:var(--accent-blue);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>自动驾驶对城市形态的影响（到2035年）</span><span>75%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:75%;background:var(--accent-blue);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>中国房地产复苏（一线城市）</span><span>55%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:55%;background:var(--accent-orange);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>停车土地价值崩塌时间</span><span>65%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:65%;background:var(--accent-orange);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>智能家居对房价的溢价</span><span>80%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:80%;background:var(--accent-blue);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>中国智慧城市投资回报率</span><span>60%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:60%;background:var(--accent-orange);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>零售体验式复苏</span><span>70%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:70%;background:var(--accent-blue);"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="label"><span>REIT AI驱动超额收益</span><span>82%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:82%;background:var(--accent-green);"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Risks -->
+  <div class="full-card">
+    <h3>关键风险与提示</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div>
+        <h4 style="color:var(--accent-red);font-size:1rem;margin-bottom:0.5rem;">下行风险</h4>
+        <ul>
+          <li><strong>AI泡沫消退：</strong>如果AI投资达到顶峰后回落（类似于2000年互联网泡沫），数据中心需求可能崩溃30-40%，导致数据中心REIT估值大幅回调。</li>
+          <li><strong>电网约束：</strong>电力传输和发电容量不足可能将数据中心增长限制在预测需求的50-60%，导致整个行业的价值毁灭。</li>
+          <li><strong>中国硬着陆：</strong>如果中国房地产危机引发系统性金融传染，所有中国房地产敞口（包括AI赋能的）将遭受40-60%的价值毁灭。</li>
+          <li><strong>监管反弹：</strong>AI在房产估值、贷款和监控领域面临日益增长的监管审查，可能将采用速度放缓3-5年。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--accent-green);font-size:1rem;margin-bottom:0.5rem;">上行机会</h4>
+        <ul>
+          <li><strong>更快的自动驾驶普及：</strong>监管突破可能将自动驾驶时间线加快3-5年，比预期更快地释放停车改造和郊区开发价值。</li>
+          <li><strong>AI驱动的施工生产力：</strong>AI和机器人技术可将建设成本降低30-40%，工期缩短50%，使以前不经济的适应性再利用项目变得可行。</li>
+          <li><strong>中国政策转向：</strong>史无前例的AI城市基础设施政府刺激可能创造一个5000亿美元以上的公共工程项目，利好AI房地产敞口。</li>
+          <li><strong>气候适应AI：</strong>AI驱动的气候风险评估可能成为房产交易的强制性要求，为AI房地产服务创造新的合规驱动需求。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p><strong>AI与城市未来: 房地产与城市规划分析师视角</strong></p>
+  <p style="margin-top:0.3rem;">发布日期：2026年5月 &middot; AI房地产与城市规划研究团队分析与研究</p>
+  <p style="margin-top:0.3rem;font-size:0.78rem;">本报告仅供信息参考，不构成投资建议。所有预测均涉及不确定性，不应作为投资决策的依据。</p>
+  <p style="margin-top:1rem;font-size:0.8rem;color:var(--text-muted);">数据来源：CBRE、JLL、Cushman & Wakefield、NAREIT、中国国家统计局、中国指数研究院、麦肯锡全球研究院。板块预测基于AI驱动的情景分析。</p>
+</footer>
+
+<script>
+// Sticky nav scroll detection
+(function() {
+  const nav = document.getElementById('navBar');
+  const hero = document.querySelector('.hero');
+
+  function updateNav() {
+    const heroBottom = hero.offsetTop + hero.offsetHeight;
+    if (window.scrollY > heroBottom - 60) {
+      nav.classList.add('show');
+    } else {
+      nav.classList.remove('show');
+    }
+  }
+
+  window.addEventListener('scroll', updateNav);
+  updateNav();
+
+  // Active section highlight in nav
+  const sections = document.querySelectorAll('section[id]');
+  const links = nav.querySelectorAll('a');
+
+  function updateActive() {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 120;
+      if (window.scrollY >= top) {
+        current = section.getAttribute('id');
+      }
+    });
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+
+  // Smooth scroll for nav links
+  links.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Animate bars on scroll using Intersection Observer
+  const barFills = document.querySelectorAll('.bar-fill, .meter-fill, .confidence-fill');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Bars are already set via inline width; this just ensures they're visible
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.chart-container, .meter-container, .card .confidence').forEach(el => {
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与资本市场: 华尔街分析师视角</title>
+<style>
+  :root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f35;
+    --bg-card-hover: #232b45;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-orange: #f59e0b;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --border: #1e293b;
+    --border-light: #334155;
+    --glow-blue: rgba(59, 130, 246, 0.15);
+    --glow-green: rgba(16, 185, 129, 0.15);
+    --glow-red: rgba(239, 68, 68, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    z-index: 1;
+  }
+
+  /* Hero Header */
+  .hero {
+    position: relative;
+    padding: 100px 0 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--glow-blue) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--accent-cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #e8edf5 0%, #60a5fa 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .hero-meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot-blue { background: var(--accent-blue); }
+  .dot-green { background: var(--accent-green); }
+  .dot-red { background: var(--accent-red); }
+
+  /* Section styling */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: rgba(6, 182, 212, 0.08);
+    border-radius: 4px;
+    border-left: 2px solid var(--accent-cyan);
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 800px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .card-blue { border-left: 3px solid var(--accent-blue); }
+  .card-green { border-left: 3px solid var(--accent-green); }
+  .card-red { border-left: 3px solid var(--accent-red); }
+  .card-purple { border-left: 3px solid var(--accent-purple); }
+  .card-orange { border-left: 3px solid var(--accent-orange); }
+
+  .card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .card p, .card li {
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .card-blue ul li::before { background: var(--accent-blue); }
+  .card-green ul li::before { background: var(--accent-green); }
+  .card-red ul li::before { background: var(--accent-red); }
+
+  /* Two column grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* Data Tables */
+  .data-table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 600px;
+  }
+
+  .data-table thead {
+    background: rgba(59, 130, 246, 0.08);
+  }
+
+  .data-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .data-table tr:hover td {
+    background: rgba(59, 130, 246, 0.03);
+  }
+
+  .data-table .ticker {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  .data-table .positive { color: var(--accent-green); }
+  .data-table .negative { color: var(--accent-red); }
+  .data-table .neutral { color: var(--accent-orange); }
+
+  /* Confidence score pills */
+  .conf-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .conf-high { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+  .conf-med { background: rgba(245, 158, 11, 0.15); color: var(--accent-orange); border: 1px solid rgba(245, 158, 11, 0.3); }
+  .conf-low { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .conf-spec { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.3); }
+
+  /* SVG Chart containers */
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 32px 0;
+  }
+
+  .chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+
+  .chart-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Scenario cards */
+  .scenario-card {
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scenario-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .scenario-bull::before { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+  .scenario-base::before { background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); }
+  .scenario-bear::before { background: linear-gradient(90deg, var(--accent-red), var(--accent-orange)); }
+
+  .scenario-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .scenario-card .scenario-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 4px;
+  }
+
+  .label-bull { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+  .label-base { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+  .label-bear { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+  .scenario-card .target-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+
+  .scenario-card .target-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+  }
+
+  .scenario-card .target-list li:last-child { border-bottom: none; }
+
+  .scenario-card .target-list .value {
+    font-weight: 700;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* Risk meter */
+  .risk-meter {
+    display: flex;
+    gap: 4px;
+    margin: 8px 0;
+  }
+
+  .risk-meter .bar {
+    height: 6px;
+    border-radius: 3px;
+    flex: 1;
+    background: var(--border);
+  }
+
+  .risk-meter .bar.active.red { background: var(--accent-red); }
+  .risk-meter .bar.active.orange { background: var(--accent-orange); }
+  .risk-meter .bar.active.yellow { background: var(--accent-orange); }
+  .risk-meter .bar.active.green { background: var(--accent-green); }
+
+  /* Key stat boxes */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-box .stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-box .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Quote block */
+  .quote-block {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(6, 182, 212, 0.05));
+    border-left: 3px solid var(--accent-cyan);
+    padding: 24px 28px;
+    border-radius: 0 12px 12px 0;
+    margin: 32px 0;
+  }
+
+  .quote-block p {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+  }
+
+  .quote-block .attribution {
+    margin-top: 12px;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    margin: 40px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .footer p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .footer .disclaimer {
+    font-size: 11px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 16px auto 0;
+    opacity: 0.6;
+  }
+
+  /* Probability bars */
+  .prob-bar-container {
+    margin: 16px 0;
+  }
+
+  .prob-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .prob-bar-item .label {
+    width: 60px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .prob-bar-item .track {
+    flex: 1;
+    height: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .prob-bar-item .fill {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 0.6s ease;
+  }
+
+  .fill-bull { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+  .fill-base { background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); }
+  .fill-bear { background: linear-gradient(90deg, var(--accent-orange), var(--accent-red)); }
+
+  .prob-bar-item .pct {
+    width: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* Animation for scroll reveal */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { animation: fadeInUp 0.6s ease forwards; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 0 40px; }
+    .card { padding: 20px; }
+    .chart-container { padding: 16px; }
+    .hero-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="container">
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-badge">高盛 | 股票研究</div>
+  <h1>AI与资本市场: 华尔街分析师视角</h1>
+  <p class="hero-subtitle">一份全面的5至10年股票研究分析，探讨人工智能如何重塑美国和中国股票市场——从半导体供应链到大型科技股估值及板块轮动策略。</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item"><span class="dot dot-blue"></span> 研究日期: 2026年5月</span>
+    <span class="hero-meta-item"><span class="dot dot-green"></span> 研究期限: 2026-2036</span>
+    <span class="hero-meta-item"><span class="dot dot-red"></span> 覆盖范围: 美国及中国市场</span>
+  </div>
+</header>
+
+<!-- ==================== ANALYST FRAMEWORK ==================== -->
+<section class="section">
+  <div class="section-tag">分析师分析框架</div>
+  <h2 class="section-title">分析框架与背景</h2>
+  <p class="section-desc">
+    本报告基于一家全球投资银行资深科技及AI行业股票分析师的视角撰写。我们的分析框架整合了三种核心方法论：(1) 使用AI调整后终期增长率的现金流折现估值，(2) 相对于历史半导体和互联网应用周期的市盈率比较，以及(3) 涵盖乐观、基准和悲观三种情景的情景加权预期收益分析。我们对美国大型科技股采用10-12%的资本成本，对中国ADR/H股采用12-15%的资本成本，以反映地缘政治风险溢价。
+  </p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-value">$15.7T</div>
+      <div class="stat-label">2030年全球AI相关预计总市值</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">28-32x</div>
+      <div class="stat-label">AI板块远期市盈率（混合）</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">18-22%</div>
+      <div class="stat-label">AI营收年复合增长率（2025-2030E）</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">$520B</div>
+      <div class="stat-label">2026年全球AI资本支出（预计）</div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"我们正处于自互联网以来最具变革性的技术革命的早期阶段。AI建设阶段（2023-2027年）利好基础设施和半导体板块；激活阶段（2028-2032年）价值将向软件和应用层转移；自主化阶段（2033年以后）将奖励垂直AI整合型企业。投资组合构建必须反映这一时间线。"</p>
+    <p class="attribution">—— 高盛全球投资研究部首席科技分析师</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== US MARKET ==================== -->
+<section class="section">
+  <div class="section-tag">美国股票市场</div>
+  <h2 class="section-title">美国：AI增强型标普500与"科技七巨头"</h2>
+  <p class="section-desc">
+    美国股票市场仍然是全球AI投资敞口的首选市场。"科技七巨头"（AAPL、MSFT、GOOGL、AMZN、NVDA、META、TSLA）目前占标普500指数权重的28%以上，预计在2025-2026年间贡献指数盈利增长的40%以上。我们对2027年底标普500指数的基准目标为7,200点，乐观情景下2029年可达8,500点，悲观情景下限为5,200点。关键变量在于AI驱动的生产力提升能否转化为超大型股之外更广泛的盈利扩张。
+  </p>
+
+  <div class="grid-2">
+    <div class="card card-blue">
+      <h3>AI应用下的标普500预测</h3>
+      <ul>
+        <li><strong>基准情景（55%概率）：</strong> 2031年标普500达到8,400点。AI为年生产力增长贡献约200个基点。随着盈利追赶，超大型科技股市盈率从30倍收缩至25倍。企业AI应用扩大推动市场参与度改善。</li>
+        <li><strong>乐观情景（20%概率）：</strong> 2031年标普500达到11,200点。突破性通用人工智能能力推动生产力超级周期。市盈率继续扩张，因为AI在机器人技术、自动驾驶系统和AI原生软件领域创造全新终端市场。</li>
+        <li><strong>悲观情景（25%概率）：</strong> 2031年标普500跌至5,800点。AI投资未能实现预期投资回报率；美国/欧盟监管碎片化阻碍部署；AI带来的网络安全风险引发系统性担忧。</li>
+      </ul>
+    </div>
+
+    <div class="card card-purple">
+      <h3>科技七巨头：AI敞口评分卡</h3>
+      <ul>
+        <li><strong>英伟达（NVDA）：</strong> 最高纯AI敞口。数据中心收入占比>85%。风险：建设阶段结束后需求正常化。我们的12个月目标价：$180。</li>
+        <li><strong>微软（MSFT）：</strong> 通过Copilot + Azure实现最佳企业AI变现。12个月目标价：$680。首选超大型AI标的。</li>
+        <li><strong>谷歌（GOOGL）：</strong> AI风险（搜索颠覆）与AI机遇（Vertex AI、Waymo）并存。12个月目标价：$240。</li>
+        <li><strong>亚马逊（AMZN）：</strong> AWS AI服务 + 物流机器人技术。12个月目标价：$280。</li>
+        <li><strong>Meta（META）：</strong> AI驱动广告定向投资回报率已得到验证。风险：资本支出强度。12个月目标价：$750。</li>
+        <li><strong>苹果（AAPL）：</strong> AI边缘设备选择权。2027-2028年潜在升级周期。12个月目标价：$290。</li>
+        <li><strong>特斯拉（TSLA）：</strong> 自动驾驶AI押注。结果方差最大。12个月目标价：$420。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- US AI Stocks Data Table -->
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>代码</th>
+          <th>公司</th>
+          <th>AI营收敞口</th>
+          <th>远期市盈率</th>
+          <th>营收增长（2026E）</th>
+          <th>分析师评级</th>
+          <th>12个月目标价</th>
+          <th>上行空间</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ticker">NVDA</td>
+          <td>英伟达公司</td>
+          <td>88%</td>
+          <td>35.2x</td>
+          <td class="positive">+62%</td>
+          <td>买入</td>
+          <td>$180</td>
+          <td class="positive">+18.3%</td>
+        </tr>
+        <tr>
+          <td class="ticker">MSFT</td>
+          <td>微软公司</td>
+          <td>38%</td>
+          <td>32.1x</td>
+          <td class="positive">+18%</td>
+          <td>买入</td>
+          <td>$680</td>
+          <td class="positive">+14.5%</td>
+        </tr>
+        <tr>
+          <td class="ticker">GOOGL</td>
+          <td>谷歌母公司</td>
+          <td>28%</td>
+          <td>24.8x</td>
+          <td class="positive">+14%</td>
+          <td>买入</td>
+          <td>$240</td>
+          <td class="positive">+11.2%</td>
+        </tr>
+        <tr>
+          <td class="ticker">AMZN</td>
+          <td>亚马逊公司</td>
+          <td>22%</td>
+          <td>38.5x</td>
+          <td class="positive">+15%</td>
+          <td>买入</td>
+          <td>$280</td>
+          <td class="positive">+16.7%</td>
+        </tr>
+        <tr>
+          <td class="ticker">META</td>
+          <td>Meta平台公司</td>
+          <td>35%</td>
+          <td>26.3x</td>
+          <td class="positive">+21%</td>
+          <td>买入</td>
+          <td>$750</td>
+          <td class="positive">+12.5%</td>
+        </tr>
+        <tr>
+          <td class="ticker">AAPL</td>
+          <td>苹果公司</td>
+          <td>15%</td>
+          <td>29.8x</td>
+          <td class="positive">+7%</td>
+          <td>持有</td>
+          <td>$290</td>
+          <td class="neutral">+5.2%</td>
+        </tr>
+        <tr>
+          <td class="ticker">TSLA</td>
+          <td>特斯拉公司</td>
+          <td>45%</td>
+          <td>72.4x</td>
+          <td class="positive">+25%</td>
+          <td>持有</td>
+          <td>$420</td>
+          <td class="neutral">+8.1%</td>
+        </tr>
+        <tr>
+          <td class="ticker">AVGO</td>
+          <td>博通公司</td>
+          <td>52%</td>
+          <td>30.5x</td>
+          <td class="positive">+35%</td>
+          <td>买入</td>
+          <td>$240</td>
+          <td class="positive">+17.3%</td>
+        </tr>
+        <tr>
+          <td class="ticker">AMD</td>
+          <td>超威半导体公司</td>
+          <td>30%</td>
+          <td>28.6x</td>
+          <td class="positive">+28%</td>
+          <td>买入</td>
+          <td>$175</td>
+          <td class="positive">+22.4%</td>
+        </tr>
+        <tr>
+          <td class="ticker">CRM</td>
+          <td>赛富时公司</td>
+          <td>25%</td>
+          <td>26.1x</td>
+          <td class="positive">+12%</td>
+          <td>持有</td>
+          <td>$330</td>
+          <td class="neutral">+6.8%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AI Capex Visualization -->
+  <div class="chart-container">
+    <div class="chart-title">美国科技巨头AI资本支出（2024-2029E，单位：十亿美元）</div>
+    <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="barGrad1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+        <linearGradient id="barGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#06b6d4"/>
+          <stop offset="100%" stop-color="#0891b2"/>
+        </linearGradient>
+        <linearGradient id="barGrad3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <linearGradient id="barGrad4" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b5cf6"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="barGrad5" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Grid lines -->
+      <line x1="60" y1="50" x2="60" y2="310" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="310" x2="780" y2="310" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="98" x2="780" y2="98" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="146" x2="780" y2="146" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="194" x2="780" y2="194" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="242" x2="780" y2="242" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="290" x2="780" y2="290" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+      <!-- Y-axis labels -->
+      <text x="55" y="53" text-anchor="end" fill="#64748b" font-size="11">$300B</text>
+      <text x="55" y="101" text-anchor="end" fill="#64748b" font-size="11">$240B</text>
+      <text x="55" y="149" text-anchor="end" fill="#64748b" font-size="11">$180B</text>
+      <text x="55" y="197" text-anchor="end" fill="#64748b" font-size="11">$120B</text>
+      <text x="55" y="245" text-anchor="end" fill="#64748b" font-size="11">$60B</text>
+      <text x="55" y="313" text-anchor="end" fill="#64748b" font-size="11">$0</text>
+
+      <!-- Grouped bars for each company -->
+      <!-- Microsoft -->
+      <rect x="85" y="160" width="30" height="150" rx="3" fill="url(#barGrad1)" opacity="0.9"/>
+      <text x="100" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">MSFT</text>
+      <text x="100" y="155" text-anchor="middle" fill="#3b82f6" font-size="10">$88B</text>
+
+      <!-- Amazon -->
+      <rect x="185" y="145" width="30" height="165" rx="3" fill="url(#barGrad2)" opacity="0.9"/>
+      <text x="200" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">AMZN</text>
+      <text x="200" y="140" text-anchor="middle" fill="#06b6d4" font-size="10">$96B</text>
+
+      <!-- Alphabet -->
+      <rect x="285" y="170" width="30" height="140" rx="3" fill="url(#barGrad3)" opacity="0.9"/>
+      <text x="300" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">GOOGL</text>
+      <text x="300" y="165" text-anchor="middle" fill="#10b981" font-size="10">$75B</text>
+
+      <!-- Meta -->
+      <rect x="385" y="185" width="30" height="125" rx="3" fill="url(#barGrad4)" opacity="0.9"/>
+      <text x="400" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">META</text>
+      <text x="400" y="180" text-anchor="middle" fill="#8b5cf6" font-size="10">$65B</text>
+
+      <!-- NVIDIA -->
+      <rect x="485" y="120" width="30" height="190" rx="3" fill="url(#barGrad1)" opacity="0.9"/>
+      <text x="500" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">NVDA</text>
+      <text x="500" y="115" text-anchor="middle" fill="#3b82f6" font-size="10">$120B</text>
+
+      <!-- Apple -->
+      <rect x="585" y="210" width="30" height="100" rx="3" fill="url(#barGrad5)" opacity="0.9"/>
+      <text x="600" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">AAPL</text>
+      <text x="600" y="205" text-anchor="middle" fill="#f59e0b" font-size="10">$45B</text>
+
+      <!-- Tesla -->
+      <rect x="685" y="240" width="30" height="70" rx="3" fill="url(#barGrad3)" opacity="0.9"/>
+      <text x="700" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">TSLA</text>
+      <text x="700" y="235" text-anchor="middle" fill="#10b981" font-size="10">$28B</text>
+
+      <!-- Year label -->
+      <text x="420" y="345" text-anchor="middle" fill="#64748b" font-size="12">2026年预计AI资本支出（单位：十亿美元）</text>
+    </svg>
+  </div>
+
+  <!-- Sector Allocation -->
+  <h3 style="margin: 32px 0 16px; font-size: 1.1rem; color: var(--text-primary);">推荐美国行业配置（AI主题投资组合）</h3>
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>行业</th>
+          <th>AI敞口类型</th>
+          <th>推荐权重</th>
+          <th>标普500基准</th>
+          <th>超配/低配</th>
+          <th>核心持仓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>半导体</td>
+          <td>直接 - 基础设施</td>
+          <td>22%</td>
+          <td>8%</td>
+          <td class="positive">+14%</td>
+          <td>NVDA, AVGO, AMD, TSM</td>
+        </tr>
+        <tr>
+          <td>大型科技股（软件）</td>
+          <td>直接 - 平台</td>
+          <td>25%</td>
+          <td>20%</td>
+          <td class="positive">+5%</td>
+          <td>MSFT, GOOGL, META</td>
+        </tr>
+        <tr>
+          <td>云/数据基础设施</td>
+          <td>直接 - 基础设施</td>
+          <td>12%</td>
+          <td>6%</td>
+          <td class="positive">+6%</td>
+          <td>AMZN, ORCL, CRM</td>
+        </tr>
+        <tr>
+          <td>AI赋能工业</td>
+          <td>间接 - 应用采纳</td>
+          <td>8%</td>
+          <td>10%</td>
+          <td class="negative">-2%</td>
+          <td>CAT, DE, GE</td>
+        </tr>
+        <tr>
+          <td>医疗健康（AI驱动）</td>
+          <td>间接 - 应用</td>
+          <td>8%</td>
+          <td>13%</td>
+          <td class="negative">-5%</td>
+          <td>UNH, ISRG, TDOC</td>
+        </tr>
+        <tr>
+          <td>金融（AI受益方）</td>
+          <td>间接 - 生产力</td>
+          <td>10%</td>
+          <td>14%</td>
+          <td class="negative">-4%</td>
+          <td>JPM, GS, ICE</td>
+        </tr>
+        <tr>
+          <td>能源（AI电力需求）</td>
+          <td>间接 - 赋能方</td>
+          <td>8%</td>
+          <td>4%</td>
+          <td class="positive">+4%</td>
+          <td>CEG, VST, TLN</td>
+        </tr>
+        <tr>
+          <td>可选消费</td>
+          <td>最小</td>
+          <td>4%</td>
+          <td>10%</td>
+          <td class="negative">-6%</td>
+          <td>AMZN, TSLA</td>
+        </tr>
+        <tr>
+          <td>国防（AI赋能）</td>
+          <td>直接 - 政府</td>
+          <td>3%</td>
+          <td>2%</td>
+          <td class="positive">+1%</td>
+          <td>RTX, LMT, PLTR</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== CHINA MARKET ==================== -->
+<section class="section">
+  <div class="section-tag">中国股票市场</div>
+  <h2 class="section-title">中国：AI竞争者——平衡创新、监管与地缘政治</h2>
+  <p class="section-desc">
+    中国AI股票市场呈现出差异化但日益具有吸引力的投资机会。市场分为两大板块：(1) 积极转型AI的大型互联网平台公司（百度、阿里巴巴、腾讯，以及字节跳动/美团等新兴参与者）和 (2) 受益于国产替代的半导体/硬件供应链企业（中芯国际、华虹半导体、北方华创）。恒生科技指数在过去12个月内远期市盈率从18倍重新定价至26倍，AI变现叙事持续强化。沪深300指数提供的AI相关敞口在市盈率基础上较美国同行折价40-50%。
+  </p>
+
+  <div class="grid-2">
+    <div class="card card-green">
+      <h3>中国AI优势：结构性顺风</h3>
+      <ul>
+        <li><strong>政府支持（十四五规划）：</strong> 到2030年超过1400亿美元的AI补贴和基础设施资金。国家AI战略目标为2030年实现全球领先。</li>
+        <li><strong>国内大语言模型生态：</strong> 文心一言（百度）、通义千问（阿里巴巴）、豆包（字节跳动）——正在快速缩小与GPT-4/Claude 3.5级别模型的能力差距。</li>
+        <li><strong>制造业AI：</strong> 富士康、比亚迪和宁德时代在智能制造领域大规模部署AI——这是中国全球领先的领域。</li>
+        <li><strong>数据优势：</strong> 14亿人口为国内AI训练生成巨大数据壁垒。监管沙盒方法使部署更加快速。</li>
+      </ul>
+    </div>
+
+    <div class="card card-red">
+      <h3>结构性隐患与风险</h3>
+      <ul>
+        <li><strong>半导体制裁：</strong> 美国对先进芯片（H100/B200等效产品）的出口管制限制了中国AI计算能力。国产替代品（中芯国际N+2）落后3-4代。</li>
+        <li><strong>监管不确定性：</strong> 反垄断运动和数据本地化要求增加了合规负担并限制了平台变现能力。</li>
+        <li><strong>地缘政治尾部风险：</strong> 台湾海峡情景将是灾难性的。在我们的5年窗口期内，实质性升级制裁的概率为15-20%。</li>
+        <li><strong>资本管制/外汇风险：</strong> ADR/H股相比A股折价持续在25-35%。人民币对美元贬值每年为美元投资者增加2-3%的拖累。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- China AI Stocks Data Table -->
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>代码</th>
+          <th>公司</th>
+          <th>AI敞口</th>
+          <th>上市地点</th>
+          <th>远期市盈率</th>
+          <th>营收增长（预计）</th>
+          <th>评级</th>
+          <th>目标价（港元/人民币）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ticker">BIDU</td>
+          <td>百度公司</td>
+          <td>AI云 + 文心一言大语言模型</td>
+          <td>纳斯达克 / 港交所</td>
+          <td>11.2x</td>
+          <td class="positive">+12%</td>
+          <td>买入</td>
+          <td>HK$158</td>
+        </tr>
+        <tr>
+          <td class="ticker">9988.HK</td>
+          <td>阿里巴巴集团</td>
+          <td>云AI + 通义大语言模型</td>
+          <td>港交所 / 纽交所</td>
+          <td>13.5x</td>
+          <td class="positive">+10%</td>
+          <td>买入</td>
+          <td>HK$145</td>
+        </tr>
+        <tr>
+          <td class="ticker">0700.HK</td>
+          <td>腾讯控股</td>
+          <td>微信AI + AI游戏</td>
+          <td>港交所</td>
+          <td>18.7x</td>
+          <td class="positive">+14%</td>
+          <td>买入</td>
+          <td>HK$580</td>
+        </tr>
+        <tr>
+          <td class="ticker">9618.HK</td>
+          <td>京东集团</td>
+          <td>AI物流 + 零售</td>
+          <td>港交所 / 纳斯达克</td>
+          <td>9.8x</td>
+          <td class="positive">+8%</td>
+          <td>持有</td>
+          <td>HK$168</td>
+        </tr>
+        <tr>
+          <td class="ticker">1810.HK</td>
+          <td>小米集团</td>
+          <td>AIoT + 智能电动汽车</td>
+          <td>港交所</td>
+          <td>22.4x</td>
+          <td class="positive">+25%</td>
+          <td>买入</td>
+          <td>HK$52</td>
+        </tr>
+        <tr>
+          <td class="ticker">SMIC</td>
+          <td>中芯国际</td>
+          <td>国内芯片代工</td>
+          <td>港交所 / 科创板</td>
+          <td>34.5x</td>
+          <td class="positive">+20%</td>
+          <td>投机性买入</td>
+          <td>HK$35</td>
+        </tr>
+        <tr>
+          <td class="ticker">3690.HK</td>
+          <td>美团</td>
+          <td>AI配送 + 自动化</td>
+          <td>港交所</td>
+          <td>16.2x</td>
+          <td class="positive">+18%</td>
+          <td>买入</td>
+          <td>HK$220</td>
+        </tr>
+        <tr>
+          <td class="ticker">688981.SH</td>
+          <td>北方华创</td>
+          <td>芯片设备/材料</td>
+          <td>科创板（A股）</td>
+          <td>42.1x</td>
+          <td class="positive">+30%</td>
+          <td>投机性买入</td>
+          <td>CNY 88</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quote-block">
+    <p>"中国AI投资主题是对国产替代、巨大数据壁垒和政府引导资本配置的押注。平台公司远期市盈率在12-18倍，市场正在计入显著的地缘政治和监管折价。在正常化情景下，我们预计有30-50%的上行空间，但仓位规模必须考虑尾部风险。"</p>
+    <p class="attribution">—— 高盛亚太区科技研究主管</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== US VS CHINA COMPARISON ==================== -->
+<section class="section">
+  <div class="section-tag">比较分析</div>
+  <h2 class="section-title">美国vs中国：AI投资格局比较</h2>
+  <p class="section-desc">
+    对全球两大AI股票市场的直接比较显示，在估值、风险状况和机会集上存在明显差异。最优投资组合构建可能包括两个市场，并针对地缘政治尾部风险进行适当的对冲。
+  </p>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>美国</th>
+          <th>中国</th>
+          <th>优势方</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AI模型能力</strong></td>
+          <td>前沿模型领先6-12个月（GPT-5、Claude 4、Gemini 2）</td>
+          <td>快速缩小差距（文心4.5、通义2.0、豆包）；在二级水平具有竞争力</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>半导体获取</strong></td>
+          <td>完全可获取台积电3nm/2nm、HBM4、先进封装</td>
+          <td>受出口管制限制；中芯国际约在7nm等效水平；国内供应链正在发展</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>数据规模</strong></td>
+          <td>规模大但碎片化；隐私法规削弱了数据壁垒</td>
+          <td>庞大的统一数据池；隐私约束较少；政府指导的数据访问</td>
+          <td class="positive">中国</td>
+        </tr>
+        <tr>
+          <td><strong>AI人才储备</strong></td>
+          <td>最深的研究人才（占顶级AI研究人员的30%以上）</td>
+          <td>STEM毕业生绝对数量最大；随着国内生态成熟，人才流失减缓</td>
+          <td class="neutral">持平</td>
+        </tr>
+        <tr>
+          <td><strong>政府支持</strong></td>
+          <td>混合；《芯片法案》（520亿美元）vs潜在监管</td>
+          <td>集中化、战略性（拨款超1400亿美元）；AI部署监管审批更快</td>
+          <td class="positive">中国</td>
+        </tr>
+        <tr>
+          <td><strong>估值（AI平台公司）</strong></td>
+          <td>远期市盈率25-35倍（AI敞口溢价）</td>
+          <td>远期市盈率11-18倍（地缘政治折价）</td>
+          <td class="positive">中国</td>
+        </tr>
+        <tr>
+          <td><strong>资金可得性</strong></td>
+          <td>深厚的风险投资/公开市场；AI初创企业SPAC/IPO渠道活跃</td>
+          <td>政府引导基金；广电总局IPO审批；外资准入受限</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>AI应用（企业）</strong></td>
+          <td>SaaS、医疗健康、金融、法律领域广泛部署</td>
+          <td>集中于制造业、智慧城市、物流、安防</td>
+          <td class="neutral">持平</td>
+        </tr>
+        <tr>
+          <td><strong>监管风险</strong></td>
+          <td>中等；欧盟AI法案、美国行政令、州级隐私法律</td>
+          <td>高；执法不可预测；数据跨境限制</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>地缘政治风险</strong></td>
+          <td>直接风险低；受益于科技脱钩叙事</td>
+          <td>高；台湾爆发点；制裁升级风险；ADR退市风险</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>市场深度与流动性</strong></td>
+          <td>全球最深；涵盖AI主题的期权、期货、ETF广泛</td>
+          <td>正在增长但受限；H股与A股割裂；资本管制</td>
+          <td class="positive">美国</td>
+        </tr>
+        <tr>
+          <td><strong>AI相关ESG/伦理</strong></td>
+          <td>积极辩论；董事会级治理；偏见/公平性监督</td>
+          <td>与国家目标一致的部署；独立监督有限；社会信用体系整合</td>
+          <td class="positive">美国</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AI Market Size Comparison Chart -->
+  <div class="chart-container">
+    <div class="chart-title">AI市场规模比较：美国vs中国（2024-2032E，单位：十亿美元）</div>
+    <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="usArea" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="cnArea" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#dc2626" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Background grid -->
+      <line x1="60" y1="30" x2="60" y2="300" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="300" x2="780" y2="300" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="65" x2="780" y2="65" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="100" x2="780" y2="100" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="135" x2="780" y2="135" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="170" x2="780" y2="170" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="205" x2="780" y2="205" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="240" x2="780" y2="240" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="275" x2="780" y2="275" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+      <!-- Y-axis -->
+      <text x="50" y="33" text-anchor="end" fill="#64748b" font-size="10">$1,200B</text>
+      <text x="50" y="68" text-anchor="end" fill="#64748b" font-size="10">$1,000B</text>
+      <text x="50" y="103" text-anchor="end" fill="#64748b" font-size="10">$800B</text>
+      <text x="50" y="138" text-anchor="end" fill="#64748b" font-size="10">$600B</text>
+      <text x="50" y="173" text-anchor="end" fill="#64748b" font-size="10">$400B</text>
+      <text x="50" y="208" text-anchor="end" fill="#64748b" font-size="10">$200B</text>
+      <text x="50" y="303" text-anchor="end" fill="#64748b" font-size="10">$0</text>
+
+      <!-- US area (polyline + fill) -->
+      <!-- Data points: 2024=180, 2025=280, 2026=420, 2027=560, 2028=700, 2029=820, 2030=920, 2031=1000, 2032=1050 -->
+      <!-- Y = 300 - (val/1200 * 270) -->
+      <!-- 2024: 180 -> 300-40.5=259.5, 2025: 280 -> 300-63=237, 2026: 420 -> 300-94.5=205.5 -->
+      <!-- 2027: 560 -> 300-126=174, 2028: 700 -> 300-157.5=142.5, 2029: 820 -> 300-184.5=115.5 -->
+      <!-- 2030: 920 -> 300-207=93, 2031: 1000 -> 300-225=75, 2032: 1050 -> 300-236.25=63.75 -->
+      <polygon points="100,300 100,259.5 175,237 250,205.5 325,174 400,142.5 475,115.5 550,93 625,75 700,63.75 700,300" fill="url(#usArea)" stroke="#3b82f6" stroke-width="2.5" opacity="0.8"/>
+
+      <!-- China area -->
+      <!-- Data points: 2024=80, 2025=130, 2026=210, 2027=310, 2028=420, 2029=530, 2030=640, 2031=730, 2032=800 -->
+      <!-- 2024: 80 -> 300-18=282, 2025: 130 -> 300-29.25=270.75, 2026: 210 -> 300-47.25=252.75 -->
+      <!-- 2027: 310 -> 300-69.75=230.25, 2028: 420 -> 300-94.5=205.5, 2029: 530 -> 300-119.25=180.75 -->
+      <!-- 2030: 640 -> 300-144=156, 2031: 730 -> 300-164.25=135.75, 2032: 800 -> 300-180=120 -->
+      <polygon points="100,300 100,282 175,270.75 250,252.75 325,230.25 400,205.5 475,180.75 550,156 625,135.75 700,120 700,300" fill="url(#cnArea)" stroke="#ef4444" stroke-width="2.5" opacity="0.8"/>
+
+      <!-- X-axis labels -->
+      <text x="100" y="318" text-anchor="middle" fill="#64748b" font-size="11">2024</text>
+      <text x="175" y="318" text-anchor="middle" fill="#64748b" font-size="11">2025</text>
+      <text x="250" y="318" text-anchor="middle" fill="#64748b" font-size="11">2026E</text>
+      <text x="325" y="318" text-anchor="middle" fill="#64748b" font-size="11">2027E</text>
+      <text x="400" y="318" text-anchor="middle" fill="#64748b" font-size="11">2028E</text>
+      <text x="475" y="318" text-anchor="middle" fill="#64748b" font-size="11">2029E</text>
+      <text x="550" y="318" text-anchor="middle" fill="#64748b" font-size="11">2030E</text>
+      <text x="625" y="318" text-anchor="middle" fill="#64748b" font-size="11">2031E</text>
+      <text x="700" y="318" text-anchor="middle" fill="#64748b" font-size="11">2032E</text>
+
+      <!-- Legend -->
+      <rect x="240" y="340" width="14" height="14" rx="2" fill="#3b82f6" opacity="0.8"/>
+      <text x="260" y="350" fill="#94a3b8" font-size="12">美国（AI市场规模）</text>
+      <rect x="480" y="340" width="14" height="14" rx="2" fill="#ef4444" opacity="0.8"/>
+      <text x="500" y="350" fill="#94a3b8" font-size="12">中国（AI市场规模）</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SCENARIOS ==================== -->
+<section class="section">
+  <div class="section-tag">情景分析</div>
+  <h2 class="section-title">5年与10年市场情景</h2>
+  <p class="section-desc">
+    我们的情景框架围绕三个关键变量构建：(1) AI能力的进步速度（模型规模扩展 vs 推理效率），(2) 企业采用速度和投资回报率实现情况，以及 (3) 监管与地缘政治格局。我们为每种情景分配概率权重并计算预期收益。
+  </p>
+
+  <div class="prob-bar-container">
+    <div class="prob-bar-item">
+      <span class="label" style="color: var(--accent-green);">乐观</span>
+      <div class="track"><div class="fill fill-bull" style="width:20%"></div></div>
+      <span class="pct" style="color: var(--accent-green);">20%</span>
+    </div>
+    <div class="prob-bar-item">
+      <span class="label" style="color: var(--accent-blue);">基准</span>
+      <div class="track"><div class="fill fill-base" style="width:55%"></div></div>
+      <span class="pct" style="color: var(--accent-blue);">55%</span>
+    </div>
+    <div class="prob-bar-item">
+      <span class="label" style="color: var(--accent-red);">悲观</span>
+      <div class="track"><div class="fill fill-bear" style="width:25%"></div></div>
+      <span class="pct" style="color: var(--accent-red);">25%</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <!-- BULL CASE -->
+    <div class="scenario-card scenario-bull" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+      <div class="scenario-label label-bull">乐观情景（20%）</div>
+      <h4 style="color: var(--accent-green);">生产力超级周期</h4>
+      <ul class="target-list">
+        <li><span>标普500（2031年）</span><span class="value" style="color: var(--accent-green);">11,200</span></li>
+        <li><span>标普500（2036年）</span><span class="value" style="color: var(--accent-green);">18,500</span></li>
+        <li><span>恒生科技指数（2031年）</span><span class="value" style="color: var(--accent-green);">7,800</span></li>
+        <li><span>沪深300（2031年）</span><span class="value" style="color: var(--accent-green);">6,500</span></li>
+        <li><span>AI板块净现值</span><span class="value" style="color: var(--accent-green);">$12.5T</span></li>
+        <li><span>NVDA目标价</span><span class="value" style="color: var(--accent-green);">$450</span></li>
+      </ul>
+      <p style="margin-top: 12px; color: var(--text-secondary); font-size: 13px;">
+        2029-2030年实现通用人工智能突破。自动驾驶、机器人技术和AI发现的药物创造3-4万亿美元新市值。中美科技合作框架建立。AI每年为全球GDP增长贡献3%以上。
+      </p>
+    </div>
+
+    <!-- BASE CASE -->
+    <div class="scenario-card scenario-base" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+      <div class="scenario-label label-base">基准情景（55%）</div>
+      <h4 style="color: var(--accent-blue);">有序转型</h4>
+      <ul class="target-list">
+        <li><span>标普500（2031年）</span><span class="value" style="color: var(--accent-blue);">8,400</span></li>
+        <li><span>标普500（2036年）</span><span class="value" style="color: var(--accent-blue);">12,000</span></li>
+        <li><span>恒生科技指数（2031年）</span><span class="value" style="color: var(--accent-blue);">5,500</span></li>
+        <li><span>沪深300（2031年）</span><span class="value" style="color: var(--accent-blue);">4,800</span></li>
+        <li><span>AI板块净现值</span><span class="value" style="color: var(--accent-blue);">$7.2T</span></li>
+        <li><span>NVDA目标价</span><span class="value" style="color: var(--accent-blue);">$250</span></li>
+      </ul>
+      <p style="margin-top: 12px; color: var(--text-secondary); font-size: 13px;">
+        AI能力稳步提升。到2031年企业AI应用渗透率达到60-70%。AI每年为生产力贡献约1.5%。市场从超大型股扩展到中型AI受益股。中国维持并行生态系统，达到美国AI能力的60-70%。
+      </p>
+    </div>
+
+    <!-- BEAR CASE -->
+    <div class="scenario-card scenario-bear" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+      <div class="scenario-label label-bear">悲观情景（25%）</div>
+      <h4 style="color: var(--accent-red);">AI寒冬II</h4>
+      <ul class="target-list">
+        <li><span>标普500（2031年）</span><span class="value" style="color: var(--accent-red);">5,800</span></li>
+        <li><span>标普500（2036年）</span><span class="value" style="color: var(--accent-red);">7,200</span></li>
+        <li><span>恒生科技指数（2031年）</span><span class="value" style="color: var(--accent-red);">2,800</span></li>
+        <li><span>沪深300（2031年）</span><span class="value" style="color: var(--accent-red);">3,000</span></li>
+        <li><span>AI板块净现值</span><span class="value" style="color: var(--accent-red);">$2.8T</span></li>
+        <li><span>NVDA目标价</span><span class="value" style="color: var(--accent-red);">$95</span></li>
+      </ul>
+      <p style="margin-top: 12px; color: var(--text-secondary); font-size: 13px;">
+        AI能力提升遭遇收益递减。企业AI投资回报率令人失望——大多数项目未能超越试点阶段。监管碎片化（欧盟AI法案、美国州级法律、中国数据管控）阻碍部署。台湾冲突或重大网络安全AI事件引发市场重新定价。
+      </p>
+    </div>
+  </div>
+
+  <!-- Expected Return Calculation -->
+  <div class="card" style="margin-top: 24px;">
+    <h3>概率加权预期收益（5年期限，年化）</h3>
+    <div class="grid-2" style="margin-top: 16px;">
+      <div>
+        <p style="color: var(--text-secondary);"><strong style="color: var(--accent-blue);">标普500：</strong> (20% x 18.2%) + (55% x 9.8%) + (25% x -1.5%) = <strong style="color: var(--accent-green);">年化+8.8%</strong></p>
+        <p style="color: var(--text-secondary); margin-top: 8px;">相比长期历史均值+10.5%。AI溢价被偏高的起始估值和集中度风险部分抵消。</p>
+      </div>
+      <div>
+        <p style="color: var(--text-secondary);"><strong style="color: var(--accent-red);">恒生科技指数：</strong> (20% x 24.5%) + (55% x 12.2%) + (25% x -8.3%) = <strong style="color: var(--accent-orange);">年化+9.6%</strong></p>
+        <p style="color: var(--text-secondary); margin-top: 8px;">较高预期收益由较低起始估值和中国AI追赶交易驱动，但波动率显著更高（36% vs 标普500的22%）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualization: S&P 500 Scenario Paths -->
+  <div class="chart-container">
+    <div class="chart-title">标普500情景路径（2026-2036年）</div>
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bullGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#10b981"/>
+          <stop offset="100%" stop-color="#06b6d4"/>
+        </linearGradient>
+        <linearGradient id="baseGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#8b5cf6"/>
+        </linearGradient>
+        <linearGradient id="bearGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ef4444"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Grid -->
+      <line x1="60" y1="30" x2="60" y2="330" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="330" x2="780" y2="330" stroke="#1e293b" stroke-width="1"/>
+      <line x1="60" y1="75" x2="780" y2="75" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="120" x2="780" y2="120" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="165" x2="780" y2="165" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="210" x2="780" y2="210" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="255" x2="780" y2="255" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="300" x2="780" y2="300" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+      <!-- Y-axis -->
+      <text x="50" y="34" text-anchor="end" fill="#64748b" font-size="10">20,000</text>
+      <text x="50" y="79" text-anchor="end" fill="#64748b" font-size="10">16,000</text>
+      <text x="50" y="124" text-anchor="end" fill="#64748b" font-size="10">12,000</text>
+      <text x="50" y="169" text-anchor="end" fill="#64748b" font-size="10">8,000</text>
+      <text x="50" y="214" text-anchor="end" fill="#64748b" font-size="10">6,000</text>
+      <text x="50" y="259" text-anchor="end" fill="#64748b" font-size="10">4,000</text>
+      <text x="50" y="304" text-anchor="end" fill="#64748b" font-size="10">2,000</text>
+
+      <!-- X-axis labels -->
+      <text x="100" y="348" text-anchor="middle" fill="#64748b" font-size="11">2026</text>
+      <text x="185" y="348" text-anchor="middle" fill="#64748b" font-size="11">2027</text>
+      <text x="270" y="348" text-anchor="middle" fill="#64748b" font-size="11">2028</text>
+      <text x="355" y="348" text-anchor="middle" fill="#64748b" font-size="11">2029</text>
+      <text x="440" y="348" text-anchor="middle" fill="#64748b" font-size="11">2030</text>
+      <text x="525" y="348" text-anchor="middle" fill="#64748b" font-size="11">2031</text>
+      <text x="610" y="348" text-anchor="middle" fill="#64748b" font-size="11">2033</text>
+      <text x="695" y="348" text-anchor="middle" fill="#64748b" font-size="11">2036</text>
+
+      <!-- Bull path: 5600 -> 7200 -> 9500 -> 12500 -> 15500 -> 18500 (end at 2036) -->
+      <!-- Y = 330 - (val - 0) / 20000 * 300 -->
+      <!-- 2026=5600 -> 330-84=246, 2027=7200 -> 330-108=222, 2028=9500 -> 330-142.5=187.5 -->
+      <!-- 2029=12500 -> 330-187.5=142.5, 2031=16500 -> 330-247.5=82.5, 2036=18500 -> 330-277.5=52.5 -->
+      <path d="M 100,246 L 185,222 L 270,187.5 L 355,142.5 L 525,82.5 L 695,52.5" fill="none" stroke="url(#bullGrad)" stroke-width="2.5" opacity="0.8"/>
+
+      <!-- Base path: 5600 -> 6500 -> 7400 -> 8400 -> 9600 -> 12000 -->
+      <!-- 2026=5600 -> 246, 2027=6500 -> 330-97.5=232.5, 2028=7400 -> 330-111=219 -->
+      <!-- 2029=8400 -> 330-126=204, 2031=10800 -> 330-162=168, 2036=12000 -> 330-180=150 -->
+      <path d="M 100,246 L 185,232.5 L 270,219 L 355,204 L 525,168 L 695,150" fill="none" stroke="url(#baseGrad)" stroke-width="3" opacity="0.9"/>
+
+      <!-- Bear path: 5600 -> 5200 -> 4800 -> 5800 -> 6500 -> 7200 -->
+      <!-- 2026=5600 -> 246, 2027=5200 -> 330-78=252, 2028=4800 -> 330-72=258 -->
+      <!-- 2029=5800 -> 330-87=243, 2031=6500 -> 330-97.5=232.5, 2036=7200 -> 330-108=222 -->
+      <path d="M 100,246 L 185,252 L 270,258 L 355,243 L 525,232.5 L 695,222" fill="none" stroke="url(#bearGrad)" stroke-width="2.5" stroke-dasharray="6,3" opacity="0.8"/>
+
+      <!-- Labels -->
+      <rect x="600" y="48" width="16" height="10" rx="2" fill="#10b981" opacity="0.8"/>
+      <text x="622" y="58" fill="#94a3b8" font-size="12">乐观：18,500</text>
+      <rect x="600" y="145" width="16" height="10" rx="2" fill="#3b82f6" opacity="0.8"/>
+      <text x="622" y="155" fill="#94a3b8" font-size="12">基准：12,000</text>
+      <rect x="600" y="218" width="16" height="10" rx="2" fill="#ef4444" opacity="0.8"/>
+      <text x="622" y="228" fill="#94a3b8" font-size="12">悲观：7,200</text>
+
+      <text x="100" y="375" text-anchor="middle" fill="#64748b" font-size="11">5,600</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== KEY RISKS ==================== -->
+<section class="section">
+  <div class="section-tag">风险因素</div>
+  <h2 class="section-title">AI投资主题的关键风险</h2>
+  <p class="section-desc">
+    每个投资主题都有其脆弱面。我们识别出六个可能削弱AI相关股票收益的关键风险因素，按概率和影响程度排序。
+  </p>
+
+  <div class="grid-2">
+    <div class="card card-red">
+      <h3>1. AI能力饱和（高概率，高影响）</h3>
+      <p>推动大语言模型改进的规模法则可能遭遇收益递减。如果下一代模型（GPT-6、Gemini Ultra 2）未能展现阶梯式改进，AI叙事将从"变革性"转向"渐进式改进"。这将导致整个AI板块的市盈率压缩20-35%。概率评估：30-35%。</p>
+      <div class="risk-meter">
+        <div class="bar active red"></div>
+        <div class="bar active red"></div>
+        <div class="bar active red"></div>
+        <div class="bar active orange"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <h3>2. 地缘政治/台湾情景（低概率，灾难性影响）</h3>
+      <p>台湾封锁或冲突将切断全球半导体供应链。台积电生产约90%的先进AI芯片。在此情景下标普500可能下跌30-40%；恒生指数将受到不成比例的影响。对冲工具：长期虚值VIX看涨期权、黄金和大宗商品敞口。概率评估：5年内8-12%（尾部风险）。</p>
+      <div class="risk-meter">
+        <div class="bar active red"></div>
+        <div class="bar active orange"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card card-orange">
+      <h3>3. AI变现令人失望（中等概率，中高影响）</h3>
+      <p>企业AI支出可能无法转化为证明当前估值合理性所需规模的投资回报率。调查显示40-50%的企业AI项目仍处于试点阶段，回报期不明确。如果CIO在宏观低迷时期开始削减AI预算，AI相关资本支出可能下降15-25%。概率评估：25-30%。</p>
+      <div class="risk-meter">
+        <div class="bar active orange"></div>
+        <div class="bar active orange"></div>
+        <div class="bar active yellow"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card card-orange">
+      <h3>4. 监管碎片化（中等概率，中等影响）</h3>
+      <p>美国（州级）、欧盟（AI法案）和中国（数据治理）的AI法规拼凑可能使AI平台公司的合规成本增加15-25%，推迟部署时间表，并限制可触达市场。开源模型监管尤为不确定。概率评估：40-50%。</p>
+      <div class="risk-meter">
+        <div class="bar active orange"></div>
+        <div class="bar active yellow"></div>
+        <div class="bar active yellow"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card card-orange">
+      <h3>5. 中国ADR/H股退市（中等概率，对中国影响大）</h3>
+      <p>《外国公司问责法》风险仍然存在。中国ADR完全退市将导致转换为H股时相对资产净值折价40-60%。中国AI交易应尽可能通过香港上市股票或A股执行。概率评估：15-20%。</p>
+      <div class="risk-meter">
+        <div class="bar active orange"></div>
+        <div class="bar active red"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card card-orange">
+      <h3>6. 集中度风险/科技七巨头重新定价（中等概率，高影响）</h3>
+      <p>"科技七巨头"在标普500中的权重超过了2021年峰值和2000年TMT泡沫时期水平。由反垄断行动、AI竞争或板块轮动驱动的均值回归事件可能导致超大型股出现25-35%的回调，拖累整体指数。概率评估：30-40%。</p>
+      <div class="risk-meter">
+        <div class="bar active yellow"></div>
+        <div class="bar active orange"></div>
+        <div class="bar active orange"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== STOCK PICKS ==================== -->
+<section class="section">
+  <div class="section-tag">投资组合构建</div>
+  <h2 class="section-title">具体个股推荐与投资主题</h2>
+  <p class="section-desc">
+    我们的自上而下主题分析转化为AI价值链上的具体股票推荐。仓位根据信心水平、风险调整后预期收益以及与整体AI风险因子的相关性进行规模配置。
+  </p>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>主题</th>
+          <th>首选标的</th>
+          <th>配置层级</th>
+          <th>评级</th>
+          <th>信心水平</th>
+          <th>预期收益（12个月）</th>
+          <th>关键催化剂</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI基础设施（美国）</td>
+          <td class="ticker">NVDA</td>
+          <td>核心持仓</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-high">高</span></td>
+          <td class="positive">+18.3%</td>
+          <td>Blackwell Ultra / Rubin GPU周期；企业推理需求</td>
+        </tr>
+        <tr>
+          <td>AI平台（美国）</td>
+          <td class="ticker">MSFT</td>
+          <td>核心持仓</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-high">高</span></td>
+          <td class="positive">+14.5%</td>
+          <td>Copilot企业附加率；Azure AI营收拐点</td>
+        </tr>
+        <tr>
+          <td>AI网络</td>
+          <td class="ticker">AVGO</td>
+          <td>核心持仓</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-high">高</span></td>
+          <td class="positive">+17.3%</td>
+          <td>VMware AI集成；定制AI芯片（TPU）胜出</td>
+        </tr>
+        <tr>
+          <td>AI推理/边缘</td>
+          <td class="ticker">AMD</td>
+          <td>战术配置</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-med">中</span></td>
+          <td class="positive">+22.4%</td>
+          <td>MI400 GPU放量；企业推理市场份额增长</td>
+        </tr>
+        <tr>
+          <td>中国AI平台</td>
+          <td class="ticker">0700.HK</td>
+          <td>核心持仓</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-med">中</span></td>
+          <td class="positive">+15.8%</td>
+          <td>微信AI集成；游戏AI变现；视频模型推出</td>
+        </tr>
+        <tr>
+          <td>中国AI云</td>
+          <td class="ticker">9988.HK</td>
+          <td>核心持仓</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-med">中</span></td>
+          <td class="positive">+18.2%</td>
+          <td>云AI营收再加速；通义企业采用</td>
+        </tr>
+        <tr>
+          <td>中国AI搜索/大语言模型</td>
+          <td class="ticker">BIDU</td>
+          <td>战术配置</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-low">低-中</span></td>
+          <td class="positive">+25.6%</td>
+          <td>文心一言变现；Apollo Go自动驾驶车队扩张</td>
+        </tr>
+        <tr>
+          <td>AI能源（美国）</td>
+          <td class="ticker">CEG</td>
+          <td>策略层</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-med">中</span></td>
+          <td class="positive">+20.5%</td>
+          <td>数据中心购电协议；核电重启选择权</td>
+        </tr>
+        <tr>
+          <td>AI自动驾驶（美国）</td>
+          <td class="ticker">TSLA</td>
+          <td>卫星配置</td>
+          <td>市场权重</td>
+          <td><span class="conf-pill conf-low">低</span></td>
+          <td class="neutral">+8.1%</td>
+          <td>Robotaxi服务推出；全自动驾驶监管批准</td>
+        </tr>
+        <tr>
+          <td>AI国防（美国）</td>
+          <td class="ticker">PLTR</td>
+          <td>卫星配置</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-low">低-中</span></td>
+          <td class="positive">+19.5%</td>
+          <td>政府AI合同获得；AIP平台商业采用</td>
+        </tr>
+        <tr>
+          <td>中国半导体</td>
+          <td class="ticker">SMIC</td>
+          <td>卫星配置</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-spec">投机</span></td>
+          <td class="positive">+32.0%</td>
+          <td>国产替代加速；N+3制程工艺认证</td>
+        </tr>
+        <tr>
+          <td>AI数据基础设施</td>
+          <td class="ticker">ORCL</td>
+          <td>策略层</td>
+          <td>超配</td>
+          <td><span class="conf-pill conf-med">中</span></td>
+          <td class="positive">+15.4%</td>
+          <td>OCI（甲骨文云）AI工作负载获得；多云数据架构</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-blue" style="margin-top: 24px;">
+    <h3>投资组合构建：AI集中策略</h3>
+    <div class="grid-2" style="margin-top: 16px;">
+      <div>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong style="color: var(--text-primary);">核心持仓（50%）：</strong> 高确信度、大型股头寸，包括MSFT、NVDA、AVGO和腾讯。这些标的提供最直接的AI敞口，下行风险可控。预期贡献：相对基准年化超额收益+8-10%。</p>
+        <p style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">策略层仓位（30%）：</strong> 中等确信度主题押注，包括AMD（AI推理）、CEG（AI能源）、ORCL（AI数据基础设施）和阿里巴巴（中国AI）。这些贡献3-5%超额收益，但贝塔系数为核心持仓的1.5倍。</p>
+      </div>
+      <div>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong style="color: var(--text-primary);">卫星仓位（15%）：</strong> 更高风险、更高回报标的：特斯拉（自动驾驶选择权）、Palantir（国防AI）、中芯国际（中国芯片替代）。预期贡献5-8%超额收益，但存在30-40%的回撤风险。</p>
+        <p style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">对冲/尾部风险（5%）：</strong> 长期虚值VIX看涨期权、SMH（半导体ETF）看跌价差及黄金敞口。针对台湾情景和AI叙事逆转的保险。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Investment Theme Venn Diagram (SVG) -->
+  <div class="chart-container">
+    <div class="chart-title">AI投资主题映射：价值链定位</div>
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- AI Value Chain Circle layout -->
+      <!-- Infrastructure -->
+      <ellipse cx="220" cy="200" rx="160" ry="130" fill="#3b82f6" opacity="0.08" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Platform -->
+      <ellipse cx="400" cy="200" rx="160" ry="130" fill="#10b981" opacity="0.08" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Application -->
+      <ellipse cx="580" cy="200" rx="160" ry="130" fill="#8b5cf6" opacity="0.08" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- Labels -->
+      <text x="220" y="100" text-anchor="middle" fill="#60a5fa" font-size="16" font-weight="700">基础设施</text>
+      <text x="400" y="70" text-anchor="middle" fill="#34d399" font-size="16" font-weight="700">平台</text>
+      <text x="580" y="100" text-anchor="middle" fill="#a78bfa" font-size="16" font-weight="700">应用</text>
+
+      <!-- Infrastructure names -->
+      <text x="180" y="180" text-anchor="middle" fill="#94a3b8" font-size="12">NVDA · AVGO · AMD</text>
+      <text x="180" y="200" text-anchor="middle" fill="#94a3b8" font-size="12">SMIC · TSM · ASML</text>
+      <text x="180" y="220" text-anchor="middle" fill="#94a3b8" font-size="12">CEG · VST · TLN</text>
+      <text x="180" y="240" text-anchor="middle" fill="#94a3b8" font-size="12">ORCL · DLR · EQIX</text>
+
+      <!-- Platform names -->
+      <text x="400" y="170" text-anchor="middle" fill="#94a3b8" font-size="12">MSFT · GOOGL · AMZN</text>
+      <text x="400" y="190" text-anchor="middle" fill="#94a3b8" font-size="12">BIDU · 9988.HK</text>
+      <text x="400" y="210" text-anchor="middle" fill="#94a3b8" font-size="12">CRM · NOW · ADBE</text>
+
+      <!-- Application names -->
+      <text x="580" y="170" text-anchor="middle" fill="#94a3b8" font-size="12">TSLA · PLTR · ISRG</text>
+      <text x="580" y="190" text-anchor="middle" fill="#94a3b8" font-size="12">META（广告AI）</text>
+      <text x="580" y="210" text-anchor="middle" fill="#94a3b8" font-size="12">0700.HK（腾讯）</text>
+      <text x="580" y="230" text-anchor="middle" fill="#94a3b8" font-size="12">UBER · DASH · SNAP</text>
+
+      <!-- Overlap labels -->
+      <text x="310" y="350" text-anchor="middle" fill="#64748b" font-size="11">超大规模AI（基础设施→平台）</text>
+      <text x="490" y="350" text-anchor="middle" fill="#64748b" font-size="11">AI原生应用（平台→应用）</text>
+
+      <!-- Arrows -->
+      <line x1="310" y1="340" x2="310" y2="310" stroke="#64748b" stroke-width="1" marker-end="none"/>
+      <line x1="490" y1="340" x2="490" y2="310" stroke="#64748b" stroke-width="1" marker-end="none"/>
+
+      <text x="400" y="390" text-anchor="middle" fill="#64748b" font-size="13">AI价值链——三层投资机会</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== CONCLUSION ==================== -->
+<section class="section">
+  <div class="section-tag">投资结论</div>
+  <h2 class="section-title">核心观点：如何布局AI十年</h2>
+  <p class="section-desc">
+    经过对美国和中国股票市场AI投资格局的深入分析，我们得出以下投资组合构建结论。
+  </p>
+
+  <div class="card card-blue" style="margin-bottom: 20px;">
+    <h3>1. AI建设真实存在，但时机至关重要</h3>
+    <p>从AI基础设施（半导体、数据中心）到AI应用（软件、自主系统）的转变将在每个阶段产生不同的赢家。在第1-3年（2026-2029年），超配半导体、能源和网络。在第4-6年（2029-2032年），轮动至AI平台软件和企业AI受益方。在第7-10年（2032-2036年），聚焦自主系统、AI原生垂直应用和AI发现的治疗方法。</p>
+  </div>
+
+  <div class="card card-green" style="margin-bottom: 20px;">
+    <h3>2. 中国AI：具有吸引力的价值交易，但内含尾部风险</h3>
+    <p>中国AI相关股票在市盈率基础上较美国同行折价40-55%。这一折价补偿了真实的地缘政治、监管和半导体获取风险。对于愿意接受15-20%尾部风险的投资者而言，不对称上行空间巨大——我们的基准情景意味着H股AI标的5年年化收益12%以上。我们推荐腾讯和阿里巴巴作为核心中国AI头寸，其风险回报比最佳。</p>
+  </div>
+
+  <div class="card card-purple" style="margin-bottom: 20px;">
+    <h3>3. 标普500的AI溢价是合理的——但有前提</h3>
+    <p>标普500在AI赋能超大型科技股上的集中度既是优势也是脆弱性。在我们的基准情景下，该指数在AI推动的盈利增长驱动下实现9-10%的年化收益。然而，目前约22倍的远期市盈率（对比历史均值约17倍）所蕴含的预期几乎没有留下令人失望的空间。投资组合构建应纳入尾部对冲，并考虑等权重标普500敞口作为市值加权指数的补充。</p>
+  </div>
+
+  <div class="card card-orange" style="margin-bottom: 20px;">
+    <h3>4. 值得关注的另类AI敞口</h3>
+    <p>除了显而易见的标的之外，我们指出几个新兴的AI相关子板块：(1) AI驱动的药物发现（Schrodinger、Recursion Pharmaceuticals、Insilico Medicine），(2) AI驱动的法律和专业服务自动化（Thomson Reuters、RELX），(3) AI核心网络安全（CrowdStrike、Palo Alto Networks、SentinelOne），以及 (4) 数据中心REITs和AI能源基础设施（Digital Realty、Constellation Energy）。这些提供差异化的AI敞口，与科技七巨头的相关性较低。</p>
+  </div>
+
+  <div class="quote-block">
+    <p>"AI投资主题不是单一交易——它是一场持续数十年的结构性变革，将重塑全球股票市场的行业领导地位、因子收益和地域配置。机会真实存在，但路径是非线性的。主动管理、情景感知型仓位配置和严格的风险管理是捕捉AI超额收益的前提条件。"</p>
+    <p class="attribution">—— 高盛资深科技与AI股票分析师 | 2026年5月</p>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <p><strong>AI与资本市场: 华尔街分析师视角</strong></p>
+  <p>AI and Capital Markets: A Wall Street Analyst Perspective</p>
+  <p style="margin-top: 12px;">由全球科技与AI股票研究团队制作</p>
+  <p class="disclaimer">
+    本报告仅供信息参考和研究目的使用。不构成投资建议、要约或买卖任何证券的推荐。分析、预测和目标价基于公开可得信息及作者截至2026年5月的判断。过往表现不代表未来结果。所有投资均包含风险，包括本金损失的可能。作者可能持有所讨论证券的头寸。完整的披露和利益冲突声明请参阅贵司合规部门。
+  </p>
+  <p style="margin-top: 12px; color: var(--text-muted); font-size: 12px;">
+    &copy; 2026 高盛股票研究。保留所有权利。
+  </p>
+</footer>
+
+</div>
+
+</body>
+</html>

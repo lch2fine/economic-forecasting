@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI与农业革命: 农业科技分析师视角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2332;
+    --bg-card-hover: #1f2b3d;
+    --border: #2a3a4e;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-green: #22c55e;
+    --accent-green-dark: #166534;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #a855f7;
+    --accent-orange: #f97316;
+    --gradient-glow: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(6,182,212,0.15));
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Particle background */
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(34,197,94,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,197,94,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 0%, rgba(34,197,94,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.05) 0%, transparent 50%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 100px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8rem;
+    color: var(--accent-green);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #22c55e 0%, #06b6d4 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero h1 .chinese { display: block; font-size: 0.6em; margin-top: 0.3em; }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-green);
+  }
+
+  .hero-stat .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(42,58,78,0.3);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav a:hover { color: var(--accent-green); }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section styling */
+  .section {
+    padding: 5rem 0;
+    border-bottom: 1px solid rgba(42,58,78,0.3);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    background: rgba(34,197,94,0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(34,197,94,0.15);
+  }
+
+  .section-tag.cyan { background: rgba(6,182,212,0.1); color: var(--accent-cyan); border-color: rgba(6,182,212,0.15); }
+  .section-tag.amber { background: rgba(245,158,11,0.1); color: var(--accent-amber); border-color: rgba(245,158,11,0.15); }
+  .section-tag.purple { background: rgba(168,85,247,0.1); color: var(--accent-purple); border-color: rgba(168,85,247,0.15); }
+  .section-tag.red { background: rgba(239,68,68,0.1); color: var(--accent-red); border-color: rgba(239,68,68,0.15); }
+  .section-tag.orange { background: rgba(249,115,22,0.1); color: var(--accent-orange); border-color: rgba(249,115,22,0.15); }
+  .section-tag.blue { background: rgba(59,130,246,0.1); color: var(--accent-blue); border-color: rgba(59,130,246,0.15); }
+
+  .section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--accent-cyan);
+  }
+
+  .section p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .section ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .section ul li {
+    color: var(--text-secondary);
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .section ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.9rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    opacity: 0.6;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .card .icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* Data visualizations */
+  .viz-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin: 2.5rem 0;
+  }
+
+  .viz-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+
+  .viz-box h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  /* Bar chart */
+  .bar-chart { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .bar-row { display: flex; align-items: center; gap: 0.75rem; }
+
+  .bar-label {
+    width: 80px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+
+  .bar-fill::after {
+    content: attr(data-value);
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .bar-fill.green { background: linear-gradient(90deg, #166534, #22c55e); }
+  .bar-fill.cyan { background: linear-gradient(90deg, #0e7490, #06b6d4); }
+  .bar-fill.blue { background: linear-gradient(90deg, #1e40af, #3b82f6); }
+  .bar-fill.amber { background: linear-gradient(90deg, #92400e, #f59e0b); }
+  .bar-fill.purple { background: linear-gradient(90deg, #6b21a8, #a855f7); }
+  .bar-fill.orange { background: linear-gradient(90deg, #9a3412, #f97316); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-green), var(--accent-cyan), var(--accent-blue));
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row;
+  }
+
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-content {
+    width: calc(50% - 2rem);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .timeline-content .year {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    border: 3px solid var(--bg-primary);
+    z-index: 2;
+    top: 0.5rem;
+  }
+
+  /* Confidence meter */
+  .confidence-meter {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+  }
+
+  .confidence-meter .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  .confidence-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s;
+  }
+
+  .confidence-fill.high { background: linear-gradient(90deg, #22c55e, #16a34a); }
+  .confidence-fill.medium { background: linear-gradient(90deg, #f59e0b, #d97706); }
+  .confidence-fill.low { background: linear-gradient(90deg, #ef4444, #dc2626); }
+
+  .confidence-meter .pct {
+    font-size: 0.8rem;
+    font-weight: 600;
+    width: 40px;
+    text-align: right;
+  }
+
+  /* Prediction card */
+  .prediction-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-left: 3px solid var(--accent-green);
+  }
+
+  .prediction-card.cyan { border-left-color: var(--accent-cyan); }
+  .prediction-card.amber { border-left-color: var(--accent-amber); }
+  .prediction-card.purple { border-left-color: var(--accent-purple); }
+  .prediction-card.red { border-left-color: var(--accent-red); }
+
+  .prediction-card .pred-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .prediction-card .pred-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  /* Score table */
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .score-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .score-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(42,58,78,0.3);
+    color: var(--text-secondary);
+  }
+
+  .score-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .score-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+  }
+
+  .score-dot.high { background: var(--accent-green); }
+  .score-dot.medium { background: var(--accent-amber); }
+  .score-dot.low { background: var(--accent-red); }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .comparison-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+
+  .comparison-box .flag {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .comparison-box h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .comparison-box ul li { font-size: 0.9rem; }
+
+  /* Highlight box */
+  .highlight-box {
+    background: var(--gradient-glow);
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .highlight-box h4 {
+    color: var(--accent-green);
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .highlight-box p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .timeline::before { left: 0; }
+    .timeline-item,
+    .timeline-item:nth-child(even) { flex-direction: row; }
+    .timeline-content { width: calc(100% - 2rem); margin-left: 2rem; }
+    .timeline-dot { left: 0; }
+    .hero-stats { gap: 1.5rem; }
+    .nav { gap: 1rem; padding: 0 1rem; justify-content: flex-start; }
+    .card-grid { grid-template-columns: 1fr; }
+    .viz-container { grid-template-columns: 1fr; }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(42,58,78,0.3);
+  }
+
+  /* Section intro */
+  .section-intro {
+    font-size: 1.1rem !important;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin-bottom: 2rem !important;
+    font-weight: 300;
+  }
+
+  /* Number highlight */
+  .num-highlight {
+    color: var(--accent-green);
+    font-weight: 700;
+  }
+
+  .num-highlight.cyan { color: var(--accent-cyan); }
+  .num-highlight.amber { color: var(--accent-amber); }
+
+  /* Market size pill */
+  .market-pill {
+    display: inline-block;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 6px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent-green);
+    font-weight: 600;
+  }
+
+  /* Radar chart placeholder using bars */
+  .radar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .radar-item {
+    text-align: center;
+  }
+
+  .radar-item .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+
+  .radar-bar {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .radar-fill {
+    width: 60%;
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: height 1.5s ease;
+  }
+
+  .radar-fill.green { background: linear-gradient(180deg, #22c55e, #166534); }
+  .radar-fill.cyan { background: linear-gradient(180deg, #06b6d4, #0e7490); }
+  .radar-fill.blue { background: linear-gradient(180deg, #3b82f6, #1e40af); }
+  .radar-fill.amber { background: linear-gradient(180deg, #f59e0b, #92400e); }
+  .radar-fill.purple { background: linear-gradient(180deg, #a855f7, #6b21a8); }
+
+  .key-insight {
+    background: rgba(6,182,212,0.08);
+    border-left: 3px solid var(--accent-cyan);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .key-insight strong {
+    color: var(--accent-cyan);
+  }
+
+  /* donut chart */
+  .donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .donut {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .donut-center .value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .donut-center .sublabel {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .donut-legend-item .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .geotag { opacity: 0.6; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav class="nav">
+  <a href="#intro">概览</a>
+  <a href="#precision">精准农业</a>
+  <a href="#robotics">农业机器人</a>
+  <a href="#cropscience">作物科学</a>
+  <a href="#vertical">垂直农场</a>
+  <a href="#us-adoption">美国应用</a>
+  <a href="#china">中国战略</a>
+  <a href="#climate">气候变化</a>
+  <a href="#supplychain">供应链</a>
+  <a href="#altprotein">替代蛋白</a>
+  <a href="#markets">市场影响</a>
+  <a href="#employment">就业影响</a>
+  <a href="#timeline">时间线</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">&#9670; 2025-2035 深度分析报告</div>
+  <h1>
+    AI与农业革命
+    <span class="chinese">农业科技分析师视角</span>
+  </h1>
+  <p>人工智能正在从根本上重塑全球粮食系统。从美国中西部大平原的精准农业到中国垂直农场的AI气候控制，从基因编辑作物到细胞培养蛋白——我们正处于农业史上最深刻变革的开端。本报告系统评估AI对中美两国农业与食品体系的变革性影响，并提供可操作的投资与政策洞察。</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="number">$45.2B</div>
+      <div class="label">2030 AI农业市场规模预测</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number" style="color: var(--accent-cyan);">70%</div>
+      <div class="label">美国大型农场AI采纳率 (2030E)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number" style="color: var(--accent-amber);">25%</div>
+      <div class="label">AI驱动的粮食增产潜力</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number" style="color: var(--accent-purple);">8.2M</div>
+      <div class="label">中国AI农业覆盖农户数 (2030E)</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>向下滚动探索</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12L3 7h10L8 12z" fill="currentColor"/></svg>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: Precision Agriculture -->
+<!-- ============================================================ -->
+<section class="section" id="precision">
+  <span class="section-tag green">第一节</span>
+  <h2>精准农业：AI驱动的耕作革命</h2>
+  <p class="section-intro">精准农业正从概念验证走向大规模部署。AI系统整合卫星影像、无人机航拍、土壤传感器和气象数据，实现前所未有的作物管理精细度。全球精准农业市场在2025年已突破<span class="num-highlight">120亿美元</span>，预计2030年将达到<span class="num-highlight">280亿美元</span>，年复合增长率超过18%。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">&#127806;</div>
+      <h4>AI变量施肥</h4>
+      <p>计算机视觉与土壤传感器结合，实现厘米级精准施肥。美国早期采用者报告化肥使用量减少20-40%，同时产量提升5-15%。John Deere的See & Spray Ultimate系统利用AI区分作物与杂草，精准喷洒除草剂，减少化学药剂使用量达三分之二。</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128752;</div>
+      <h4>卫星与无人机监测</h4>
+      <p>多光谱卫星影像结合AI分析，可提前7-14天检测作物病害、营养缺乏和水分胁迫。中国公司极飞科技（XAG）的无人机舰队已覆盖超过1亿亩农田，AI系统分析植被指数并自动生成施药方案。NDVI分析精度在2025年达到亚米级。</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#9729;&#65039;</div>
+      <h4>AI气象预测与灌溉</h4>
+      <p>机器学习模型整合历史气象数据、土壤湿度和作物生长模型，实现精确灌溉调度。加州农业区采用AI灌溉系统后平均节水25%，同时维持产量。中国华北平原的AI灌溉项目覆盖超过500万亩，在严重干旱年份有效保障冬小麦产量。</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128200;</div>
+      <h4>产量预测与农事决策</h4>
+      <p>深度学习模型融合遥感数据、田间采样和气候预测，可在收获前2-3个月以90%以上精度预测作物产量。这优化了仓储、物流和期货交易决策。Cargill和ADM已部署AI产量预测系统，年节约数亿美元运营成本。</p>
+    </div>
+  </div>
+
+  <div class="key-insight">
+    <strong>关键洞察：</strong>精准农业的经济拐点已经到来。AI硬件成本下降（传感器价格5年内下降60%）、卫星数据商业化（如Planet Labs的每日全球影像）以及大语言模型在农业决策中的应用，正将精准农业从小众实践转变为大规模主流采用。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: Agricultural Robotics -->
+<!-- ============================================================ -->
+<section class="section" id="robotics">
+  <span class="section-tag cyan">第二节</span>
+  <h2>农业机器人与自动化</h2>
+  <p class="section-intro">农业机器人市场2025年估值约<span class="num-highlight">180亿美元</span>，预计2030年将突破<span class="num-highlight">400亿美元</span>。劳动力短缺（美国农业劳动力缺口达15%，中国农村劳动力年均减少约800万人）正强力推动机器人替代。</p>
+
+  <div class="viz-container">
+    <div class="viz-box">
+      <h4>农业机器人采用率预测 (占大型农场百分比)</h4>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2025</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 12%" data-value="12%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2027</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 25%" data-value="25%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2030</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 42%" data-value="42%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2035</span>
+          <div class="bar-track">
+            <div class="bar-fill cyan" style="width: 65%" data-value="65%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="viz-box">
+      <h4>农业机器人各细分市场规模 (2030E)</h4>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">无人机</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 82%" data-value="$82B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">采摘机器人</span>
+          <div class="bar-track">
+            <div class="bar-fill cyan" style="width: 65%" data-value="$65B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">除草机器人</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 58%" data-value="$58B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">无人拖拉机</span>
+          <div class="bar-track">
+            <div class="bar-fill amber" style="width: 72%" data-value="$72B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">挤奶机器人</span>
+          <div class="bar-track">
+            <div class="bar-fill purple" style="width: 45%" data-value="$45B"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p>美国方面，John Deere的自动驾驶拖拉机已在超过10万台设备上部署Level 3级别的自动化功能。加州的温室番茄采摘机器人（如Root AI/AppHarvest收购案后衍生技术）在2025年实现了人工采摘速度的80%，且损耗率更低。中国方面，极飞科技和大疆农业的植保无人机在2025年合计作业面积超过5亿亩次，AI路径规划和识别系统实现全自主避障喷洒。</p>
+
+  <p>下一代农业机器人正在融合大语言模型能力。波士顿动力和多家初创公司正在开发具备自然语言交互能力的田间机器人，农民可以用语音指令操作和管理集群。这种"多模态AI+机器人"的组合将大幅降低自动化门槛，让中小型农场也能受益于机器人技术。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: Crop Science and Genetics -->
+<!-- ============================================================ -->
+<section class="section" id="cropscience">
+  <span class="section-tag purple">第三节</span>
+  <h2>AI在作物科学与基因优化中的应用</h2>
+  <p class="section-intro">AI正在将作物育种从依赖于经验选择和传统杂交的10-15年周期，缩短到3-5年。深度学习、基因组学和大规模表型分析的融合正在创造"智能育种"的新范式。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>基因组选择与预测</h4>
+      <p>深度神经网络模型整合基因组-wide标记、表型数据和环境变量，预测基因型在各种气候条件下的表现。拜耳（Bayer）和科迪华（Corteva）已部署基于Transformer架构的育种预测模型，将育种周期缩短40%，同时提升每轮选择增益30%。</p>
+    </div>
+    <div class="card">
+      <h4>AI表型分析平台</h4>
+      <p>高通量植物表型平台使用计算机视觉每天分析数万株植物的生长参数、病害抗性和生理指标。中国华大基因与国家农业基因组学研究中心合作，建立了亚洲最大的AI表型数据库，涵盖超过200种作物的基因组与表型关联数据。</p>
+    </div>
+    <div class="card">
+      <h4>CRISPR + AI设计</h4>
+      <p>AI模型预测CRISPR基因编辑的最优靶点，降低脱靶效应，加速性状开发。中国科学院遗传与发育生物学研究所利用AI设计的耐盐小麦和抗旱水稻品系已进入田间试验阶段，表现优于传统育种品系15-25%。</p>
+    </div>
+    <div class="card">
+      <h4>蛋白结构预测与作物设计</h4>
+      <p>AlphaFold等蛋白结构预测工具正在被用于设计具有更高光合效率的RuBisCO酶变体、抗虫性更强的作物蛋白，以及谷物中更高营养密度的储藏蛋白。理论上，若光合作用效率提升10%，全球粮食产量可增加约2亿吨/年。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>&#128200; 关键预测：AI驱动的基因革命</h4>
+    <p>到2030年，AI辅助育种的作物品种将占据全球主要作物新发布品种的50%以上。到2035年，首个完全由AI设计（从基因序列到田间表现的全程AI优化）的商业化作物品种将进入大规模种植。这一突破对应对气候变化下的粮食安全挑战具有深远意义。</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: Vertical Farming -->
+<!-- ============================================================ -->
+<section class="section" id="vertical">
+  <span class="section-tag amber">第四节</span>
+  <h2>垂直农场与受控环境农业</h2>
+  <p class="section-intro">受控环境农业（CEA）结合AI技术，正在打破"农业需要土地"的传统定律。垂直农场市场2025年约为<span class="num-highlight">85亿美元</span>，预计2030年达到<span class="num-highlight">215亿美元</span>。</p>
+
+  <p>AI在垂直农场中的作用贯穿全流程：</p>
+  <ul>
+    <li><strong>环境控制优化：</strong>强化学习模型动态调节光照光谱、温度、湿度和CO&zwj;浓度，实现产量最大化与能耗最小化的平衡。新加坡的垂直农场通过AI优化能耗降低35%，同时提高产量22%。</li>
+    <li><strong>计算机视觉健康监测：</strong>实时分析作物生长状态、检测早期病害和营养缺乏。荷兰的Priva系统在植物出现可见症状前48-72小时即可通过叶绿素荧光分析发现胁迫信号。</li>
+    <li><strong>品种与配方优化：</strong>AI模型推荐最优作物品种和营养液配方组合。中国中科三安在四川的AI垂直农场实现了生菜28天全周期生长，年产量达到传统田间种植的40倍。</li>
+    <li><strong>自动化收获与包装：</strong>机器视觉引导的机械臂完成从识别成熟度到采摘、包装的全自动化流程，人工需求降低80%。</li>
+  </ul>
+
+  <p>然而，垂直农场面临的核心挑战仍然是单位生产成本（尤其是能源成本）与传统农业的差距。AI的价值在于通过精准控制逐步缩小这一差距。我们预计到2028年，AI优化的垂直农场在叶菜类作物上将实现与温室生产的成本平价，到2032年在果菜类上实现成本平价。</p>
+
+  <div class="key-insight">
+    <strong>关键洞察：</strong>垂直农场不会取代大田农业，但将重构城市食品供应链。到2035年，大型城市（人口超过500万）的叶菜类蔬菜消费中，预计15-25%将由城市垂直农场供应，AI系统是实现这一转变的核心使能技术。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: US Adoption -->
+<!-- ============================================================ -->
+<section class="section" id="us-adoption">
+  <span class="section-tag blue">第五节</span>
+  <h2>美国农业AI采纳与经济影响</h2>
+  <p class="section-intro">美国是全球农业AI最大的单一市场，2025年规模约<span class="num-highlight">45亿美元</span>，占全球市场约35%。AI采纳率呈现显著的结构性分化：大型企业农场（年收入500万美元以上）的采纳率超过55%，而小型家庭农场（年收入低于35万美元）仅约12%。</p>
+
+  <div class="viz-container">
+    <div class="viz-box">
+      <h4>美国不同规模农场AI采纳率 (2025)</h4>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">小型农场</span>
+          <div class="bar-track">
+            <div class="bar-fill amber" style="width: 12%" data-value="12%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">中型农场</span>
+          <div class="bar-track">
+            <div class="bar-fill blue" style="width: 28%" data-value="28%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">大型农场</span>
+          <div class="bar-track">
+            <div class="bar-fill cyan" style="width: 55%" data-value="55%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">企业化农场</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 72%" data-value="72%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="viz-box">
+      <h4>AI对美国农业的经济影响 (年节省/增收)</h4>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">2025</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 20%" data-value="$8.5B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2027</span>
+          <div class="bar-track">
+            <div class="bar-fill green" style="width: 35%" data-value="$14.2B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2030</span>
+          <div class="bar-track">
+            <div class="bar-fill cyan" style="width: 55%" data-value="$23.0B"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2035</span>
+          <div class="bar-track">
+            <div class="bar-fill cyan" style="width: 80%" data-value="$38.0B"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p>美国农业AI采用的核心驱动因素：</p>
+  <ul>
+    <li><strong>劳动力短缺：</strong>H-2A临时农业签证数量从2015年的13.5万增长到2025年的超过40万，劳动力成本在10年内上涨超过60%。AI和机器人替代的经济动力持续增强。</li>
+    <li><strong>John Deere的生态系统战略：</strong>Deere通过收购Blue River Technology（计算机视觉）、Bear Flag Robotics（自动驾驶）和构建Operations Center数据平台，从设备制造商转型为农业AI服务商。其AI订阅服务（已覆盖超过50万英亩）年费收入在2025年超过15亿美元。</li>
+    <li><strong>农业数据生态的形成：</strong>Farmers Business Network、Climate FieldView等平台聚合了数百亿条农事数据记录，为AI模型训练提供了前所未有的大规模数据集。联邦政府也在通过USDA的数据共享计划推动数据基础设施建设。</li>
+  </ul>
+
+  <p>经济效益测算显示，AI技术到2030年可为美国农业每年节省约230亿美元（包括种子、化肥、农药、水和劳动力成本），同时通过优化决策提升产量约8-12%。这些收益的约60%流向大型农场，加剧了农业生产的集中化趋势。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: China Food Security -->
+<!-- ============================================================ -->
+<section class="section" id="china">
+  <span class="section-tag red">第六节</span>
+  <h2>中国的粮食安全与AI：战略必争</h2>
+  <p class="section-intro">中国以占世界<span class="num-highlight">9%</span>的耕地养活世界<span class="num-highlight">18%</span>的人口。在日益复杂的地缘政治环境和气候变化挑战下，粮食安全被提升为国家战略核心。AI被视为在不扩大耕地面积的前提下实现粮食增产的关键路径。</p>
+
+  <div class="highlight-box">
+    <h4>&#128227; 中国的AI农业政策框架</h4>
+    <p>"十四五"数字农业规划明确要求到2025年农业数字经济占农业增加值比重达到15%。"数字乡村"战略和《智慧农业行动计划（2023-2030）》将AI、物联网和5G列为农业基础设施。2024-2025年，中央财政每年投入超过300亿元人民币用于智慧农业示范和推广。2025年中央一号文件再次强调"加快农业人工智能技术创新与应用"。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="comparison-box">
+      <div class="flag">&#127482;&#127480;</div>
+      <h4>中国AI农业优势</h4>
+      <ul>
+        <li>政府主导的大规模数据基础设施（农业农村部大数据平台覆盖2.3亿农户）</li>
+        <li>极飞/大疆等全球领先的农业无人机生态系统</li>
+        <li>5G在农村地区快速普及（2025年行政村覆盖率超过90%）</li>
+        <li>AI+基因组学的强大科研能力（中国发表农业AI论文数全球第一）</li>
+        <li>集中的政策执行力（"一县一策"精准推广模式）</li>
+      </ul>
+    </div>
+    <div class="comparison-box">
+      <div class="flag">&#127464;&#127475;</div>
+      <h4>中国AI农业挑战</h4>
+      <ul>
+        <li>2亿小农户的土地碎片化（户均耕地约0.5公顷）限制规模经济</li>
+        <li>AI模型在复杂小农场景下的泛化能力有限</li>
+        <li>高端传感器和AI芯片受出口管制影响</li>
+        <li>农村老龄化严重（农业从业人员平均年龄超过55岁），数字素养待提升</li>
+        <li>农业数据标准不统一，跨区域模型迁移困难</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>中国在AI农业领域走出了一条独特的"政府-平台-农户"三方协作模式。阿里巴巴的"ET农业大脑"和腾讯的"AI+农业"项目已覆盖数千万农户，提供从种植建议到产销对接的全链条服务。极飞科技的AI无人机网络构建了全球最大的农业自主作业系统，2025年其遥感无人机已覆盖超过60%的中国主要产粮县。华为也在将盘古大模型应用于农业场景，在黑龙江农垦实现水稻种植全周期的AI管理，示范田增产12.5%，同时减少化肥使用18%。</p>
+
+  <p><strong>政策目标：</strong>中国的五年规划目标将粮食自给率（特别是口粮）维持在95%以上，但大豆进口依存度仍超过80%。AI精准农业和大豆育种突破是降低大豆对外依赖的关键方向。我们预计到2030年，AI优化的大豆产量将达到传统种植的1.3倍，将进口依存度降低至70%以下。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: Climate Change -->
+<!-- ============================================================ -->
+<section class="section" id="climate">
+  <span class="section-tag orange">第七节</span>
+  <h2>气候变化、AI与农业韧性</h2>
+  <p class="section-intro">气候变化对农业的冲击已从模型预测变为现实冲击。2025年全球极端天气事件导致的农业损失估计超过600亿美元。AI正在成为构建气候韧性农业系统的核心技术。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>气候适应型育种</h4>
+      <p>AI模型预测未来30年区域气候情景，并反向设计适应特定气候条件的作物基因型。国际玉米小麦改良中心（CIMMYT）利用机器学习筛选耐热耐旱小麦品系，将育种效率提升3倍。中国农科院部署的"气候智能育种平台"正在设计适应华北平原2030-2050年气候条件的冬小麦品种。</p>
+    </div>
+    <div class="card">
+      <h4>极端天气预警</h4>
+      <p>图网络和Transformer模型在天气预报中的应用实现了提前15天的极端天气事件预测（相比传统模型的7天）。结合田块级数据，AI系统可在霜冻、洪水和热浪来临前自动启动防护措施。美国Farmers Edge平台的保险产品使用AI气候预测动态调整保费，已覆盖超过1亿英亩农田。</p>
+    </div>
+    <div class="card">
+      <h4>碳农业与排放监测</h4>
+      <p>AI分析卫星和地面传感器数据，精确监测土壤碳封存和农业温室气体排放。这使农民能够参与碳信用交易市场，获取额外收入来源。拜耳的碳减排项目覆盖超过100万英亩，AI系统核算的碳信用已进入自愿市场交易。预计到2030年，美国农业碳信用市场规模将超过100亿美元。</p>
+    </div>
+    <div class="card">
+      <h4>水资源优化</h4>
+      <p>AI驱动的灌溉系统结合区域水文模型和气象预测，在保障产量的前提下优化水资源配置。以色列Netafim的AI灌溉平台在加州干旱地区实现节水40%不减产。中国引黄灌区的AI水资源调度系统将灌溉效率提升22%，每年节约黄河水超过3亿立方米。</p>
+    </div>
+  </div>
+
+  <p>气候变化与AI农业的交互存在明显的"双刃剑"效应：气候变化加剧了农业的不确定性，从而提高了AI精准决策的价值；但气候变化本身也正在改变AI模型训练所依赖的历史数据分布——历史数据的"稳态假设"正在失效。这推动农业AI从监督学习向强化学习和因果推理转向，模型需要具备在从未见过的天气情景中做出稳健决策的能力。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: Supply Chain -->
+<!-- ============================================================ -->
+<section class="section" id="supplychain">
+  <span class="section-tag cyan">第八节</span>
+  <h2>食品供应链的AI优化</h2>
+  <p class="section-intro">全球食品供应链在疫情和地缘冲突中暴露了深层次脆弱性。AI正在从需求预测、物流优化到质量追溯的全链条上重构食品流通体系。全球食品供应链AI市场2025年约<span class="num-highlight">32亿美元</span>，预计2030年达到<span class="num-highlight">95亿美元</span>。</p>
+
+  <p><strong>需求预测与库存优化：</strong>大型零售商（沃尔玛、Costco、盒马）使用机器学习整合历史销售、天气、节日和社交舆情数据，预测需求误差从传统的约25%降低到约10%。这每年的食品浪费减少量相当于数百万吨级。沃尔玛的AI系统每年减少约2亿美元的食品浪费。中国盒马鲜生通过AI预测将生鲜损耗率从行业平均的15%降至约3%。</p>
+
+  <p><strong>冷链AI管理：</strong>IoT传感器+AI分析实现冷链全链路监控和预警。联合利华的AI冷链管理系统在全球部署后，冷鲜产品损耗率下降32%。在中国，阿里巴巴的"冷链大脑"覆盖500多个县的农产品上行物流网络，将生鲜农产品从田间到餐桌的损耗率从25%降低至15%。</p>
+
+  <p><strong>可追溯性与食品安全：</strong>区块链+AI结合构建从农场到餐桌的完整追溯链。中国市场监管总局推行的"食品安全追溯平台"已覆盖超过300万家食品生产经营主体，AI异常检测系统实时监控食品安全风险。沃尔玛中国的区块链追溯系统将食品溯源时间从7天缩短到2.2秒。</p>
+
+  <p><strong>食品加工AI：</strong>计算机视觉在食品分拣和质检中的应用正快速普及。泰森食品使用AI视觉系统检测鸡肉产品中的异物和品质缺陷，检测精度达到99.7%。中国食品加工企业中，双汇、新希望等头部企业已在屠宰分割环节部署AI视觉流水线，效率提升3倍。到2030年，预计80%以上的大型食品加工企业将部署AI质量控制系统。</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 9: Alternative Proteins -->
+<!-- ============================================================ -->
+<section class="section" id="altprotein">
+  <span class="section-tag purple">第九节</span>
+  <h2>替代蛋白与AI加速的食品科技</h2>
+  <p class="section-intro">AI正在从分子设计到发酵优化的全流程上加速替代蛋白产业的发展。全球替代蛋白市场2025年达<span class="num-highlight">180亿美元</span>，但增速面临挑战——植物肉品类2023-2025年经历了增长放缓，细胞培养蛋白的规模化仍面临技术和成本瓶颈。AI被视为突破当前困境的关键技术。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>AI驱动蛋白发现</h4>
+      <p>深度学习模型（如Climax Foods的配方引擎和NotCo的Giuseppe AI）从分子层面理解蛋白质的结构、功能、口感和溶解性，发现最优植物蛋白组合。NotCo的AI分析了超过30万种植物蛋白组合，成功复现牛奶、鸡蛋和肉类的口感与营养特性。此类AI工具将新产品开发周期从12-18个月缩短至3-6个月。</p>
+    </div>
+    <div class="card">
+      <h4>精密发酵优化</h4>
+      <p>AI优化微生物菌株和发酵工艺参数，大幅降低精密发酵蛋白的生产成本。Perfect Day的AI平台优化乳清蛋白发酵过程，使其成本从2019年约$100/kg降至2025年的约$15/kg。中国的昌进生物利用AI优化微生物蛋白生产效率，建成了亚洲最大的精密发酵生产基地。</p>
+    </div>
+    <div class="card">
+      <h4>细胞培养肉规模化</h4>
+      <p>细胞培养肉面临的核心挑战是培养基成本（占生产成本70-90%）和规模化生产。AI正在优化培养基配方、预测细胞生长行为并设计生物反应器控制策略。UPSIDE Foods和GOOD Meat使用机器学习将细胞培养基成本降低超过90%。Upside Foods获得FDA批准推进大规模生产。新加坡成为首个批准细胞培养肉销售的国家，中国也在积极制定细胞培养肉的监管框架。</p>
+    </div>
+    <div class="card">
+      <h4>中国替代蛋白战略</h4>
+      <p>中国将替代蛋白纳入粮食安全战略。"十四五"生物经济规划将人造蛋白列为重点方向。2025年，中国替代蛋白初创企业融资额已占全球的约18%，仅次于美国。但中国在技术源头创新上仍落后美国约3-5年，目前更多在供应链和规模化制造端具备优势。AI可帮助中国在蛋白结构预测和发酵优化等环节实现"弯道超车"。</p>
+    </div>
+  </div>
+
+  <div class="key-insight">
+    <strong>关键预测：</strong>到2030年，AI优化的替代蛋白产品将在口感、营养和价格三个维度上与传统动物蛋白实现全面竞争。届时替代蛋白将占全球食用蛋白市场的约8-12%，在部分品类（如植物奶、植物蛋）中占据率可达20-30%。细胞培养肉的成本将在2030年左右接近常规牛肉，但大规模商业推广将需要到2033-2035年。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 10: Stock Market -->
+<!-- ============================================================ -->
+<section class="section" id="markets">
+  <span class="section-tag amber">第十节</span>
+  <h2>股市影响：AgTech、食品企业与设备制造商</h2>
+  <p class="section-intro">AI农业革命正在重塑农业与食品行业的竞争格局和估值逻辑。我们梳理了受AI农业趋势影响的主要上市公司和投资主题。</p>
+
+  <div class="score-table" style="margin-bottom:1.5rem;">
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>公司</th>
+          <th>代码</th>
+          <th>AI农业敞口</th>
+          <th>核心AI布局</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John Deere</td>
+          <td>DE</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>自动驾驶拖拉机、See & Spray、AI平台</td>
+        </tr>
+        <tr>
+          <td>Corteva</td>
+          <td>CTVA</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>AI育种、数字农业平台</td>
+        </tr>
+        <tr>
+          <td>Bayer</td>
+          <td>BAYN</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>Climate FieldView、AI育种、碳农业</td>
+        </tr>
+        <tr>
+          <td>Deere主要供应商</td>
+          <td>var.</td>
+          <td><span class="score-dot medium"></span>中</td>
+          <td>传感器、AI芯片、自动化组件</td>
+        </tr>
+        <tr>
+          <td>ADM / Bunge</td>
+          <td>ADM / BG</td>
+          <td><span class="score-dot medium"></span>中</td>
+          <td>AI供应链优化、产量预测</td>
+        </tr>
+        <tr>
+          <td>Tyson Foods</td>
+          <td>TSN</td>
+          <td><span class="score-dot medium"></span>中</td>
+          <td>AI质检、替代蛋白投资</td>
+        </tr>
+        <tr>
+          <td>Beyond Meat</td>
+          <td>BYND</td>
+          <td><span class="score-dot medium"></span>中</td>
+          <td>AI产品研发、成本优化</td>
+        </tr>
+        <tr>
+          <td>Planet Labs</td>
+          <td>PL</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>卫星影像+AI农业分析</td>
+        </tr>
+        <tr>
+          <td>大疆创新 (未上市)</td>
+          <td>--</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>农业无人机+AI全局解决方案</td>
+        </tr>
+        <tr>
+          <td>极飞科技 (未上市)</td>
+          <td>--</td>
+          <td><span class="score-dot high"></span>高</td>
+          <td>AI农业机器人全产业链</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>投资主题总结：</strong></p>
+  <ul>
+    <li><strong>AgTech设备龙头：</strong>John Deere是农业AI化的核心标的，其转型为AI服务商的战略将带来估值重估（从传统制造PE~15倍向科技企业PE~25-30倍过渡）。但需警惕美国农场债务周期和贸易政策风险。</li>
+    <li><strong>农业AI软件/数据：</strong>Climate Corp（拜耳旗下）、Farmers Business Network和Planet Labs代表农业数据资产的价值重估。数据是农业AI时代的"新土地"，数据平台将获得垄断溢价。</li>
+    <li><strong>替代蛋白：</strong>Beyond Meat估值已大幅修正，但AI驱动的成本下降可能带来行业拐点。更值得关注的是上游技术供应商（精密发酵、AI蛋白设计平台类公司）。</li>
+    <li><strong>中国农业科技：</strong>极飞科技和大疆若上市将成为中国AI农业的标志性标的。A股市场中，隆平高科（AI育种）、大北农（数字农业）、海大集团（AI养殖）等具有AI主题催化空间。</li>
+    <li><strong>ETF策略：</strong>MOO（VanEck农业综合企业ETF）和TAN（太阳能ETF，受益于垂直农场能源需求）提供分散化敞口。AI主题ETF（如ROBT、AIQ）中农业AI占比仍偏低，未来有望增加。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 11: Employment -->
+<!-- ============================================================ -->
+<section class="section" id="employment">
+  <span class="section-tag red">第十一节</span>
+  <h2>农村就业影响：两国的不同轨迹</h2>
+  <p class="section-intro">AI农业化对农村就业的影响在美中两国呈现截然不同的轨迹，这反映了两国农业结构和经济发展阶段的根本差异。</p>
+
+  <div class="two-col">
+    <div class="comparison-box">
+      <div class="flag">&#127482;&#127480;</div>
+      <h4>美国：技能转型而非大规模失业</h4>
+      <p>美国农业就业人口已不足总就业的1.5%，且农场规模大、资本密集度高。AI和自动化不会导致农业就业大幅下降（因为已经很低），但将深刻改变工作内容：</p>
+      <ul>
+        <li>低技能田间劳动力需求减少（尤其是季节性采摘）</li>
+        <li>高技能农技人员需求增加（数据分析师、AI系统操作员、无人机驾驶员）</li>
+        <li>到2030年预计美国农业领域新增5-8万个AI相关技术岗位</li>
+        <li>传统农机操作员将转型为"智能系统管理员"，平均技能溢价约20-30%</li>
+        <li>H-2A临时农业工人需求增速将从年均10%降至约3-5%</li>
+      </ul>
+    </div>
+    <div class="comparison-box">
+      <div class="flag">&#127464;&#127475;</div>
+      <h4>中国：就业转移的严峻挑战</h4>
+      <p>中国农业就业人口约1.7亿（占总就业约22%），户均耕地面积极小。AI和自动化带来的冲击不同于美国：</p>
+      <ul>
+        <li>AI农业服务（尤其是无人机植保）将快速替代小农户的体力劳动</li>
+        <li>到2030年预计释放3000-4000万农村劳动力</li>
+        <li>但农民年龄偏大（均龄55+），向其他行业转移的难度较大</li>
+        <li>政府推动"数字农工"培训计划，目标是到2030年培训500万AI农业操作员</li>
+        <li>长期看，AI可能加速土地流转和规模化经营，改变农村社会结构</li>
+        <li>县域经济需要创造新的非农就业机会以承接释放的农村劳动力</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>&#9888;&#65039; 警示：技术替代的社会成本</h4>
+    <p>AI农业化如果推进过快而缺乏配套的社会保障和再培训体系，可能加剧农村不平等和人口外流。中国面临的挑战尤为严峻：在保障粮食安全的同时，需要设计包容性的技术转型路径。建议的政策组合包括：AI服务补贴向小农户倾斜、共建合作社降低技术门槛、以及建立"农业AI服务税"用于农村再就业基金。</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 12: Timeline -->
+<!-- ============================================================ -->
+<section class="section" id="timeline">
+  <span class="section-tag green">第十二节</span>
+  <h2>时间线预测：2025-2035</h2>
+  <p class="section-intro">以下为我们对未来十年AI农业关键里程碑的预测，附置信度评分。</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2025-2026</div>
+        <p><strong>精准农业主流化</strong> —— 美国和巴西大豆产区的AI变量施肥采纳率达到30%。John Deere的See & Spray系统覆盖超过500万英亩。<br>
+        <strong>中国突破：</strong> 极飞无人机年作业面积突破2亿亩次。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill high" style="width: 92%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-green)">92%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2027-2028</div>
+        <p><strong>AI育种周期突破</strong> —— AI辅助育种的首个主要作物品种（玉米/大豆）实现商业化。育种周期从10年缩短至5年。<br>
+        <strong>劳动力拐点：</strong> 美国农业机器人作业成本首次低于人工采摘成本。中国AI植保覆盖面积超过中国耕地面积40%。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill high" style="width: 85%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-green)">85%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2028-2029</div>
+        <p><strong>垂直农场成本平价</strong> —— AI优化的垂直农场在叶菜类作物上实现与传统温室生产的成本平价。<br>
+        <strong>中国突破：</strong> AI大豆产量达到传统种植的1.2倍，大豆进口依存度从82%降至75%。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill medium" style="width: 70%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-amber)">70%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2030-2031</div>
+        <p><strong>AI农业市场达到$45B</strong> —— 全球AI农业软件和服务市场突破450亿美元。<br>
+        <strong>细胞培养肉成本拐点：</strong> 培养肉生产成本接近常规牛肉（约$10-12/磅）。中国细胞培养肉获得首个监管批准。<br>
+        <strong>美国：</strong> 70%大型农场部署至少一项AI技术。AI对美国农业的年经济贡献超过230亿美元。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill medium" style="width: 65%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-amber)">65%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2032-2033</div>
+        <p><strong>完全AI设计作物商业化</strong> —— 首个全程由AI设计（基因序列到田间表现优化）的商业化作物品种大规模种植。<br>
+        <strong>碳农业规模化：</strong> 美国农业碳信用市场突破100亿美元。中国启动全国农业碳交易市场。<br>
+        <strong>替代蛋白：</strong> 替代蛋白占全球蛋白市场约10%。AI优化产品在口感上与传统蛋白无显著差异。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill low" style="width: 55%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-amber)">55%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="year">2034-2035</div>
+        <p><strong>AI系统管理农业</strong> —— 全AI驱动的大型农场（从播种到收获几乎无需人工干预）在美国和中国实现商业化运营。<br>
+        <strong>城市供应链重构：</strong> 大型城市15-25%叶菜由AI垂直农场供应，食品物流环节AI优化实现全链路自动化。<br>
+        <strong>粮食增产：</strong> AI综合应用为全球粮食产量带来约15-20%的净增量，对2050年养活100亿人口目标做出实质性贡献。</p>
+        <div class="confidence-meter">
+          <span class="label">置信度</span>
+          <div class="confidence-track">
+            <div class="confidence-fill low" style="width: 45%"></div>
+          </div>
+          <span class="pct" style="color: var(--accent-red)">45%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONCLUSION -->
+<!-- ============================================================ -->
+<section class="section" id="conclusion" style="border-bottom: none;">
+  <span class="section-tag">总结与展望</span>
+  <h2>粮食系统变革的底层逻辑</h2>
+
+  <p class="section-intro">AI对农业的变革并非简单的"技术替代劳动"，而是对粮食系统的整体重构——从种子设计到餐桌配送的全部环节。我们在十年尺度上看到三条核心趋势：</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>1. 生物学数字化</h4>
+      <p>农业正在从经验科学转变为数据科学。基因组学、表型组学、环境组学的数据融合，使作物生长的每一个环节都可以被量化、建模和优化。这是农业史上从未有过的事情——AI使得农业成为另一种"信息产业"。</p>
+    </div>
+    <div class="card">
+      <h4>2. 生产的去中心化</h4>
+      <p>垂直农场、城市农业和分布式食品生产系统正在改变"农业=农村"的固有模式。AI是这些分散化系统的"中枢神经系统"，协调光照、营养、气候和物流。到2035年，我们可能看到第一批"AI农民"——完全由AI管理、位于城市地下的自动化农场。</p>
+    </div>
+    <div class="card">
+      <h4>3. 粮食安全的范式转变</h4>
+      <p>对中美两国而言，AI提供了一条超越传统"耕地红线"思维路径的粮食安全新范式。美国可以通过AI保持其农业技术领先和出口竞争力。中国则可以在不增加环境负担的前提下提升粮食自给率。两国在农业AI领域的竞争与合作，将深刻影响全球粮食治理格局。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 3rem;">
+    <h4>&#128154; 最终判断</h4>
+    <p>我们正站在农业史上最具变革性的十年的起点。AI对粮食系统的重塑将堪比绿色革命——甚至更为深刻。绿色革命通过增产解决了"够不够吃"的问题，而AI革命将同时解决"好不好吃、浪不浪费、可不可持续"的全方位挑战。这一过程的赢家将是那些同时掌握农业生物学知识和AI工程能力的组织与个人。对投资者而言，农业AI不是"风口"而是"长期结构性趋势"；对政策制定者而言，包容性的技术转型路径设计是确保粮食安全和社会稳定的关键；对消费者而言，未来十年的餐桌上，AI的影响将无处不在——从你吃的蔬菜是如何种植的，到你喝的人造牛奶是如何设计的。</p>
+  </div>
+
+  <div style="text-align: center; margin: 3rem 0; color: var(--text-muted); font-size: 0.9rem;">
+    <p>本报告由AI农业分析师基于截至2026年5月的公开数据和行业研究撰写。所有市场预测和判断仅供参考，不构成投资建议。</p>
+  </div>
+</section>
+
+</div>
+
+<footer class="footer">
+  <p>AI与农业革命: 农业科技分析师视角 &mdash; 2025-2035 十年展望</p>
+  <p style="margin-top: 0.5rem;">Generated: May 9, 2026 &bull; Economic Forecasting Report Series</p>
+</footer>
+
+<script>
+// Animate bars on scroll
+document.addEventListener('DOMContentLoaded', function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .viz-box, .comparison-box, .prediction-card, .highlight-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
